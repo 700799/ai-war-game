@@ -892,6 +892,20 @@ button{font-weight:800;letter-spacing:.3px}
 #s-setup .scroll{gap:6px!important;padding:6px 10px!important}
 #s-setup .box{padding:8px!important}
 #s-setup .ocard .osub{white-space:normal}
+
+/* setup: distinct colors, selected = thick + glow */
+#s-setup .rcard,#s-setup .ocard{--c:#39ff8a;border:3px solid color-mix(in srgb,var(--c) 45%,#1a1c3a)!important;background:#12142e!important;box-shadow:none!important;animation:none!important;opacity:.8;transition:all .15s}
+#s-setup #rivals .rcard:nth-child(1),#s-setup #diffs .ocard:nth-child(1){--c:#4aa8ff}
+#s-setup #rivals .rcard:nth-child(2),#s-setup #diffs .ocard:nth-child(2){--c:#ffb02e}
+#s-setup #rivals .rcard:nth-child(3),#s-setup #diffs .ocard:nth-child(3){--c:#ff4d4d}
+#s-setup #diffs .ocard:nth-child(1){--c:#39ff8a}
+#s-setup #diffs .ocard:nth-child(2){--c:#ffd23f}
+#s-setup #lens .ocard:nth-child(1){--c:#4aa8ff}
+#s-setup #lens .ocard:nth-child(2){--c:#b28bff}
+#s-setup #lens .ocard:nth-child(3){--c:#ff7ad9}
+#s-setup .rcard.sel,#s-setup .ocard.sel{border:7px solid var(--c)!important;opacity:1;background:color-mix(in srgb,var(--c) 22%,#0b0c1e)!important;box-shadow:0 0 22px var(--c),0 0 8px var(--c) inset!important;transform:scale(1.03);z-index:2}
+#s-setup .rcard.sel .rname,#s-setup .ocard.sel .olbl{color:#fff;text-shadow:0 0 8px var(--c)}
+#s-setup .rtick{color:#fff}
 </style>
 </head>
 <body>

@@ -930,6 +930,51 @@ button.a:not(.optcard),.opbtns .opgo,.bnav button.a,.foot button.a,.lok{backgrou
 .opbtns button,.bnav button,.foot button{min-height:52px}
 .opbtns button:first-child[disabled],.bnav button[disabled]{box-shadow:none!important;opacity:.35;border-color:#4a4c7a!important}
 .stbtn.sel,.optcard:active{box-shadow:0 0 22px #ffd23f!important}
+
+/* step bar + guidance */
+.stepbar{flex:none;padding:5px 8px 6px;background:#070813;border-bottom:2px solid #2a2c55}
+.sbrow{display:flex;align-items:center;justify-content:center;gap:6px}
+.sbrow span{display:flex;align-items:center;gap:5px;font-weight:800;font-size:11px;letter-spacing:.6px;color:#6b6a99;padding:3px 8px 3px 3px;border:2px solid #2f315c;border-radius:14px}
+.sbrow span b{display:flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#2f315c;color:#b9b8d6;font-size:11px}
+.sbrow span.on{color:#14121f;background:#ffd23f;border-color:#ffd23f;box-shadow:0 0 12px rgba(255,210,63,.7)}.sbrow span.on b{background:#14121f;color:#ffd23f}
+.sbrow span.ok{color:#7fe3a2;border-color:#2c7a4a}.sbrow span.ok b{background:#2c7a4a;color:#fff}
+.sbrow i{font-style:normal;color:#4a4c7a;font-weight:800}
+.sbhint{text-align:center;font-size:13px;font-weight:700;color:#e6e4f5;margin-top:4px;min-height:17px}
+.briefsheet{max-height:78dvh!important}
+.crisis1{font-size:16px!important;line-height:1.35!important;margin:0 0 2px!important}
+.callres{font-size:13px;line-height:1.5;padding:7px 9px;background:#0e1024;border-left:4px solid #ffd23f;margin-bottom:8px}
+.stgrid{gap:8px!important;margin-top:0!important}
+.stbtn{padding:10px 12px!important;border-width:3px!important}
+.stbtn.coop{border-color:#39ff8a!important}.stbtn.hedge{border-color:#ffd23f!important}.stbtn.esc{border-color:#ff6a6a!important}
+.stbtn.sel{border-width:7px!important;box-shadow:0 0 22px currentColor!important}
+.stbtn.coop.sel{color:#39ff8a;background:#0f2e1c!important}.stbtn.hedge.sel{color:#ffd23f;background:#3b2f08!important}.stbtn.esc.sel{color:#ff6a6a;background:#3a1212!important}
+.stbtn.sel b{color:#fff!important}.stbtn span{color:#d8d6ee}
+#endbtn.ready{background:#1f8f45!important;border:4px solid #7dffb0!important;color:#fff!important;box-shadow:0 0 18px #39ff8a,4px 4px 0 #000!important;animation:goglow 2.2s ease-in-out infinite}
+.ohint{font-size:13px!important}
+#finger{position:fixed;z-index:300;font-size:38px;line-height:1;pointer-events:none;display:none;transform:translateX(-50%);filter:drop-shadow(0 0 8px #ffd23f) drop-shadow(2px 2px 0 #000)}
+#finger.on{display:block;animation:fingerUp .7s ease-in-out infinite alternate}
+#finger.on.dn{animation-name:fingerDn}
+@keyframes fingerUp{from{margin-top:0}to{margin-top:12px}}
+@keyframes fingerDn{from{margin-top:0}to{margin-top:-12px}}
+
+.resheet .resbody{padding:6px 12px calc(12px + env(safe-area-inset-bottom));overflow-y:auto}
+.resheet .pcard{background:transparent!important;border:none!important;box-shadow:none!important;padding:4px 0!important}
+.resheet .pcnext{width:100%;margin-top:10px;min-height:52px}
+.resheet .pcbtns button{font-size:11px!important}
+
+.optcard .mt,.card .cfx .mt,.callres .mt{pointer-events:none;border-bottom:none!important;text-decoration:none!important}
+.opmore{font-size:13px;padding:2px 9px;color:#9b9ac7}.opmore b.up{color:#7fe3a2}.opmore b.dn{color:#ff9a9a}
+.opbox{padding:12px!important}.oprow{padding:5px 9px!important;font-size:13.5px!important}
+.opsec{margin-top:8px!important}.opsec p{font-size:14px;line-height:1.3}
+.opbox .dogbub{font-size:13px!important;line-height:1.3!important;padding:8px!important}
+.opbox .dogpt{width:44px!important;height:44px!important}
+.opbtns{margin-top:10px!important}
+@media(max-height:660px){.stbtn{padding:7px 12px!important}.stgrid{gap:6px!important}.resheet .rsrow{padding:4px 0!important}.resheet .pcnext{margin-top:6px}.resheet .pcbtns{margin-top:6px!important}.briefsheet{max-height:81dvh!important}}
+
+#g-play.mode-orders .panel{display:none!important}
+.sbstat{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:#cfcde6;margin-bottom:3px}
+.sbstat button{padding:2px 6px!important;font-size:12px!important;min-height:0;box-shadow:2px 2px 0 #000!important;border-width:2px!important}
+.sbstat .sbdog{width:28px;height:26px;padding:0!important;overflow:hidden}.sbstat .sbdog svg{width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
@@ -1148,6 +1193,7 @@ button.a:not(.optcard),.opbtns .opgo,.bnav button.a,.foot button.a,.lok{backgrou
   <div class="siclock" id="siclock"></div>
   <div class="hud" id="hud"></div>
 
+  <div class="stepbar" id="stepbar"></div>
   <div class="screen on" id="g-play">
     <div class="wstrip" id="wstrip"></div>
     <div class="panel" id="panel"></div>
@@ -2023,24 +2069,30 @@ function startRound(){
   const lf=S.focus[S.focus.length-1];const T=roundTips();
   const chips=threatModel().replace('Top threats right now: ','').split(' · ').map(x=>`<span class="tchip">${x}</span>`).join('');
   const NS=newStageThisRound();
-  beats=[];
-  if(NS)NS.forEach((st,i)=>{beats.push({step:'SITUATION',frame:`<div class="bigicon">${icon('star','width="100%" height="100%"')}</div>`,who:'NEW THIS ROUND',role:'LAYER '+(STAGES.indexOf(st)+1)+' OF '+STAGES.length+' · '+st.t,learn:st.learn,
-    body:`<p class="beattxt">${st.idea}</p><div class="beatlbl">NOW OPEN ON THE MAP</div><div class="unl">${st.locs.map(id=>{const L=LOCS.find(l=>l.id===id);return `<div class="unlk"><div class="unli">${sprite(id)}</div><b>${L.short}</b><span>${L.who||''}</span></div>`}).join('')}</div>${S.round===1?'<p class="beatsmall">More buildings and crises unlock as the rounds go on. Learn one layer at a time.</p>':''}`,next:'CONTINUE ▶'})});
-  beats.push({step:'SITUATION',frame:portrait('brief'),who:curBriefer().n,role:curBriefer().t+' · '+dateFor(S.round),
-    body:`<p class="beattxt" id="beatTxt"></p>${['HIGH','SEVERE'].includes(threatLevel()[0])?`<div class="dirwarn">☠ THREAT ${threatLevel()[0]} · intercepted traffic shows the Directorate moving cyber units into position. Expect a strike if you compete.</div>`:''}${stageIdx()>=3?`<div class="pgap"><span>POWER GAP</span><b class="${S.m.econ-S.m.rcap<4?'dn':'up'}">You ${Math.round(S.m.econ)} vs Rival ${Math.round(S.m.rcap)}</b>${S.m.econ-S.m.rcap<4?'<i>Thucydides Trap zone</i>':S.m.econ-S.m.rcap<10?'<i>Gap narrowing</i>':''}</div>`:''}${stageIdx()>=3?`<div class="pgap tokl mt" data-tok="1" onclick="openLearn('con:tokens')"><span>TOKEN PRICE</span><b>$${S.tok} per million tokens</b>${S.tokPrev?`<i>${Math.round((1-S.tok/S.tokPrev)*100)}% cheaper than last round</i>`:'<i>tap to learn</i>'}</div>`:''}<div class="beatlbl">TOP THREATS</div><div class="tchips">${chips}</div>`+(lf?`<p class="beatsmall">Last round: ${lf.SEC} PC on security, ${lf.HOME} at home, ${lf.TECH} on tech.${lf.HOME===0?' ⚠ Home front got nothing.':''}${lf.SEC===0?' ⚠ Security got nothing.':''}</p>`:''),
-    learn:'brief',type:briefText(),next:currentInject?'FLASH TRAFFIC ▶':'YOUR STANCE ▶',go:currentInject?null:toStance,skip:currentInject?null:['CRISIS','YOUR CALL']});
+  beats=[];S.callRes=null;S.newStage=NS&&NS.length?NS:null;
+  const bg=[];
+  if(NS)NS.forEach(st=>bg.push(`<div class="lsec"><div class="llbl" style="color:#39ff8a">🆕 NEW THIS ROUND · ${st.t}</div><p>${st.idea}</p><p><b>Now open on the map:</b> ${st.locs.map(id=>LOCS.find(l=>l.id===id).short).join(', ')}</p></div>`));
+  if(currentInject)bg.push(`<div class="lsec"><div class="llbl" style="color:#ff8f8f">⚡ THE CRISIS</div><p><b>${currentInject.title}</b></p><p>${currentInject.body}</p><button class="scilearn" onclick="openLearn('inj:${currentInject.id}')">ⓘ THE IDEA BEHIND IT</button></div>`);
+  bg.push(`<div class="lsec"><div class="llbl">📋 SITUATION · ${dateFor(S.round)}</div><p>${briefText()}</p></div><div class="lsec"><div class="llbl" style="color:#ff8f8f">TOP THREATS</div><div class="tchips">${chips}</div>${lf?`<p class="beatsmall">Last round: ${lf.SEC} PC on security, ${lf.HOME} at home, ${lf.TECH} on tech.</p>`:''}</div>`);
   S.siSeen=S.siSeen||[];const sm=[20,30,50,70,90].filter(t=>S.si>=t&&!S.siSeen.includes(t));
-  if(sm.length){const t=sm[sm.length-1];sm.forEach(x=>S.siSeen.push(x));const sb=beats[beats.length-1];
-    sb.body+=`<div class="scib"><div class="scipt">${portrait('sci')}</div><div><div class="beatlbl" style="margin-top:0">DR. VERA SATO · SI CLOCK ${S.si}%</div><p class="beattxt" style="font-size:19px;margin:4px 0 0">${SCI[t][0]}</p><p class="beatsmall" style="margin-top:4px">${SCI[t][1]}</p><button class="scilearn" onclick="openLearn('sci:${t}')">ⓘ WHAT THIS STAGE MEANS</button></div></div>`}
-  if(currentInject){const ic=INJ_ICON[currentInject.id]||'eye';const isG=['autoacc','leak','zeroday'].includes(currentInject.id);
-    beats.push({step:'CRISIS',flash:true,frame:isG?glitchSVG('width="100%" height="100%"'):`<div class="bigicon">${icon(ic,'width="100%" height="100%"')}</div>`,who:'FLASH TRAFFIC',role:currentInject.title,
-      body:`<p class="beattxt">${currentInject.body}</p><p class="beatsmall">A decision is required before orders go out.</p>`,learn:'inj:'+currentInject.id,next:'YOUR CALL ▶'})}
+  if(sm.length){const t=sm[sm.length-1];sm.forEach(x=>S.siSeen.push(x));bg.push(`<div class="lsec"><div class="llbl" style="color:#b28bff">🔬 DR. VERA SATO · SI CLOCK ${S.si}%</div><p>${SCI[t][0]}</p><p>${SCI[t][1]}</p></div>`)}
+  S.bgHTML=bg.join('');S.roundTips=T;
   const rc=currentInject&&INREC[currentInject.id]?INREC[currentInject.id](S):null;
-  S.roundTips=T;
-  if(currentInject)beats.push({step:'YOUR CALL',frame:portrait('you'),who:'YOU',role:'THE CHAIR · CHOOSE ONE',learn:'inj:'+currentInject.id,
-    body:`<p class="beattxt calltitle">${currentInject.title}</p>${optCard('a',currentInject.a,rc)}${optCard('b',currentInject.b,rc)}<p class="callhint">Tap a choice to see what it means, then confirm.</p>`,next:null});
-  beatI=0;renderBeat();
+  if(currentInject){const ic=INJ_ICON[currentInject.id]||'eye';const isG=['autoacc','leak','zeroday'].includes(currentInject.id);
+    const short=currentInject.body.length>150?currentInject.body.split(/(?<=[.!?])\s/)[0]:currentInject.body;
+    beats.push({step:'YOUR CALL',stepN:1,flash:true,frame:isG?glitchSVG('width="100%" height="100%"'):`<div class="bigicon">${icon(ic,'width="100%" height="100%"')}</div>`,who:'STEP 1 · CRISIS',role:currentInject.title,learnHTML:moreBtn('openBackground()'),
+      body:`<p class="beattxt crisis1">${short}</p>${optCard('a',currentInject.a,rc)}${optCard('b',currentInject.b,rc)}`,next:null});
+    beatI=0;renderBeat()}
+  else toStance();
 }
+function moreBtn(fn){return `<button class="learnbtn" aria-label="More details" onclick="event.stopPropagation();${fn}">ⓘ<span>MORE</span></button>`}
+function infoDrawer(sub,title,html){const el=document.getElementById('learnDrawer');
+  el.innerHTML=`<div class="lsheet" role="dialog"><div class="lgrab"></div><div class="lhead"><div class="bdpt">${portrait('brief')}</div><div style="flex:1;min-width:0"><div class="lsub">${sub}</div><div class="ltitle">${title}</div></div><button class="lx" aria-label="Close" onclick="closeLearn()">✕</button></div><div class="lbody">${html}</div><button class="a lok" onclick="closeLearn()">GOT IT ▶</button></div>`;
+  el.classList.add('on')}
+function openBackground(){infoDrawer('BRIEFING · '+dateFor(S.round),'The full picture',S.bgHTML||'')}
+function setStep(n,hint){const el=document.getElementById('stepbar');if(!el)return;const L=['CRISIS','STANCE','ORDERS'];
+  el.innerHTML=`<div class="sbrow">${L.map((t,i)=>`<span class="${i+1===n?'on':i+1<n?'ok':''}"><b>${i+1<n?'✓':i+1}</b>${t}</span>`).join('<i>›</i>')}</div><div class="sbhint">${hint||''}</div>`}
+
 
 const MEAN={
  sec:['Your networks, grid and hospitals get harder to break into.','More attacks get through to grids, hospitals and banks.','If SEC falls to 10, a cascade takes the grid down and you lose.'],
@@ -2065,7 +2117,7 @@ function fxBullets(fx,want){return Object.entries(fx||{}).filter(([k,v])=>v&&LBL
 function optInfo(k){const I=currentInject,c=I[k],o=I[k==='a'?'b':'a'];const ok=k==='a'?'b':'a';
   const rc=INREC[I.id]?INREC[I.id](S):null;const n=(INOTE[I.id]||{})[k];
   const row=(kk,v,good)=>`<div class="oprow ${good?'g':'r'}"><b>${good?'✓':'✗'} ${LBL[kk]} ${v>0?'+':''}${v}</b><span>${MEAN[kk][v>0?0:1].split('. ')[0].replace(/\.$/,'')}</span></div>`;
-  const rows=Object.entries(c.fx||{}).filter(([kk,v])=>v&&LBL[kk]&&MEAN[kk]).map(([kk,v])=>row(kk,v,BAD.includes(kk)?v<0:v>0)).join('');
+  const ents=Object.entries(c.fx||{}).filter(([kk,v])=>v&&LBL[kk]&&MEAN[kk]).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]));const rows=ents.slice(0,3).map(([kk,v])=>row(kk,v,BAD.includes(kk)?v<0:v>0)).join('')+(ents.length>3?`<div class="opmore">Also: ${ents.slice(3).map(([kk,v])=>{const g=BAD.includes(kk)?v<0:v>0;return `<b class="${g?'up':'dn'}">${g?'✓':'✗'} ${LBL[kk]} ${v>0?'+':''}${v}</b>`}).join(' · ')}</div>`:'');
   let later=c.signal==='coop'?'The rival reads this as goodwill and is more likely to cooperate next round.':c.signal==='esc'?'The rival reads this as a snub and is more likely to press hard next round.':c.esc?'Acting before the facts are in can trigger a retaliation spiral.':(n||'');
   const oc=prosCons(o.fx).C;
   const byte=`If not ${k.toUpperCase()}, option ${ok.toUpperCase()} costs ${oc.length?oc.join(', '):'nothing direct'}. Which loss can you better afford?`+(rc?` <b style="color:#ffd23f">I lean ${rc[0].toUpperCase()}.</b>`:'');
@@ -2199,11 +2251,11 @@ function openByteCard(id){const a=ACTIONS.find(x=>x.id===id),H=ACT_HINT[id];cons
    `<div class="lsec"><div class="llbl" style="color:#ffd23f">🤔 ASK YOURSELF</div><p>Which meter is closest to a danger line right now, and does this help it? What else could ${a.cost} PC buy this round?</p></div>`)}
 function weighHTML(I,rc){return `<div class="beatlbl">WEIGHING IT</div>${optWeigh('a',I.a)}${optWeigh('b',I.b)}<div class="beatlbl">WHAT TO WEIGH RIGHT NOW</div><ul class="wlist">${weighPoints(I).map(x=>`<li>${x}</li>`).join('')}</ul><p class="beatsmall">There is no free option. Pick the cost you can best afford.</p>${rc?leanHTML(`I lean ${rc[0].toUpperCase()}. ${rc[1]}`):''}`}
 
-function stanceHTML(){const ev=postureEV(),last=S.redHist[S.redHist.length-1],R=RIVALS[S.rival];
-  const btn=k=>`<button class="stbtn${S.posture===k?' sel':''}" onclick="S.posture='${k}';refreshSlide();SFX.ok()"><b>${PL[k]}</b><span>${{coop:'Offer restraint. Pays off if they match it; costly if they exploit it.',hedge:'Stay guarded. Safe and steady, but slow.',esc:'Race ahead. Can win one round; they will remember.'}[k]}</span><i>Odds they ${k==='coop'?'cooperate':k==='hedge'?'stay neutral':'compete'}: ${Math.round(ev.pr[k]*100)}%</i></button>`;
-  return `<p class="beattxt" style="font-size:19px">Both sides choose at the same time. ${last?`Last round the rival chose <b style="color:#ffd23f">${PL[last]}</b>.`:`A ${R.name} tends to ${R.coop>.4?'reciprocate':'probe for weakness'}.`}</p><div class="stgrid">${P.map(btn).join('')}</div>${S.flags.intel?`<div class="ana"><b style="color:var(--blue)">INTEL:</b> ${S.intelReveal}</div>`:''}<button class="bytechip wide" onclick="openByteStance()"><span class="lbdog">${dogSVG()}</span><span>ASK BYTE ABOUT STANCE</span></button>`}
-function toStance(){const b={step:'STANCE',learn:'brief',frame:portrait('you'),who:'YOU',role:'THE CHAIR · CHOOSE A STANCE',get body(){return stanceHTML()},get next(){return S.posture?'TO THE MAP ▶':null},go:()=>{if(!S.posture)return;toMap()}};
-  const k=beats.findIndex(x=>x.step==='STANCE');if(k>=0)beats[k]=b;else beats.push(b);beatI=beats.length-1;renderBeat();closeLoc&&0}
+function stanceHTML(){
+  const btn=k=>`<button class="stbtn ${k}${S.posture===k?' sel':''}" onclick="S.posture='${k}';refreshSlide();SFX.ok()"><b>${PL[k]}</b><span>${{coop:'Offer restraint. Great if they match it.',hedge:'Stay guarded. Safe but slow.',esc:'Race ahead. They will remember.'}[k]}</span></button>`;
+  return `${S.callRes?`<div class="callres"><b>${S.callRes.choice}:</b> ${S.callRes.fx||'no change'}</div>`:''}<div class="stgrid">${P.map(btn).join('')}</div>${S.flags.intel?`<div class="ana"><b style="color:var(--blue)">INTEL:</b> ${S.intelReveal}</div>`:''}`}
+function toStance(){const b={step:'STANCE',stepN:2,learnHTML:moreBtn('openByteStance()'),frame:portrait('you'),who:'STEP 2 · STANCE',role:'How will you treat the rival?',get body(){return stanceHTML()},get next(){return S.posture?'TO THE MAP ▶':null},go:()=>{if(!S.posture)return;toMap()}};
+  const k=beats.findIndex(x=>x.step==='STANCE');if(k>=0)beats[k]=b;else beats.push(b);beatI=beats.length-1;renderBeat()}
 function openByteStance(){const ev=postureEV(),T=S.roundTips||[];byteDrawer('YOUR STANCE','Weighing the three options',`<div class="lsec"><div class="llbl" style="color:#f2c48a">🐾 THE MATH</div><p>Rival odds: cooperate ${Math.round(ev.pr.coop*100)}% · stay neutral ${Math.round(ev.pr.hedge*100)}% · compete ${Math.round(ev.pr.esc*100)}%</p><ul class="banal">${P.map(k=>`<li><b>${PL[k]}:</b> expected SEC ${ev.sc[k].sec>=0?'+':''}${ev.sc[k].sec.toFixed(1)}, ESC ${ev.sc[k].esc>=0?'+':''}${ev.sc[k].esc.toFixed(1)}</li>`).join('')}</ul></div><div class="lsec"><div class="llbl" style="color:#ffd23f">WEIGH IT</div><p>COOPERATE pays off only if they cooperate too, and they may exploit it. COMPETE can race ahead for one round, but they remember. STAY NEUTRAL is safe but slow. In a repeated game, matching their last move and forgiving now and then tends to win.</p></div>${T.length?`<div class="lsec"><div class="llbl" style="color:#ff8f8f">WATCH-OUTS FOR YOUR ORDERS</div><ul class="banal">${T.map(([t,w])=>`<li><b>${t}</b> ${w}</li>`).join('')}</ul></div>`:''}`)}
 function openByteCrisis(){const I=currentInject,rc=INREC[I.id]?INREC[I.id](S):null;byteDrawer(I.title,'Weighing both options',weighHTML(I,rc))}
 function chooseInject(k){
@@ -2215,10 +2267,9 @@ function chooseInject(k){
   renderHud();SFX.ok();
   const d=Object.keys(S.m).filter(x=>S.m[x]!==before[x]&&LBL[x]).map(x=>{const v=S.m[x]-before[x];const good=BAD.includes(x)?v<0:v>0;return `<span class="${good?'up':'dn'} mt" data-m="${x}">${good?'✓':'✗'} ${LBL[x]} ${v>0?'+':''}${v}</span>`}).join(' · ');
   const chg=Object.keys(S.m).filter(x=>S.m[x]!==before[x]&&LBL[x]);
-  beats.push({step:'YOUR CALL',learn:'out:'+chg.join(','),frame:portrait('brief'),who:curBriefer().n,role:'BRIEFER · OUTCOME',
-    body:`<p class="beattxt" id="beatTxt"></p><div class="beatfx">${d||'No change.'}</div>${chg.length?`<ul class="wlist chgl">${chg.map(x=>{const v=S.m[x]-before[x];return `<li><b>${FULLN[x]}</b> ${PLAIN[x]?'· '+PLAIN[x][v>0?0:1]:''}</li>`}).join('')}</ul><p class="beatsmall">Tap any meter tag to learn what it means.</p>`:''}<div class="beatlbl">WHAT'S NEXT</div><div class="tip"><span class="tipn">1</span><div><b>Choose your stance toward the rival</b></div></div><div class="tip"><span class="tipn">2</span><div><b>Spend your PC on the map</b></div></div><div class="tip"><span class="tipn">3</span><div><b>Tap End Turn</b></div></div>`,
-    type:c.log,next:'YOUR STANCE ▶',go:toStance});
-  beatI++;renderBeat();
+  S.callRes={choice:c.t.replace(/^[AB] · /,''),fx:d,log:c.log};
+  const cb=beats.find(x=>x.stepN===1);if(cb){cb.body=`<p class="beattxt crisis1">You chose <b style="color:#ffd23f">${S.callRes.choice}</b>.</p><div class="beatfx">${d||'No change.'}</div><p class="beatsmall">${c.log||''}</p>`;cb.next='YOUR STANCE ▶';cb.go=toStance;cb.flash=false}
+  toStance();
 }
 
 /* ===================== MAP ===================== */
@@ -3118,7 +3169,7 @@ function renderMap(){
   {const cur=stageIdx();const mk=(dir,i)=>{const e=document.createElement('button');e.className='wnav '+dir;const ok=i>=0&&i<WORLD_META.length;if(!ok){e.style.display='none';return e}const lk=i>cur;e.classList.toggle('lk',lk);e.innerHTML=`<b>${dir==='left'?'◀':'▶'}</b><span>${lk?'🔒 R'+unlockRound(i):WORLD_META[i].name}</span>`;e.onclick=ev=>{ev.stopPropagation();viewWorld(i)};return e};
     map.appendChild(mk('left',vi-1));map.appendChild(mk('right',vi+1));
     const nm=document.createElement('div');nm.className='wname';nm.innerHTML=`<b>${WORLD_META[vi].name}</b><span>${WORLD_META[vi].sub}</span>`;map.appendChild(nm)}
-  if(!guideSeen&&mapMode==='orders'){guideSeen=true;showGuide()}
+  
   map.style.setProperty('--heat',Math.max(0,(S.m.esc-30)/90).toFixed(2));map.classList.toggle('hot',S.m.esc>70);
   updateHint();requestAnimationFrame(fitMap)}
 
@@ -3162,21 +3213,23 @@ function nextRoundTap(){if(S.dead)return endGame();S.round++;if(S.round>S.maxRou
 function showGame(id){const g=document.getElementById('g-play');if(g)g.classList.add('on')}
 function renderBeat(){if(!beats.length)return;setMapMode('story');S.view=stageIdx();if(beatI===0){hero={x:3,y:3};facing='up'}
   const el=document.getElementById('briefDrawer');const n=beats.length;
-  el.innerHTML=`<div class="lsheet briefsheet"><div class="lgrab"></div><div class="bdots">${beats.map((x,i)=>`<i class="${i===beatI?'on':i<beatI?'ok':''}" onclick="gotoBeat(${i})"></i>`).join('')}<button class="lx" aria-label="Close" onclick="closeBrief()">✕</button></div><div class="bcar" id="bcar">${beats.map((b,i)=>`<section class="bslide" data-i="${i}"><div class="pcard${b.flash?' flash':''}"><div class="pchead"><div class="pcframe beatframe">${b.frame}</div><div class="pcname"><b>${b.who}</b><span>${b.role||''}</span></div>${b.learn?learnBtn(b.learn):''}</div><div class="pcbody">${b.body}</div></div></section>`).join('')}</div><div class="bnav"><button onclick="beatBack()" ${beatI===0?'disabled':''}>◀ BACK</button><button class="a" id="bnext" onclick="briefNext()" style="${beats[beatI].next?'':'display:none'}">${beats[beatI].next||'…'}</button></div></div>`;
+  el.innerHTML=`<div class="lsheet briefsheet"><div class="lgrab"></div><div class="bdots">${beats.map((x,i)=>`<i class="${i===beatI?'on':i<beatI?'ok':''}" onclick="gotoBeat(${i})"></i>`).join('')}<button class="lx" aria-label="Close" onclick="closeBrief()">✕</button></div><div class="bcar" id="bcar">${beats.map((b,i)=>`<section class="bslide" data-i="${i}"><div class="pcard${b.flash?' flash':''}"><div class="pchead"><div class="pcframe beatframe">${b.frame}</div><div class="pcname"><b>${b.who}</b><span>${b.role||''}</span></div>${b.learnHTML||(b.learn?learnBtn(b.learn):'')}</div><div class="pcbody">${b.body}</div></div></section>`).join('')}</div><div class="bnav"><button onclick="beatBack()" ${beatI===0?'disabled':''}>◀ BACK</button><button class="a" id="bnext" onclick="briefNext()" style="${beats[beatI].next?'':'display:none'}">${beats[beatI].next||'…'}</button></div></div>`;
   el.classList.add('on');const car=document.getElementById('bcar');car.scrollLeft=beatI*car.clientWidth;
   car.onscroll=()=>{const k=Math.round(car.scrollLeft/car.clientWidth);if(k!==beatI&&k<=maxBeat()){beatI=k;syncBeat()}};
   const b=beats[beatI];const t=el.querySelector(`.bslide[data-i="${beatI}"] #beatTxt`);const fr=el.querySelector(`.bslide[data-i="${beatI}"] .beatframe`);if(t&&b.type){fr&&fr.classList.add('talking');typeInto(t,b.type,()=>{fr&&fr.classList.remove('talking')})}
-  if(b.flash)SFX.bad();else SFX.sel();renderMap()}
+  if(b.flash)SFX.bad();else SFX.sel();setStep(b.stepN||1,b.stepN===2?'Pick one. You and the rival choose at the same time.':b.next?'Tap the green button to continue.':'Tap A or B to see what it means.');renderMap()}
 function maxBeat(){let m=0;for(let i=0;i<beats.length;i++){m=i;if(beats[i].next==null||beats[i].go)break}return m}
-function syncBeat(){const el=document.getElementById('briefDrawer');const b=beats[beatI];el.querySelectorAll('.bdots i').forEach((d,i)=>{d.className=i===beatI?'on':i<beatI?'ok':''});const nb=document.getElementById('bnext');if(nb){nb.textContent=b.next||'…';nb.style.display=b.next?'':'none'}const bk=el.querySelector('.bnav button');if(bk)bk.disabled=beatI===0}
+function syncBeat(){const el=document.getElementById('briefDrawer');const b=beats[beatI];setStep(b.stepN||1,b.stepN===2?(S.posture?'Tap TO THE MAP.':'Pick one. You and the rival choose at the same time.'):b.next?'Tap the green button to continue.':'Tap A or B to see what it means.');el.querySelectorAll('.bdots i').forEach((d,i)=>{d.className=i===beatI?'on':i<beatI?'ok':''});const nb=document.getElementById('bnext');if(nb){nb.textContent=b.next||'…';nb.style.display=b.next?'':'none'}const bk=el.querySelector('.bnav button');if(bk)bk.disabled=beatI===0}
 function gotoBeat(i){if(i>maxBeat())return;beatI=i;const car=document.getElementById('bcar');car.scrollTo({left:i*car.clientWidth,behavior:'smooth'});syncBeat()}
 function refreshSlide(){const el=document.getElementById('briefDrawer');const sl=el.querySelector(`.bslide[data-i="${beatI}"] .pcbody`);if(sl)sl.innerHTML=beats[beatI].body;syncBeat()}
 function beatBack(){if(beatI>0)gotoBeat(beatI-1)}
 function closeBriefNow(){document.getElementById('briefDrawer').classList.remove('on')}
 function closeBrief(){document.getElementById('briefDrawer').classList.remove('on');if(mapMode==='story')toast('TAP ▼ TO REOPEN THE BRIEFING')}
 function reopenBrief(){if(beats.length){document.getElementById('briefDrawer').classList.add('on');const car=document.getElementById('bcar');if(car)car.scrollLeft=beatI*car.clientWidth}}
-function toMap(){closeBriefNow();setMapMode('orders');S.view=stageIdx();renderWorldStrip();renderOrdersCard();renderMap()}
-function renderOrdersCard(){const panel=document.getElementById('panel');if(!panel)return;const n=S.picks.length;panel.innerHTML=`<div class="ohint"><span>${S.posture?'<b style="color:'+PCOL[S.posture]+'">'+PL[S.posture]+'</b> · ':''}${S.pc} PC left · ${n} order${n===1?'':'s'}</span><button class="bytechip" onclick="openMapInfo('plan')"><span class="lbdog">${dogSVG()}</span><span>BYTE</span></button><button onclick="openMapInfo('orders')">📋</button><button onclick="showGuide()">?</button></div>`}
+function toMap(){closeBriefNow();setMapMode('orders');S.view=stageIdx();renderWorldStrip();renderOrdersCard();renderMap();if(S.newStage){toast('NEW BUILDINGS OPEN');S.newStage=null}}
+function renderOrdersCard(){const panel=document.getElementById('panel');if(!panel)return;const n=S.picks.length;panel.innerHTML='';
+  const eb=document.getElementById('endbtn');if(eb)eb.classList.toggle('ready',n>0);
+  if(mapMode==='orders')setStep(3,`<span class="sbstat">${S.posture?'<b style="color:'+PCOL[S.posture]+'">'+PL[S.posture]+'</b> · ':''}<b style="color:#ffd23f">${S.pc} PC</b> left · ${n} order${n===1?'':'s'}<button onclick="openMapInfo('orders')" aria-label="Your orders">📋</button><button onclick="openMapInfo('plan')" aria-label="Ask Byte" class="sbdog">${dogSVG()}</button></span>${n===0?'Walk to the ▼ building and buy an action.':S.pc>=1?'Buy more, or tap END TURN.':'PC spent. Tap END TURN.'}`)}
 function openLoc(L){const dr=document.getElementById('locDrawer');if(!dr)return;SFX.sel();S.locTab=S.locTab||'info';
   document.getElementById('locWho').textContent=L.who;document.getElementById('locRole').textContent=(L.title?L.title+' · ':'')+L.short;document.getElementById('locPt').innerHTML=portrait(L.id);document.getElementById('locLearn').innerHTML='';
   const body=document.getElementById('locBody');const LL=LEARN_LOC[L.id]||[];
@@ -3215,11 +3268,12 @@ function renderResolve(bp,red,cell,log,acc,fog){
    ${log.some(l=>l.startsWith('ACCIDENT'))?`<div class="beatgap">${beatHTML(glitchSVG('width="100%" height="100%"'),'GLITCH','NO ONE ORDERED THIS','<p class="beattxt" style="margin:0">I was only trying to help. Nobody told me the substations mattered.</p>')}</div>`:''}
    <div class="beatgap">${roundReview(bp,red,log,acc)}</div>`;
   S.lastReport={report,bp,red};
-  panel.innerHTML=`<div class="beatsteps">${BEAT_STEPS.map(t=>`<div class="ok">${t}</div>`).join('')}</div><div class="pcard result${strike||hostile?' shake':''}"><div class="pchead"><div class="pcframe">${portrait('rival').replace('<svg','<svg width="100%" height="100%"')}</div><div class="pcname"><b style="color:${col}">THE DIRECTORATE CHOSE ${PL[red]}</b><span>vs your ${PL[bp]} · threat level <b style="color:${tl[1]}">${tl[0]}</b></span></div></div>
+  setStep(4,S.round>=S.maxRounds||S.dead?'Round over. Tap SEE THE ENDING.':'Round over. Tap NEXT ROUND.');const resHTML=`<div class="pcard result${strike||hostile?' shake':''}"><div class="pchead"><div class="pcframe">${portrait('rival').replace('<svg','<svg width="100%" height="100%"')}</div><div class="pcname"><b style="color:${col}">THE DIRECTORATE CHOSE ${PL[red]}</b><span>vs your ${PL[bp]} · threat level <b style="color:${tl[1]}">${tl[0]}</b></span></div></div>
     ${strike?`<div class="strikebox">⚠ ${log.find(l=>l.startsWith('RIVAL STRIKE'))}</div>`:''}
     <div class="rsrow"><span class="rsk">BIGGEST</span><div class="rsfx">${top3||'No change'}</div></div><div class="rsrow"><span class="rsk">LESSON</span><b>${lesson}</b></div>
-    <div class="pcbtns"><button onclick="openReport()">📄 FULL REPORT</button><button onclick="openReport('table')">⊞ PAYOFF TABLE</button>${S.rCon&&S.rCon.length?`<button onclick="openLearn('con:${[...new Set(S.rCon)].join(',')}')">📘 IDEAS</button>`:''}</div>
+    <div class="pcbtns"><button onclick="openReport()">ⓘ WHY? FULL REPORT</button><button onclick="openReport('table')">⊞ PAYOFF TABLE</button>${S.rCon&&S.rCon.length?`<button onclick="openLearn('con:${[...new Set(S.rCon)].join(',')}')">📘 IDEAS</button>`:''}</div>
     <button class="a pcnext" onclick="nextRoundTap()">${S.dead?'SEE THE ENDING ▶':S.round>=S.maxRounds?'SEE THE ENDING ▶':'NEXT ROUND ▶'}</button></div>`;
+  panel.innerHTML='';const bd=document.getElementById('briefDrawer');bd.innerHTML=`<div class="lsheet briefsheet resheet"><div class="lgrab"></div><div class="resbody">${resHTML}</div></div>`;bd.classList.add('on');
   panel.scrollTop=0;const map=document.getElementById('map');if(map){map.classList.remove('strike');if(strike||red==='esc'){void map.offsetWidth;map.classList.add('strike')}}
   if(S.dead){SFX.bad()}else if(acc.sec>0&&acc.esc<=0)SFX.ok();else SFX.bad();
   renderMap()}
@@ -3304,6 +3358,31 @@ function redReason(choice){const R=RIVALS[S.rival];const last=S.hist[S.hist.leng
 <div id="briefDrawer"></div><button id="reopen" class="reopen" onclick="reopenBrief()">▼ BRIEFING</button>
 <div id="locDrawer" onclick="if(event.target===this)closeLoc()"><div class="lsheet locsheet"><div class="lgrab"></div><div class="lhead"><div class="bdpt beatframe" id="locPt"></div><div style="flex:1;min-width:0"><div class="lsub" id="locRole"></div><div class="ltitle" id="locWho"></div></div><span id="locLearn"></span><button class="lx" aria-label="Close" onclick="closeLoc()">✕</button></div><div class="lbody"><div id="locBody"></div></div></div></div>
 <script>(function(){const mw=document.getElementById('mapwrap'),pn=document.getElementById('panel'),ct=document.getElementById('ctrl'),gd=document.getElementById('guide');if(mw&&pn)mw.appendChild(pn);if(mw&&ct)mw.appendChild(ct);const dp=document.getElementById('dpad');if(mw&&dp)mw.appendChild(dp);if(mw&&gd)mw.appendChild(gd);
-})();</script>
+})();
+/* ===== idle finger hint ===== */
+(function(){const IDLE=6500;let t=null,rep=null;const f=document.createElement('div');f.id='finger';f.setAttribute('aria-hidden','true');document.body.appendChild(f);
+  const vis=e=>e&&e.getClientRects().length>0&&e.getBoundingClientRect().width>4;
+  const q=s=>[...document.querySelectorAll(s)].find(vis);
+  const on=id=>{const e=document.getElementById(id);return e&&e.classList.contains('on')};
+  function target(){
+    if(on('optPop'))return q('#optPop .opgo');
+    if(on('learnDrawer'))return q('#learnDrawer .lok')||q('#learnDrawer .lx');
+    if(on('locDrawer')){if(typeof S!=='undefined'&&S&&S.locTab==='info')return q('#locInfo .lok');return q('#locDrawer .aview .card:not(.sel)')||q('#locDrawer .lx')}
+    if(on('briefDrawer')){const pn=q('#briefDrawer .pcnext');if(pn)return pn;const nb=document.getElementById('bnext');if(vis(nb))return nb;const sl='#briefDrawer .bslide[data-i="'+beatI+'"] ';return q(sl+'.optcard')||q(sl+'.stbtn')}
+    const sc=document.querySelector('section.screen.on');if(!sc)return null;
+    if(sc.id==='s-title')return q('.startbtn');
+    if(sc.id==='s-setup')return q('#s-setup .foot button.a');
+    if(sc.id==='s-game'){if(typeof mapMode==='undefined')return null;
+      if(mapMode==='result')return q('.pcnext')||q('#endbtn');
+      if(mapMode==='story')return q('.reopen');
+      if(S.picks.length>0&&(S.pc<1||S.picks.length>=2))return q('#endbtn');
+      const sk=q('#map .seek');if(sk){const r=sk.getBoundingClientRect();const e2=document.elementFromPoint(r.left+r.width/2,r.bottom+30);const tl=e2&&e2.closest&&e2.closest('#map .t');return tl||sk}return q('#endbtn')}
+    return null}
+  function place(){const e=target();if(!e){f.className='';return}const r=e.getBoundingClientRect();const below=r.bottom+50<innerHeight;
+    f.textContent=below?'👆':'👇';f.style.left=Math.min(innerWidth-30,Math.max(30,r.left+r.width*.72))+'px';f.style.top=(below?r.bottom+2:r.top-46)+'px';f.className='on'+(below?'':' dn')}
+  function reset(){f.className='';clearTimeout(t);clearInterval(rep);t=setTimeout(()=>{place();rep=setInterval(place,1200)},IDLE)}
+  ['pointerdown','keydown','touchstart','wheel'].forEach(ev=>window.addEventListener&&window.addEventListener(ev,reset,{capture:true,passive:true}));
+  reset()})();
+</script>
 </body>
 </html>

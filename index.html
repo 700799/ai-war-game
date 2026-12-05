@@ -991,6 +991,43 @@ button.a:not(.optcard),.opbtns .opgo,.bnav button.a,.foot button.a,.lok{backgrou
 .wname{top:auto!important;bottom:8px;font-size:10px!important;opacity:.65;letter-spacing:1px}
 .seek.el{transform:translate(-22%,-110%)!important;align-items:flex-start}.seek.el i{margin-left:14px}
 .seek.er{transform:translate(-78%,-110%)!important;align-items:flex-end}.seek.er i{margin-right:14px}
+
+/* orders tray + picker */
+#dpad,#g-play.mode-orders #ctrl{display:none!important}
+.tray{flex:none;padding:6px 8px calc(8px + env(safe-area-inset-bottom));background:#070813;border-top:2px solid #2a2c55}
+.trhead{font-size:11px;font-weight:800;letter-spacing:1px;color:#9b9ac7;margin-bottom:5px}
+.trgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.trgrid.n1,.trgrid.n3 .trbox:first-child{grid-template-columns:1fr}.trgrid.n3 .trbox:first-child{grid-column:1/-1}
+.trbox{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:7px 9px!important;min-height:46px;background:#10122b!important;border:2px dashed #5a5c8f!important;box-shadow:none!important;border-radius:6px}
+.trbox .trn{font-size:10px;font-weight:800;letter-spacing:.8px;color:#9b9ac7}
+.trbox .trv{font-size:13px;font-weight:700;color:#e6e4f5;line-height:1.2;padding-right:38px}
+.trbox .trc{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:800;color:#06140d}
+.trbox.full{border:2px solid #39ff8a!important;background:#0f2e1c!important}.trbox.full .trv{color:#fff}.trbox.full .trn{color:#7fe3a2}.trbox.full .trc{color:#7fe3a2}
+.trbox.tgt{border:2px solid #ffd23f!important;box-shadow:0 0 14px rgba(255,210,63,.6)!important}.trbox.tgt .trv{color:#ffd23f}
+.trbox.off{opacity:.5}
+.trend{width:100%;margin-top:7px;min-height:48px;font-weight:900!important;font-size:14px!important;letter-spacing:1px;background:#3a1a1a!important;border:3px solid #a04848!important;color:#e9c9c9!important}
+.trend.ready{background:#1f8f45!important;border:4px solid #7dffb0!important;color:#fff!important;box-shadow:0 0 18px #39ff8a!important;animation:goglow 2.2s ease-in-out infinite}
+.pkwhat{font-size:14px!important;line-height:1.35;color:#cfcde6;margin:0 0 8px!important}
+.pkabout{display:inline;padding:1px 6px!important;font-size:11px!important;min-height:0;border-width:1px!important;box-shadow:none!important;color:#ffd23f!important;background:transparent!important;border-color:#ffd23f!important}
+.pklbl{font-size:11px;font-weight:800;letter-spacing:.8px;color:#9b9ac7;margin:8px 0 5px}
+.pklist{display:flex;flex-direction:column;gap:5px}
+.pkrow{display:flex;align-items:center;gap:8px;padding:7px 8px;background:#10122b;border:2px solid #3a3c6a;border-radius:6px;cursor:pointer}
+.pkrow .pkradio{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #7a7cb0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#06140d}
+.pkrow .pkmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.pkrow .pkmain b{font-size:14px;color:#fff;line-height:1.2}
+.pkrow .pkfx{font-size:11.5px;font-weight:700;line-height:1.3}.pkrow .pkfx .mt{pointer-events:none;border:none!important;text-decoration:none!important}
+.pkrow .pkcost{flex:none;font-size:12px;font-weight:800;color:#ffd23f;white-space:nowrap}
+.pkrow.sel{border-color:#39ff8a;background:#0f2e1c;box-shadow:0 0 12px rgba(57,255,138,.45)}.pkrow.sel .pkradio{background:#39ff8a;border-color:#39ff8a}
+.pkrow.dis{opacity:.4}.pkrow.none .pkmain b{color:#9b9ac7;font-weight:600}
+.pkrow .cinfo{width:24px;height:24px;font-size:13px!important}
+.pkpost{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.pkpost button{font-size:10px!important;padding:8px 2px!important}
+.pkcrisis{font-size:12px;color:#ffb3b3;background:#2a1010;border-left:4px solid #ff6a6a;padding:5px 8px;margin-bottom:8px}.pkcrisis b{color:#fff}
+
+.pkrow{padding:5px 8px!important}.pkrow .pkmain b{font-size:13px!important}
+.pkrow .pkfx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px!important}
+.pkrow.none{padding:4px 8px!important}.pklist{gap:4px!important}
+.pkwhat{font-size:13px!important;margin-bottom:6px!important}
+.locsheet{max-height:94dvh!important}
+@media(max-height:700px){.pkwhat{display:none}.pkcrisis{margin-bottom:4px}.pkpost button{padding:6px 2px!important}.pklbl{margin:6px 0 4px}}
 </style>
 </head>
 <body>
@@ -2766,7 +2803,7 @@ function roundReview(bp,red,log,acc){const m=S.m,R=[],N=[];
   return beatHTML(dogSVG('width="100%" height="100%"'),'BYTE','ROUND REVIEW · WHAT\u2019S NEXT',`<div class="beattxt" style="font-size:19px;margin:0">${R.join(' ')}${R.length?'<br>':''}<b style="color:#fff">Next round:</b>${N.slice(0,3).map(([a,b])=>`<br>• <b style="color:#4bd37b">${a}</b> ${b}`).join('')}<br><b style="color:#fff">On pace?</b> DIVIDEND ${m.good}/60 ${m.good>=60?'✓':'✗'} · HARM ${m.harm}/40 ${m.harm<40?'✓':'✗'} · EQUITY ${m.equity}/45 ${m.equity>=45?'✓':'✗'} · ${left} round${left===1?'':'s'} left</div>`)}
 
 /* ===================== RISK ANALYST ===================== */
-const LBL={sec:'SEC',econ:'ECON',trust:'TRUST',ally:'ALLY',esc:'ESC',risk:'RISK',rcap:'RIVAL',ccap:'CRIME',chips:'CHIPS',power:'POWER',talent:'TALENT',subs:'SUBS',good:'DIVIDEND',harm:'HARM',equity:'EQUITY',wellbeing:'WELLBEING',botsafe:'ROBOT SAFETY',modelsec:'MODEL SEC'};
+const LBL={sec:'SECURITY',econ:'ECONOMY',trust:'TRUST',ally:'ALLIES',esc:'ESCALATION',risk:'ACCIDENT RISK',rcap:'RIVAL STRENGTH',ccap:'CRIME',chips:'CHIPS',power:'POWER',talent:'TALENT',subs:'SUBSCRIPTIONS',good:'DIVIDEND',harm:'HARM',equity:'EQUITY',wellbeing:'WELLBEING',botsafe:'ROBOT SAFETY',modelsec:'MODEL SECURITY'};
 const BAD=['esc','risk','rcap','ccap','harm'];
 function fxLine(fx){return Object.entries(fx||{}).filter(([k,v])=>v&&LBL[k]).map(([k,v])=>{const good=BAD.includes(k)?v<0:v>0;return `<span class="${good?'up':'dn'} mt" data-m="${k}">${good?'✓':'✗'} ${LBL[k]} ${v>0?'+':''}${v}</span>`}).join(' · ')||'No direct meter change'}
 const NOTE={fincyber:'Blocks most SI-run bank heists.',otseg:'Blocks most attacks on water, power and pipeline controls.',credits:'Turns cheap tokens into DIVIDEND and EQUITY.',metering:'Stops cheap tokens from feeding scam farms.',redline:'Rival less likely to compete for 2 rounds. If they cross it, answer or lose TRUST.',restraint:'Rival more likely to cooperate next round.',burden:'Stops allies free-riding: +1 SEC each round for 3 rounds.',antitrust:'Fairer gains; slows the biggest labs a little.',toolctl:'Strongest long-term slowdown, but leaks badly without allies.',cloudkyc:'Closes the cloud-rental loophole in export controls.',antismug:'Closes the smuggling loophole; also weakens gangs.',minerals:'Cuts the damage if the rival retaliates with a minerals ban.',redteam:'Biggest MODEL SEC boost. Model attacks become likely once it falls below 60.',provenance:'Stops poisoning and backdoors; also adds SEC.',agentsafe:'Cheapest MODEL SEC boost; limits damage when agents are tricked.',vulnshare:'Cheap; helps every lab patch faster.',weightsec:'Cuts outside theft odds sharply and insider risk a bit.',apiguard:'Blocks about 75% of distillation attempts.',weights:'Open-release odds drop from 55% to 20%. Trade-off: less research, startups and scrutiny.',botcert:'Biggest ROBOT SAFETY boost. Unsafe robots cause incidents once the SI clock passes 40.',botsec:'Also adds SEC: a hijacked robot is a cyberattack with arms.',botliab:'Cheapest ROBOT SAFETY boost.',botprivacy:'Protects TRUST; robots in homes see everything.',botdividend:'Stops robots from draining EQUITY once the SI clock passes 50.',feeds:'Biggest WELLBEING boost. Costs app revenue (SUBS).',phonefree:'Cheapest WELLBEING boost.',retrain:'Offsets the job losses the SI clock causes every round.',audit:'Cheapest EQUITY boost on the board.',privacy:'Protects TRUST; limits surveillance harms.',access:'Raises EQUITY and DIVIDEND together.',kids:'Cuts HARM to young users.',intel:'Reveals the rival\'s likely move; attribution errors drop from 22% to 5%.',harden:'Also shrinks every bad posture hit by 40% and cuts ransomware damage.',
@@ -3171,8 +3208,7 @@ function renderMap(){
     const L=LOCS.find(l=>l.x===x&&l.y===y);
     if(L){const mine=S.picks.filter(id=>ACTIONS.find(a=>a.id===id).loc===L.id);const n=mine.length+(L.id==='wh'&&S.posture?1:0);
       let lbl=L.short,lst='class="lbl"';
-      if(L.id==='wh'&&S.posture){lbl=PL[S.posture]+(mine.length?' +'+mine.length:'');lst=`class="lbl" style="background:${PCOL[S.posture]};color:#000;border-color:#000"`}
-      else if(mine.length){lbl='✔ '+PLATE[mine[0]]+(mine.length>1?' +'+(mine.length-1):'');lst='class="lbl done"'}
+      if(mine.length){lbl='✔ '+L.short;lst='class="lbl done"'}
       const lk=!isUnlocked(L.id);d.className='t loc'+(n?' picked':'')+(lk?' locked':'')+(mapMode==='orders'&&!lk?(canBuy(L.id)?' can':' cant'):'')+(mapMode==='orders'&&L.id===seekTarget()?' target':'')+(y===3?' lab-top':' lab-bot')+(x===0?' lab-l':x===GW-1?' lab-r':'');d.style.setProperty('--ad',(-((x*3+y*5)%11)*0.9).toFixed(1)+'s');
       d.innerHTML=`${sprite(L.id)}<span ${lst}>${lbl}</span>${n?`<span class="badge">✔</span>`:''}${(!n&&window.planShown&&recommendPlan().picks.some(([id])=>ACTIONS.find(a=>a.id===id).loc===L.id))?'<span class="tip">TIP</span>':''}`}
     d.onclick=()=>{walkTo(x,y)};
@@ -3222,7 +3258,7 @@ function walkTo(tx,ty){clearInterval(walkT);const L=LOCS.find(l=>l.x===tx&&l.y==
 function arrive(L){if(!isUnlocked(L.id)){toast('UNLOCKS IN A LATER ROUND');SFX.bad();return}if(mapMode!=='orders'){toast('FINISH THE BRIEFING FIRST');return}openLoc(L)}
 function heroStep(dx,dy){const nx=hero.x+dx,ny=hero.y+dy;if(nx<0||ny<0||nx>=GW||ny>=GH)return;const L=LOCS.find(l=>l.x===nx&&l.y===ny);const PLc=PLACES.find(q=>q.x===nx&&q.y===ny);const road=(ny===3)||(nx===3)||!!PLc||(Math.abs(nx-3)<=1&&Math.abs(ny-3)<=1)||(hero.x!==3&&hero.y!==3);if(!L&&!road){SFX.bad();return}facing=dy<0?'up':'down';step++;hero={x:nx,y:ny};placeHero();SFX.move();if(PLc){openPlace(PLc.id);return}if(L){if(!isUnlocked(L.id)){toast('UNLOCKS IN A LATER ROUND');SFX.bad();return}if(mapMode!=='orders'){toast('FINISH THE BRIEFING FIRST');return}openLoc(L)}}
 document.addEventListener('keydown',e=>{if(!document.getElementById('s-game').classList.contains('on'))return;const k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(k){e.preventDefault();heroStep(...k)}});
-function setMapMode(m){mapMode=m;const g=document.getElementById('g-play');if(!g)return;g.classList.remove('mode-story','mode-orders','mode-result');g.classList.add('mode-'+m);document.body.classList.toggle('story',m==='story');
+function setMapMode(m){mapMode=m;const g=document.getElementById('g-play');if(!g)return;g.classList.remove('mode-story','mode-orders','mode-result');g.classList.add('mode-'+m);document.body.classList.toggle('story',m==='story');try{renderTray();requestAnimationFrame(()=>{try{fitMap()}catch(e){}})}catch(e){}
   const eb=document.getElementById('endbtn');if(eb){eb.textContent=m==='result'?'NEXT ROUND ▶':'END TURN ▶';eb.disabled=(m==='story');eb.onclick=m==='result'?nextRoundTap:endTurnTap}}
 function endTurnTap(){if(mapMode!=='orders'){toast('FINISH THE BRIEFING FIRST');SFX.bad();return}openResolveCheck()}
 function nextRoundTap(){if(S.dead)return endGame();S.round++;if(S.round>S.maxRounds)return endGame();startRound()}
@@ -3243,38 +3279,40 @@ function closeBriefNow(){document.getElementById('briefDrawer').classList.remove
 function closeBrief(){document.getElementById('briefDrawer').classList.remove('on');if(mapMode==='story')toast('TAP ▼ TO REOPEN THE BRIEFING')}
 function reopenBrief(){if(beats.length){document.getElementById('briefDrawer').classList.add('on');const car=document.getElementById('bcar');if(car)car.scrollLeft=beatI*car.clientWidth}}
 function toMap(){closeBriefNow();setMapMode('orders');S.view=stageIdx();renderWorldStrip();renderOrdersCard();renderMap();if(S.newStage){toast('NEW BUILDINGS OPEN');S.newStage=null}}
-function canBuy(locId){return ACTIONS.some(a=>a.loc===locId&&!S.picks.includes(a.id)&&a.cost<=S.pc)}
+function fxShort(fx){const e=Object.entries(fx||{}).filter(([k,v])=>v&&LBL[k]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));if(!e.length)return 'Reveals information';return e.slice(0,2).map(([k,v])=>{const g=BAD.includes(k)?v<0:v>0;return `<span class="${g?'up':'dn'}">${g?'✓':'✗'} ${LBL[k]} ${v>0?'+':''}${v}</span>`}).join(' · ')+(e.length>2?` <span style="color:#9b9ac7">+${e.length-2} more</span>`:'')}
+function canBuy(locId){if(typeof locPick==='function'&&locPick(locId))return false;return ACTIONS.some(a=>a.loc===locId&&!S.picks.includes(a.id)&&a.cost<=S.pc)}
 function seekTarget(){if(mapMode==='story')return 'wh';if(mapMode!=='orders')return null;if(!S.posture)return 'wh';
   const ids=worldLocs(viewIdx());const ok=l=>ids.includes(l)&&isUnlocked(l)&&canBuy(l)&&!S.picks.some(id=>ACTIONS.find(a=>a.id===id).loc===l);
   let P=[];try{P=recommendPlan().picks.map(([id])=>ACTIONS.find(a=>a.id===id).loc)}catch(e){}
   return P.find(l=>l!=='wh'&&ok(l))||ids.find(l=>l!=='wh'&&ok(l))||ids.find(ok)||null}
 function renderOrdersCard(){const panel=document.getElementById('panel');if(!panel)return;const n=S.picks.length;panel.innerHTML='';
-  const eb=document.getElementById('endbtn');if(eb)eb.classList.toggle('ready',n>0);
-  if(mapMode==='orders')setStep(3,`<span class="sbstat">${S.posture?'<b style="color:'+PCOL[S.posture]+'">'+PL[S.posture]+'</b> · ':''}<b style="color:#ffd23f">${S.pc} PC</b> left · ${n} order${n===1?'':'s'}<button onclick="openMapInfo('orders')" aria-label="Your orders">📋</button><button onclick="openMapInfo('plan')" aria-label="Ask Byte" class="sbdog">${dogSVG()}</button></span>${(()=>{const t=seekTarget(),T=t&&LOCS.find(l=>l.id===t);const nm=T?'<b class="sbname">'+T.short.toUpperCase()+'</b>':'';return n===0?(T?'Tap '+nm+' to buy your first action.':'Tap a glowing building to buy an action.'):T?'Tap '+nm+' to buy more, or tap END TURN.':'Nothing else to buy. Tap END TURN.'})()}`)}
-function openLoc(L){const dr=document.getElementById('locDrawer');if(!dr)return;SFX.sel();S.locTab=S.locTab||'info';
-  document.getElementById('locWho').textContent=L.who;document.getElementById('locRole').textContent=(L.title?L.title+' · ':'')+L.short;document.getElementById('locPt').innerHTML=portrait(L.id);document.getElementById('locLearn').innerHTML='';
-  const body=document.getElementById('locBody');const LL=LEARN_LOC[L.id]||[];
-  const info=`<p class="beattxt" id="locTxt" style="margin:0 0 10px"></p>${LL[1]?`<div class="lsec"><div class="llbl">WHAT THIS PLACE DOES</div><p>${LL[1]}</p></div>`:''}${LL[2]?`<div class="lsec"><div class="llbl" style="color:#ff8f8f">WHY IT MATTERS NOW</div><p>${LL[2]}</p></div>`:''}${LL[4]?`<div class="lsec"><div class="llbl" style="color:#4bd37b">THE LESSON</div><p>${LL[4]}</p></div>`:''}<div class="lsec"><div class="llbl">YOU CAN DO HERE</div><ul class="banal">${ACTIONS.filter(a=>a.loc===L.id).map(a=>`<li><b>${a.name}</b> · ${a.cost} PC</li>`).join('')}${L.id==='wh'?'<li><b>Set or change your stance</b></li>':''}</ul></div><button class="a lok" style="margin:12px 0 0" onclick="locTab('act')">ACT HERE ▶</button>`;
-  body.innerHTML=`<div class="ltabs"><button class="${S.locTab==='info'?'on':''}" onclick="locTab('info')">ⓘ INFO</button><button class="${S.locTab==='act'?'on':''}" onclick="locTab('act')">⚡ ACT · ${S.pc} PC</button></div><div id="locInfo" class="ltab${S.locTab==='info'?' on':''}">${info}</div><div id="locAct" class="ltab${S.locTab==='act'?' on':''}"></div>`;
-  const act=document.getElementById('locAct');act.innerHTML=`<p class="small" style="margin-bottom:10px">Tap a card to buy it. Tap again to undo. <b style="color:var(--gold)">${S.pc} PC</b> left.</p>`;
-  if(L.id==='wh'){const box=document.createElement('div');box.className='box';box.innerHTML=`<h2>YOUR STANCE: <span style="color:${PCOL[S.posture]||'#fff'}">${S.posture?PL[S.posture]:'NOT SET'}</span></h2><p class="small">Change it any time before End Turn.</p><div class="post">${P.map(k=>`<button class="${S.posture===k?'sel':''}" onclick="S.posture='${k}';SFX.ok();openLoc(LOCS[0])">${PL[k]}</button>`).join('')}</div>`;act.appendChild(box);act.appendChild(matrixEl(null,null))}
-  if(L.id==='soc'&&S.flags.tmodel){const tb=document.createElement('div');tb.className='box';tb.style.marginBottom='12px';tb.innerHTML=`<h3>THREAT MODEL</h3><p class="small" style="margin-top:6px">${S.tmReveal}</p></div>`;act.appendChild(tb)}
-  const cardsArr=[];ACTIONS.filter(a=>a.loc===L.id).forEach(a=>{const picked=S.picks.includes(a.id);
-    const c=document.createElement('div');c.className='card'+(picked?' sel':'');
-    c.innerHTML=`<div class="chead"><div class="cname">${picked?'✔ ':''}${a.name}</div><div class="cost">${a.cost} PC</div><button class="cinfo" aria-label="Learn more" onclick="event.stopPropagation();openByteCard('${a.id}')">i</button></div><div class="tag">${a.tag}</div><p>${a.desc}</p><div class="cfx">${fxLine(a.fx)}</div>`;
-    c.onclick=()=>{if(picked){S.picks=S.picks.filter(x=>x!==a.id);S.pc+=a.cost;delete S.flags[a.flag];SFX.sel()}else{if(S.pc<a.cost){toast('NOT ENOUGH PC');SFX.bad();return}S.picks.push(a.id);S.pc-=a.cost;S.flags[a.flag]=true;if(a.id==='intel')S.intelReveal=redIntel();if(a.id==='tmodel')S.tmReveal=threatModel();SFX.ok()}renderHud();S.cardIdx=S.cardIdx||{};openLoc(L)};
-    cardsArr.push(c)});
-  if(cardsArr.length){S.cardIdx=S.cardIdx||{};let ci=Math.min(S.cardIdx[L.id]||0,cardsArr.length-1);
-    const car=document.createElement('div');car.className='acar';car.innerHTML=`<button class="anav l" aria-label="Previous">◀</button><div class="aview"></div><button class="anav r" aria-label="Next">▶</button>`;
-    const dots=document.createElement('div');dots.className='adots';
-    const view=car.querySelector('.aview');
-    const show=i=>{ci=(i+cardsArr.length)%cardsArr.length;S.cardIdx[L.id]=ci;view.innerHTML='';view.appendChild(cardsArr[ci]);dots.innerHTML=cardsArr.map((_,k)=>`<i class="${k===ci?'on':''}"></i>`).join('')+`<span>${ci+1} / ${cardsArr.length}</span>`};
-    car.querySelector('.l').onclick=()=>{SFX.sel();show(ci-1)};car.querySelector('.r').onclick=()=>{SFX.sel();show(ci+1)};
-    let x0=null;view.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});view.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){SFX.sel();show(ci+(dx<0?1:-1))}});
-    show(ci);act.appendChild(car);act.appendChild(dots)}
-  {const fr=document.getElementById('locPt');fr.classList.add('talking');const tx=document.getElementById('locTxt');if(tx)typeInto(tx,L.intro,()=>fr.classList.remove('talking'))}
+  renderTray();
+  if(mapMode==='orders')setStep(3,`<span class="sbstat">${S.posture?'<b style="color:'+PCOL[S.posture]+'">'+PL[S.posture]+'</b> · ':''}<b style="color:#ffd23f">${S.pc} PC</b> left · ${n} order${n===1?'':'s'}<button onclick="openMapInfo('orders')" aria-label="Your orders">📋</button><button onclick="openMapInfo('plan')" aria-label="Ask Byte" class="sbdog">${dogSVG()}</button></span>${(()=>{const t=seekTarget(),T=t&&LOCS.find(l=>l.id===t);const nm=T?'<b class="sbname">'+T.short.toUpperCase()+'</b>':'';return n===0?(T?'Fill a box below. Start with '+nm+'.':'Fill a box below.'):T?'Fill another box, or tap END TURN.':'All set. Tap END TURN.'})()}`)}
+function locPick(locId){return S.picks.find(id=>ACTIONS.find(a=>a.id===id).loc===locId)||null}
+function pickOrder(locId,aid){const cur=S.picks.filter(id=>ACTIONS.find(a=>a.id===id).loc===locId);
+  cur.forEach(id=>{const a=ACTIONS.find(x=>x.id===id);S.pc+=a.cost;delete S.flags[a.flag]});S.picks=S.picks.filter(id=>!cur.includes(id));
+  if(aid&&!cur.includes(aid)||aid&&cur.length>1){const a=ACTIONS.find(x=>x.id===aid);if(S.pc<a.cost){toast('NOT ENOUGH POLITICAL CAPITAL');SFX.bad()}else{S.picks.push(aid);S.pc-=a.cost;S.flags[a.flag]=true;if(aid==='intel')S.intelReveal=redIntel();if(aid==='tmodel')S.tmReveal=threatModel();SFX.ok()}}
+  else SFX.sel();
+  renderHud();closeLoc()}
+function openLoc(L){const dr=document.getElementById('locDrawer');if(!dr)return;SFX.sel();
+  document.getElementById('locWho').textContent=L.short;document.getElementById('locRole').textContent=L.who+(L.title?' · '+L.title:'');document.getElementById('locPt').innerHTML=portrait(L.id);document.getElementById('locLearn').innerHTML='';
+  const body=document.getElementById('locBody');const LL=LEARN_LOC[L.id]||[];const what=(LL[1]||L.intro||'').split(/(?<=[.!?])\s/)[0];
+  const cur=locPick(L.id),curA=cur&&ACTIONS.find(a=>a.id===cur),budget=S.pc+(curA?curA.cost:0);
+  const rows=ACTIONS.filter(a=>a.loc===L.id).map(a=>{const sel=a.id===cur,dis=!sel&&a.cost>budget;
+    return `<div class="pkrow${sel?' sel':''}${dis?' dis':''}" onclick="${dis?"toast('NOT ENOUGH POLITICAL CAPITAL')":`pickOrder('${L.id}','${a.id}')`}"><span class="pkradio">${sel?'✔':''}</span><span class="pkmain"><b>${a.name}</b><span class="pkfx">${fxShort(a.fx)}</span></span><span class="pkcost">${a.cost} PC</span><button class="cinfo" aria-label="Learn more" onclick="event.stopPropagation();openByteCard('${a.id}')">i</button></div>`}).join('');
+  const none=`<div class="pkrow none${cur?'':' sel'}" onclick="pickOrder('${L.id}',null)"><span class="pkradio">${cur?'':'✔'}</span><span class="pkmain"><b>No order here</b></span><span class="pkcost">0 PC</span></div>`;
+  const stance=L.id==='wh'?`<div class="pklbl">YOUR STANCE</div><div class="post pkpost">${P.map(k=>`<button class="${S.posture===k?'sel':''}" onclick="S.posture='${k}';SFX.ok();openLoc(LOCS[0])">${PL[k]}</button>`).join('')}</div>`:'';
+  const tm=L.id==='soc'&&S.flags.tmodel?`<div class="callres">${S.tmReveal}</div>`:'';
+  body.innerHTML=`${currentInject?`<div class="pkcrisis">⚡ This round: <b>${currentInject.title}</b></div>`:''}<p class="pkwhat">${what} <button class="pkabout" onclick="openLearn('loc:${L.id}')">ⓘ more</button></p>${stance}${tm}<div class="pklbl">PICK ONE ORDER · <b style="color:#ffd23f">${budget} Political Capital</b> to spend</div><div class="pklist">${rows}${none}</div>`;
   dr.classList.add('on');const lb=dr.querySelector('.lbody');if(lb)lb.scrollTop=0}
-function locTab(t){S.locTab=t;document.querySelectorAll('#locBody .ltabs button').forEach((b,i)=>b.classList.toggle('on',(i===0)===(t==='info')));document.getElementById('locInfo').classList.toggle('on',t==='info');document.getElementById('locAct').classList.toggle('on',t==='act');SFX.sel()}
+function locTab(t){}
+function renderTray(){const el=document.getElementById('tray');if(!el)return;if(mapMode!=='orders'){el.innerHTML='';el.style.display='none';return}el.style.display='';
+  const ids=worldLocs(viewIdx()).filter(id=>isUnlocked(id)&&ACTIONS.some(a=>a.loc===id));const tgt=seekTarget();
+  const boxes=ids.map(id=>{const L=LOCS.find(l=>l.id===id),cur=locPick(id),a=cur&&ACTIONS.find(x=>x.id===cur);const can=canBuy(id);
+    return `<button class="trbox${a?' full':''}${id===tgt?' tgt':''}${!a&&!can?' off':''}" onclick="openLoc(LOCS.find(l=>l.id==='${id}'))"><span class="trn">${L.short.toUpperCase()}</span><span class="trv">${a?'✔ '+a.name:can?'Choose an order ▾':'Not enough PC'}</span>${a?`<span class="trc">${a.cost} PC</span>`:''}</button>`}).join('');
+  const n=S.picks.length;
+  el.innerHTML=`<div class="trhead">YOUR ORDERS · ${WORLD_META[viewIdx()].name}</div><div class="trgrid n${ids.length}">${boxes}</div><button class="trend${n?' ready':''}" onclick="endTurnTap()">END TURN ▶</button>`;
+  requestAnimationFrame(()=>{try{fitMap()}catch(e){}})}
 function closeLoc(){const dr=document.getElementById('locDrawer');if(dr)dr.classList.remove('on');renderHud();renderOrdersCard();if(typeof renderMapOnly==='function')renderMapOnly();else renderMap()}
 function threatLevel(){const m=S.m;const v=m.rcap*.5+m.esc*.5+(S.rival==='hardliner'?8:S.rival==='opportunist'?4:0);return v>=70?['SEVERE','#ff2a2a']:v>=55?['HIGH','#ff5c5c']:v>=42?['ELEVATED','#ffb000']:['LOW','#4bd37b']}
 function renderResolve(bp,red,cell,log,acc,fog){
@@ -3388,7 +3426,7 @@ function redReason(choice){const R=RIVALS[S.rival];const last=S.hist[S.hist.leng
   function target(){
     if(on('optPop'))return q('#optPop .opgo');
     if(on('learnDrawer'))return q('#learnDrawer .lok')||q('#learnDrawer .lx');
-    if(on('locDrawer')){if(typeof S!=='undefined'&&S&&S.locTab==='info')return q('#locInfo .lok');return q('#locDrawer .aview .card:not(.sel)')||q('#locDrawer .lx')}
+    if(on('locDrawer'))return q('#locDrawer .pkrow:not(.dis):not(.sel):not(.none)')||q('#locDrawer .lx');
     if(on('briefDrawer')){const pn=q('#briefDrawer .pcnext');if(pn)return pn;const nb=document.getElementById('bnext');if(vis(nb))return nb;const sl='#briefDrawer .bslide[data-i="'+beatI+'"] ';return q(sl+'.optcard')||q(sl+'.stbtn')}
     const sc=document.querySelector('section.screen.on');if(!sc)return null;
     if(sc.id==='s-title')return q('.startbtn');
@@ -3396,14 +3434,16 @@ function redReason(choice){const R=RIVALS[S.rival];const last=S.hist[S.hist.leng
     if(sc.id==='s-game'){if(typeof mapMode==='undefined')return null;
       if(mapMode==='result')return q('.pcnext')||q('#endbtn');
       if(mapMode==='story')return q('.reopen');
-      if(S.picks.length>0&&(S.pc<1||S.picks.length>=2))return q('#endbtn');
-      const sk=q('#map .seek');if(sk){const r=sk.getBoundingClientRect();const e2=document.elementFromPoint(r.left+r.width/2,r.bottom+30);const tl=e2&&e2.closest&&e2.closest('#map .t');return tl||sk}return q('#endbtn')}
+      if(!seekTarget()||S.picks.length>=2)return q('#tray .trend');const tb=q('#tray .trbox.tgt');if(tb)return tb;
+      const sk=q('#map .seek');if(sk){const r=sk.getBoundingClientRect();const e2=document.elementFromPoint(r.left+r.width/2,r.bottom+30);const tl=e2&&e2.closest&&e2.closest('#map .t');return tl||sk}return q('#tray .trend')}
     return null}
   function place(){const e=target();if(!e){f.className='';return}const r=e.getBoundingClientRect();const below=r.bottom+50<innerHeight;
     if(e.classList.contains('t')){f.textContent='👆';f.style.left=(r.left+r.width*.62)+'px';f.style.top=(r.top+r.height*.42)+'px';f.className='on';return}f.textContent=below?'👆':'👇';f.style.left=Math.min(innerWidth-30,Math.max(30,r.left+r.width*.72))+'px';f.style.top=(below?r.bottom+2:r.top-46)+'px';f.className='on'+(below?'':' dn')}
   function reset(){f.className='';clearTimeout(t);clearInterval(rep);t=setTimeout(()=>{place();rep=setInterval(place,1200)},IDLE)}
   ['pointerdown','keydown','touchstart','wheel'].forEach(ev=>window.addEventListener&&window.addEventListener(ev,reset,{capture:true,passive:true}));
   reset()})();
+
+(function(){const g=document.getElementById('g-play');if(!g||document.getElementById('tray'))return;const t=document.createElement('div');t.id='tray';t.className='tray';t.style.display='none';const mw=document.getElementById('mapwrap');if(mw&&mw.parentElement===g)mw.insertAdjacentElement('afterend',t);else g.appendChild(t)})();
 </script>
 </body>
 </html>

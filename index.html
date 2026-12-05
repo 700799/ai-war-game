@@ -975,6 +975,22 @@ button.a:not(.optcard),.opbtns .opgo,.bnav button.a,.foot button.a,.lok{backgrou
 .sbstat{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:#cfcde6;margin-bottom:3px}
 .sbstat button{padding:2px 6px!important;font-size:12px!important;min-height:0;box-shadow:2px 2px 0 #000!important;border-width:2px!important}
 .sbstat .sbdog{width:28px;height:26px;padding:0!important;overflow:hidden}.sbstat .sbdog svg{width:100%;height:100%;display:block}
+
+/* map guidance: what can I tap? */
+#wstrip{display:none!important}
+.sbname{color:#39ff8a;text-shadow:0 0 8px rgba(57,255,138,.6)}
+#g-play.mode-orders .t.loc.can{box-shadow:inset 0 0 0 3px #39ff8a,0 0 14px rgba(57,255,138,.55)!important}
+#g-play.mode-orders .t.loc.cant:not(.picked){opacity:.45}
+#g-play.mode-orders .t.place{opacity:.35}
+.t.loc.can::before{content:'BUY';position:absolute;top:-7px;right:-5px;z-index:7;background:#39ff8a;color:#06140d;font-weight:900;font-size:10px;letter-spacing:.5px;padding:2px 5px;border:2px solid #000;border-radius:8px}
+.t.loc.target{box-shadow:inset 0 0 0 4px #ffd23f,0 0 22px #ffd23f!important;animation:tgtPulse 1.6s ease-in-out infinite}
+@keyframes tgtPulse{50%{box-shadow:inset 0 0 0 4px #ffd23f,0 0 34px 6px #ffd23f}}
+.seek{z-index:20!important;display:flex;flex-direction:column;align-items:center;line-height:1}
+.seek b{font-size:11px;font-weight:900;letter-spacing:.5px;background:#ffd23f;color:#14121f;padding:3px 7px;border:2px solid #000;border-radius:9px;text-shadow:none;white-space:nowrap}
+.seek i{font-size:20px}
+.wname{top:auto!important;bottom:8px;font-size:10px!important;opacity:.65;letter-spacing:1px}
+.seek.el{transform:translate(-22%,-110%)!important;align-items:flex-start}.seek.el i{margin-left:14px}
+.seek.er{transform:translate(-78%,-110%)!important;align-items:flex-end}.seek.er i{margin-right:14px}
 </style>
 </head>
 <body>
@@ -3157,15 +3173,15 @@ function renderMap(){
       let lbl=L.short,lst='class="lbl"';
       if(L.id==='wh'&&S.posture){lbl=PL[S.posture]+(mine.length?' +'+mine.length:'');lst=`class="lbl" style="background:${PCOL[S.posture]};color:#000;border-color:#000"`}
       else if(mine.length){lbl='✔ '+PLATE[mine[0]]+(mine.length>1?' +'+(mine.length-1):'');lst='class="lbl done"'}
-      const lk=!isUnlocked(L.id);d.className='t loc'+(n?' picked':'')+(lk?' locked':'')+(y===3?' lab-top':' lab-bot')+(x===0?' lab-l':x===GW-1?' lab-r':'');d.style.setProperty('--ad',(-((x*3+y*5)%11)*0.9).toFixed(1)+'s');
+      const lk=!isUnlocked(L.id);d.className='t loc'+(n?' picked':'')+(lk?' locked':'')+(mapMode==='orders'&&!lk?(canBuy(L.id)?' can':' cant'):'')+(mapMode==='orders'&&L.id===seekTarget()?' target':'')+(y===3?' lab-top':' lab-bot')+(x===0?' lab-l':x===GW-1?' lab-r':'');d.style.setProperty('--ad',(-((x*3+y*5)%11)*0.9).toFixed(1)+'s');
       d.innerHTML=`${sprite(L.id)}<span ${lst}>${lbl}</span>${n?`<span class="badge">✔</span>`:''}${(!n&&window.planShown&&recommendPlan().picks.some(([id])=>ACTIONS.find(a=>a.id===id).loc===L.id))?'<span class="tip">TIP</span>':''}`}
     d.onclick=()=>{walkTo(x,y)};
     map.appendChild(d)}
   const h=document.createElement('div');h.className='hero';h.id='hero';map.appendChild(h);placeHero();
   if(S.m.risk>50){const g=document.createElement('div');g.className='glitch';g.style.left=5*TP+'%';g.style.top=(RT(2)+RHP(2)/2-RHP(0)/2)+'%';g.style.height=RHP(0)+'%';g.innerHTML=glitchSVG();g.onclick=e=>{e.stopPropagation();toast(`GLITCH · ROGUE SI · RISK ${S.m.risk}`);SFX.bad()};map.appendChild(g)}
   {const m=S.m;const ng=Math.max(0,Math.min(2,Math.floor((m.ccap-35)/15)));[[1,2],[5,4]].slice(0,ng).forEach(([gx,gy])=>{const g=document.createElement('div');g.className='gang';g.style.left=gx*TP+'%';g.style.top=(RT(gy)+RHP(gy)/2-RHP(0)/2)+'%';g.style.height=RHP(0)+'%';g.innerHTML=icon('skull','width="60%" height="60%"');map.appendChild(g)})}
-  {let tgt=null;if(mapMode==='story')tgt='wh';else if(mapMode==='orders'){if(!S.posture)tgt='wh';else{const P=recommendPlan().picks.map(([id])=>ACTIONS.find(a=>a.id===id).loc).filter(l=>ids.includes(l)&&!S.picks.some(id=>ACTIONS.find(a=>a.id===id).loc===l));tgt=P[0]||ids.find(l=>l!=='wh'&&isUnlocked(l)&&!S.picks.some(id=>ACTIONS.find(a=>a.id===id).loc===l))||null}}
-    const TL=tgt&&LOCS.find(l=>l.id===tgt);if(TL&&TL.x>=0){const sk=document.createElement('div');sk.className='seek';sk.style.left=(TL.x*TP+TP/2)+'%';sk.style.top=(RT(TL.y))+'%';sk.innerHTML='<i>▼</i>';map.appendChild(sk)}}
+  {let tgt=seekTarget();
+    const TL=tgt&&LOCS.find(l=>l.id===tgt);if(TL&&TL.x>=0){const sk=document.createElement('div');sk.className='seek'+(TL.x===0?' el':TL.x===GW-1?' er':'');sk.style.left=(TL.x*TP+TP/2)+'%';sk.style.top=(RT(TL.y))+'%';sk.innerHTML=mapMode==='orders'?'<b>TAP HERE</b><i>▼</i>':'<i>▼</i>';map.appendChild(sk)}}
   {const cur=stageIdx();const mk=(dir,i)=>{const e=document.createElement('button');e.className='wnav '+dir;const ok=i>=0&&i<WORLD_META.length;if(!ok){e.style.display='none';return e}const lk=i>cur;e.classList.toggle('lk',lk);e.innerHTML=`<b>${dir==='left'?'◀':'▶'}</b><span>${lk?'🔒 R'+unlockRound(i):WORLD_META[i].name}</span>`;e.onclick=ev=>{ev.stopPropagation();viewWorld(i)};return e};
     map.appendChild(mk('left',vi-1));map.appendChild(mk('right',vi+1));
     const nm=document.createElement('div');nm.className='wname';nm.innerHTML=`<b>${WORLD_META[vi].name}</b><span>${WORLD_META[vi].sub}</span>`;map.appendChild(nm)}
@@ -3227,9 +3243,14 @@ function closeBriefNow(){document.getElementById('briefDrawer').classList.remove
 function closeBrief(){document.getElementById('briefDrawer').classList.remove('on');if(mapMode==='story')toast('TAP ▼ TO REOPEN THE BRIEFING')}
 function reopenBrief(){if(beats.length){document.getElementById('briefDrawer').classList.add('on');const car=document.getElementById('bcar');if(car)car.scrollLeft=beatI*car.clientWidth}}
 function toMap(){closeBriefNow();setMapMode('orders');S.view=stageIdx();renderWorldStrip();renderOrdersCard();renderMap();if(S.newStage){toast('NEW BUILDINGS OPEN');S.newStage=null}}
+function canBuy(locId){return ACTIONS.some(a=>a.loc===locId&&!S.picks.includes(a.id)&&a.cost<=S.pc)}
+function seekTarget(){if(mapMode==='story')return 'wh';if(mapMode!=='orders')return null;if(!S.posture)return 'wh';
+  const ids=worldLocs(viewIdx());const ok=l=>ids.includes(l)&&isUnlocked(l)&&canBuy(l)&&!S.picks.some(id=>ACTIONS.find(a=>a.id===id).loc===l);
+  let P=[];try{P=recommendPlan().picks.map(([id])=>ACTIONS.find(a=>a.id===id).loc)}catch(e){}
+  return P.find(l=>l!=='wh'&&ok(l))||ids.find(l=>l!=='wh'&&ok(l))||ids.find(ok)||null}
 function renderOrdersCard(){const panel=document.getElementById('panel');if(!panel)return;const n=S.picks.length;panel.innerHTML='';
   const eb=document.getElementById('endbtn');if(eb)eb.classList.toggle('ready',n>0);
-  if(mapMode==='orders')setStep(3,`<span class="sbstat">${S.posture?'<b style="color:'+PCOL[S.posture]+'">'+PL[S.posture]+'</b> · ':''}<b style="color:#ffd23f">${S.pc} PC</b> left · ${n} order${n===1?'':'s'}<button onclick="openMapInfo('orders')" aria-label="Your orders">📋</button><button onclick="openMapInfo('plan')" aria-label="Ask Byte" class="sbdog">${dogSVG()}</button></span>${n===0?'Walk to the ▼ building and buy an action.':S.pc>=1?'Buy more, or tap END TURN.':'PC spent. Tap END TURN.'}`)}
+  if(mapMode==='orders')setStep(3,`<span class="sbstat">${S.posture?'<b style="color:'+PCOL[S.posture]+'">'+PL[S.posture]+'</b> · ':''}<b style="color:#ffd23f">${S.pc} PC</b> left · ${n} order${n===1?'':'s'}<button onclick="openMapInfo('orders')" aria-label="Your orders">📋</button><button onclick="openMapInfo('plan')" aria-label="Ask Byte" class="sbdog">${dogSVG()}</button></span>${(()=>{const t=seekTarget(),T=t&&LOCS.find(l=>l.id===t);const nm=T?'<b class="sbname">'+T.short.toUpperCase()+'</b>':'';return n===0?(T?'Tap '+nm+' to buy your first action.':'Tap a glowing building to buy an action.'):T?'Tap '+nm+' to buy more, or tap END TURN.':'Nothing else to buy. Tap END TURN.'})()}`)}
 function openLoc(L){const dr=document.getElementById('locDrawer');if(!dr)return;SFX.sel();S.locTab=S.locTab||'info';
   document.getElementById('locWho').textContent=L.who;document.getElementById('locRole').textContent=(L.title?L.title+' · ':'')+L.short;document.getElementById('locPt').innerHTML=portrait(L.id);document.getElementById('locLearn').innerHTML='';
   const body=document.getElementById('locBody');const LL=LEARN_LOC[L.id]||[];
@@ -3379,7 +3400,7 @@ function redReason(choice){const R=RIVALS[S.rival];const last=S.hist[S.hist.leng
       const sk=q('#map .seek');if(sk){const r=sk.getBoundingClientRect();const e2=document.elementFromPoint(r.left+r.width/2,r.bottom+30);const tl=e2&&e2.closest&&e2.closest('#map .t');return tl||sk}return q('#endbtn')}
     return null}
   function place(){const e=target();if(!e){f.className='';return}const r=e.getBoundingClientRect();const below=r.bottom+50<innerHeight;
-    f.textContent=below?'👆':'👇';f.style.left=Math.min(innerWidth-30,Math.max(30,r.left+r.width*.72))+'px';f.style.top=(below?r.bottom+2:r.top-46)+'px';f.className='on'+(below?'':' dn')}
+    if(e.classList.contains('t')){f.textContent='👆';f.style.left=(r.left+r.width*.62)+'px';f.style.top=(r.top+r.height*.42)+'px';f.className='on';return}f.textContent=below?'👆':'👇';f.style.left=Math.min(innerWidth-30,Math.max(30,r.left+r.width*.72))+'px';f.style.top=(below?r.bottom+2:r.top-46)+'px';f.className='on'+(below?'':' dn')}
   function reset(){f.className='';clearTimeout(t);clearInterval(rep);t=setTimeout(()=>{place();rep=setInterval(place,1200)},IDLE)}
   ['pointerdown','keydown','touchstart','wheel'].forEach(ev=>window.addEventListener&&window.addEventListener(ev,reset,{capture:true,passive:true}));
   reset()})();

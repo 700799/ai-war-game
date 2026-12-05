@@ -866,6 +866,32 @@ button{font-weight:800;letter-spacing:.3px}
 #optPop{z-index:95!important}.optcard{min-height:66px!important;padding:9px 12px!important}.bnav button:only-child,.bnav button[style*='none']~*{flex:1}
 .callhint{margin:6px 0 0!important}
 .scib .beatsmall,.scib small{display:none!important}.scib p{font-size:15px!important;line-height:1.35!important}.scib{padding:8px!important}.scib .scipt,.scib .pcframe{width:56px!important;height:56px!important}
+
+/* setup: one screen, no scroll */
+#s-setup .scroll{overflow:hidden!important;padding:8px 10px!important;gap:8px!important;display:flex;flex-direction:column;justify-content:center}
+#s-setup .box{padding:10px!important;margin:0!important}
+#s-setup h2{font-size:13px!important;margin:0 0 6px!important}
+#s-setup .rcard{display:flex!important;align-items:center;gap:12px;width:100%;min-height:0!important;padding:8px 10px!important;margin-top:6px!important}
+#s-setup .rframe{width:52px!important;height:52px!important;flex:none}
+#s-setup .rname{font-size:14px!important;display:block}
+#s-setup .rdesc{font-size:14px!important;line-height:1.2!important;color:#cfcde6;display:block;margin-top:2px}
+#s-setup .rtick{margin-left:auto}
+#s-setup .row{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px}
+#s-setup .ocard{padding:8px 4px!important;min-height:0!important}
+#s-setup .ocard .oic,#s-setup .ocard .pips{display:none!important}
+#s-setup .olbl{font-size:12px!important}
+#s-setup .osub{font-size:11px!important;line-height:1.25!important}
+
+#s-setup #rivals{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px}
+#s-setup .rcard{flex-direction:column!important;text-align:center;gap:6px!important;margin-top:0!important;padding:8px 4px!important;position:relative}
+#s-setup .rinfo{display:block;min-width:0}
+#s-setup .rname{font-size:12px!important;line-height:1.15}
+#s-setup .rdesc{font-size:12px!important}
+#s-setup .rframe{width:48px!important;height:48px!important}
+#s-setup .rtick{position:absolute;top:2px;right:4px;margin:0;font-size:14px}
+#s-setup .scroll{gap:6px!important;padding:6px 10px!important}
+#s-setup .box{padding:8px!important}
+#s-setup .ocard .osub{white-space:normal}
 </style>
 </head>
 <body>
@@ -1051,8 +1077,7 @@ button{font-weight:800;letter-spacing:.3px}
 <section class="screen" id="s-setup">
   <div class="scroll">
     <div class="box">
-      <h2>SELECT RIVAL DOCTRINE</h2>
-      <p class="small">Who sits across the table shapes every payoff.</p>
+      <h2>YOUR RIVAL</h2>
       <div class="opt" id="rivals"></div>
     </div>
     <div class="box">
@@ -1061,7 +1086,6 @@ button{font-weight:800;letter-spacing:.3px}
     </div>
     <div class="box">
       <h2>GAME LENGTH</h2>
-      <p class="small">Same 2027–2030 story. Shorter games move faster. Quick fits a class period.</p>
       <div class="row" id="lens" style="margin-top:6px"></div>
     </div>
   </div>
@@ -1148,9 +1172,9 @@ button{font-weight:800;letter-spacing:.3px}
 <script>
 /* ===================== DATA ===================== */
 const RIVALS = {
-  realist:{name:'CAUTIOUS REALIST',desc:'Reciprocates. Punishes exploitation once, then forgives. Values regime stability over gains.',coop:.55,esc:.25,memory:1,grudge:.5},
-  opportunist:{name:'OPPORTUNIST',desc:'Probes for weakness. Exploits cooperation when it can get away with it. Backs off when you hit back.',coop:.3,esc:.45,memory:2,grudge:.3},
-  hardliner:{name:'HARDLINER',desc:'Believes conflict is inevitable. Reads cooperation as weakness. Only credible deterrence changes its math.',coop:.15,esc:.65,memory:3,grudge:.8},
+  realist:{name:'CAUTIOUS REALIST',desc:'Fair but firm',tag:'Reciprocates',coop:.55,esc:.25,memory:1,grudge:.5},
+  opportunist:{name:'OPPORTUNIST',desc:'Probes for weakness',tag:'Opportunistic',coop:.3,esc:.45,memory:2,grudge:.3},
+  hardliner:{name:'HARDLINER',desc:'Expects conflict',tag:'Tough',coop:.15,esc:.65,memory:3,grudge:.8},
 };
 const LENGTHS={quick:{r:4,label:'QUICK · 4'},std:{r:6,label:'STANDARD · 6'},full:{r:8,label:'FULL · 8'}};
 let glen='std';
@@ -1777,7 +1801,7 @@ function renderSetup(){
   const r=document.getElementById('rivals');r.innerHTML='';
   for(const k in RIVALS){const R=RIVALS[k];const b=document.createElement('button');b.className='rcard'+(k===rival?' sel':'');
     const bar=(lbl,v,col)=>`<div class="rbar"><span>${lbl}</span><i><b style="width:${Math.round(v*100)}%;background:${col}"></b></i></div>`;
-    b.innerHTML=`<span class="rframe">${EMBLEM[k]}</span><span class="rinfo"><span class="rname">${R.name}</span><span class="rdesc">${R.desc}</span>${bar('COOPERATES',R.coop/.6,'#4bd37b')}${bar('COMPETES',R.esc/.7,'#ff5c5c')}<span class="rmem">REMEMBERS ${R.memory} ROUND${R.memory>1?'S':''} OF YOUR MOVES</span></span>${k===rival?'<span class="rtick">✔</span>':''}`;
+    b.innerHTML=`<span class="rframe">${EMBLEM[k]}</span><span class="rinfo"><span class="rname">${R.name}</span><span class="rdesc">${R.desc}</span></span>${k===rival?'<span class="rtick">✔</span>':''}`;
     b.onclick=()=>{rival=k;renderSetup();SFX.sel()};r.appendChild(b)}
   const d=document.getElementById('diffs');d.innerHTML='';
   for(const k in DIFFS){const b=document.createElement('button');b.className='ocard'+(k===diff?' sel':'');b.innerHTML=`<span class="oic">${DIFF_IC[k]}</span><span class="olbl">${DIFFS[k].label}</span><span class="osub">${DIFF_TXT[k]}<br>${DIFFS[k].pc} PC/round</span>`;b.onclick=()=>{diff=k;renderSetup();SFX.sel()};d.appendChild(b)}

@@ -794,15 +794,15 @@ button.hist{margin-left:auto}
 .wname{top:34px}
 #briefDrawer{position:fixed;inset:0;z-index:70;background:rgba(4,5,18,.0);pointer-events:none;transition:background .25s}
 #briefDrawer.on{background:rgba(4,5,18,.55);pointer-events:auto}
-.briefsheet{position:absolute;left:0;right:0;bottom:0;max-height:62dvh;display:flex;flex-direction:column;max-width:560px;margin:0 auto;background:#0b0c1e;border:3px solid #f4f1e6;border-bottom:none;border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.6);transform:translateY(105%);transition:transform .28s ease-out}
+.briefsheet{position:absolute;left:0;right:0;bottom:0;max-height:84dvh;display:flex;flex-direction:column;max-width:560px;margin:0 auto;background:#0b0c1e;border:3px solid #f4f1e6;border-bottom:none;border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.6);transform:translateY(105%);transition:transform .28s ease-out}
 #briefDrawer.on .briefsheet{transform:none}
 .bdots{display:flex;align-items:center;gap:6px;padding:4px 12px 0}.bdots i{width:9px;height:9px;border:2px solid #000;background:#3a3d6e;display:block;cursor:pointer}.bdots i.ok{background:#4bd37b}.bdots i.on{background:#ffd23f;transform:scale(1.25)}
 .bdots .lx{margin-left:auto;width:34px;height:34px;font-size:14px}
 .bcar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex:1;min-height:0}.bcar::-webkit-scrollbar{display:none}
 .bslide{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:6px 12px 8px}
 .bslide .pcard{background:transparent;border:none;box-shadow:none;padding:4px 0}
-.bnav{display:grid;grid-template-columns:.7fr 1.3fr;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
-.bnav button{font-size:10px;padding:12px 8px}.bnav button[disabled]{opacity:.35}
+.bnav{display:flex;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+.bnav button{flex:1;font-size:10px;padding:12px 8px}.bnav button.a{flex:1.8}.bnav button[disabled]{opacity:.35}
 .reopen{display:none;position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:60;font-size:9px;padding:10px 14px;background:#ffd23f;color:#000;border-color:#000;box-shadow:3px 3px 0 #000;animation:bounce .8s steps(2) infinite}
 body.story #briefDrawer:not(.on)~.reopen,body.story .reopen{display:block}
 body.story #briefDrawer.on~.reopen{display:none}
@@ -847,6 +847,25 @@ button{font-weight:800;letter-spacing:.3px}
 .adots{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px}
 .adots i{width:9px;height:9px;background:#3a3c6a;border:1px solid #000;display:block}.adots i.on{background:#ffd23f}
 .adots span{margin-left:8px;font-weight:800;font-size:12px;color:#9b9ac7}
+
+/* two-choice call: fits without scrolling */
+.calltitle{font-weight:800;font-size:18px!important;line-height:1.25;margin:0 0 4px!important;color:#fff}
+.optcard{position:relative;align-items:center!important;padding:12px!important;margin-top:8px!important;min-height:76px;border:3px solid #39ff8a!important;box-shadow:0 0 12px rgba(57,255,138,.4),4px 4px 0 #000!important}
+.optcard.b{border-color:#ff7a7a!important;box-shadow:0 0 12px rgba(255,122,122,.35),4px 4px 0 #000!important}
+.optcard .optt{font-size:17px!important;font-weight:800;line-height:1.2;color:#fff;display:block}
+.optcard .optfx{display:block;margin-top:4px;font-size:13px!important;font-weight:700}
+.optgo2{flex:none;font-size:20px;color:#ffd23f}
+.callhint{margin:8px 0 0;font-size:13px;color:#9b9ac7;text-align:center}
+#optPop{display:none;align-items:center;justify-content:center}#optPop.on{display:flex}
+.opbox{width:100%;max-height:92dvh;overflow:auto}
+.oprows{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.oprow{padding:7px 9px;border-left:4px solid;background:#0e1024;font-size:14px;line-height:1.3}.oprow.g{border-color:#4bd37b}.oprow.r{border-color:#ff6a6a}
+.oprow b{display:block;font-size:13px}.oprow.g b{color:#7fe3a2}.oprow.r b{color:#ff9a9a}
+.opbtns{position:static!important}
+.dogbub{font-size:14px!important}
+#optPop{z-index:95!important}.optcard{min-height:66px!important;padding:9px 12px!important}.bnav button:only-child,.bnav button[style*='none']~*{flex:1}
+.callhint{margin:6px 0 0!important}
+.scib .beatsmall,.scib small{display:none!important}.scib p{font-size:15px!important;line-height:1.35!important}.scib{padding:8px!important}.scib .scipt,.scib .pcframe{width:56px!important;height:56px!important}
 </style>
 </head>
 <body>
@@ -1961,8 +1980,8 @@ function renderBeat(){const b=beats[beatI];
   if(b.flash){const g=document.getElementById('g-brief');g.classList.remove('flash');void g.offsetWidth;g.classList.add('flash');SFX.bad()}else SFX.sel()}
 function briefNext(){const b=beats[beatI];if(b&&b.go){closeBriefNow();return b.go()}beatI++;renderBeat()}
 function toMap(){showGame('g-map');renderMap()}
-function optCard(k,c,rc){const n=(INOTE[currentInject.id]||{})[k];const pick=false;
-  return `<button class="optcard ${k}${pick?' pick':''}" onclick="chooseInject('${k}')"><span class="opti" role="button" aria-label="More details" onclick="event.stopPropagation();optInfo('${k}')">ⓘ<small>INFO</small></span><span class="optk">${k.toUpperCase()}</span><span class="optmain"><span class="optt">${c.t.replace(/^[AB] · /,'')}${pick?' <em>★ BYTE’S PICK</em>':''}</span><span class="optfx">${fxLine(c.fx)}${n?'<br>'+n:''}</span></span></button>`}
+function optCard(k,c,rc){
+  return `<button class="optcard ${k}" onclick="optInfo('${k}')"><span class="optk">${k.toUpperCase()}</span><span class="optmain"><span class="optt">${c.t.replace(/^[AB] · /,'')}</span><span class="optfx">${fxLine(c.fx)}</span></span><span class="optgo2">▶</span></button>`}
 
 /* ===== progressive unlock ===== */
 const STAGES=[
@@ -2003,7 +2022,7 @@ function startRound(){
   const rc=currentInject&&INREC[currentInject.id]?INREC[currentInject.id](S):null;
   S.roundTips=T;
   if(currentInject)beats.push({step:'YOUR CALL',frame:portrait('you'),who:'YOU',role:'THE CHAIR · CHOOSE ONE',learn:'inj:'+currentInject.id,
-    body:`<p class="beattxt">${currentInject.title}</p><button class="bytechip wide" onclick="openByteCrisis()"><span class="lbdog">${dogSVG()}</span><span>ASK BYTE TO WEIGH IT</span></button>${optCard('a',currentInject.a,rc)}${optCard('b',currentInject.b,rc)}`,next:null});
+    body:`<p class="beattxt calltitle">${currentInject.title}</p>${optCard('a',currentInject.a,rc)}${optCard('b',currentInject.b,rc)}<p class="callhint">Tap a choice to see what it means, then confirm.</p>`,next:null});
   beatI=0;renderBeat();
 }
 
@@ -2029,20 +2048,16 @@ const MEAN={
 function fxBullets(fx,want){return Object.entries(fx||{}).filter(([k,v])=>v&&LBL[k]&&MEAN[k]).filter(([k,v])=>{const good=BAD.includes(k)?v<0:v>0;return good===want}).map(([k,v])=>`<li><b>${LBL[k]} ${v>0?'+':''}${v}</b> · ${MEAN[k][v>0?0:1]}</li>`).join('')}
 function optInfo(k){const I=currentInject,c=I[k],o=I[k==='a'?'b':'a'];const ok=k==='a'?'b':'a';
   const rc=INREC[I.id]?INREC[I.id](S):null;const n=(INOTE[I.id]||{})[k];
-  const gains=fxBullets(c.fx,true),costs=fxBullets(c.fx,false);
-  const impl=Object.keys(c.fx||{}).filter(x=>c.fx[x]&&MEAN[x]).map(x=>`<li>${MEAN[x][2]}</li>`).join('');
-  let extra='';if(c.signal==='coop')extra='<li>The rival reads this as goodwill: more likely to cooperate next round.</li>';
-  if(c.signal==='esc')extra='<li>The rival reads this as a snub: more likely to press hard next round.</li>';
-  if(c.esc)extra+='<li>Acting before the facts are in can trigger a retaliation spiral.</li>';
-  const byte=`<b style="color:#ffd23f">Weigh it:</b> ${prosCons(c.fx).C.length?'This costs you '+prosCons(c.fx).C.join(', ')+'.':'No direct meter cost.'} ${prosCons(o.fx).C.length?'The other option costs '+prosCons(o.fx).C.join(', ')+'.':'The other option has no direct cost.'} Which loss can you better afford right now?`+(rc?leanHTML(`I lean ${rc[0].toUpperCase()}. ${rc[1]}`):'');
+  const row=(kk,v,good)=>`<div class="oprow ${good?'g':'r'}"><b>${good?'✓':'✗'} ${LBL[kk]} ${v>0?'+':''}${v}</b><span>${MEAN[kk][v>0?0:1].split('. ')[0].replace(/\.$/,'')}</span></div>`;
+  const rows=Object.entries(c.fx||{}).filter(([kk,v])=>v&&LBL[kk]&&MEAN[kk]).map(([kk,v])=>row(kk,v,BAD.includes(kk)?v<0:v>0)).join('');
+  let later=c.signal==='coop'?'The rival reads this as goodwill and is more likely to cooperate next round.':c.signal==='esc'?'The rival reads this as a snub and is more likely to press hard next round.':c.esc?'Acting before the facts are in can trigger a retaliation spiral.':(n||'');
+  const oc=prosCons(o.fx).C;
+  const byte=`If not ${k.toUpperCase()}, option ${ok.toUpperCase()} costs ${oc.length?oc.join(', '):'nothing direct'}. Which loss can you better afford?`+(rc?` <b style="color:#ffd23f">I lean ${rc[0].toUpperCase()}.</b>`:'');
   const el=document.getElementById('optPop');
   el.innerHTML=`<div class="opbox"><div class="oph"><span class="optk ${k}">${k.toUpperCase()}</span><div><div class="opsup">${I.title}</div><div class="opt1">${c.t.replace(/^[AB] · /,'')}</div></div><button class="lx opx" aria-label="Close" onclick="closeOpt()">✕</button></div>
-  <div class="opsec"><div class="oplbl">THE SITUATION</div><p>${I.body||''}</p></div>
-  ${gains?`<div class="opsec"><div class="oplbl" style="color:#4bd37b">✓ WHAT YOU GAIN</div><ul>${gains}</ul></div>`:''}
-  ${costs?`<div class="opsec"><div class="oplbl" style="color:#ff8f8f">✗ WHAT IT COSTS</div><ul>${costs}</ul></div>`:''}
-  <div class="opsec"><div class="oplbl" style="color:#ffd23f">⚖ LONGER-TERM IMPLICATIONS</div><ul>${extra}${impl}</ul>${n?`<p class="opnote">🔎 Analyst: ${n}</p>`:''}</div>
-  <div class="opsec"><div class="oplbl" style="color:#9fb8e8">↔ THE OTHER OPTION (${ok.toUpperCase()})</div><p><b>${o.t.replace(/^[AB] · /,'')}</b><br>${fxLine(o.fx)}</p></div>
-  <div class="dog" style="margin:10px 0 4px"><div class="dogpt">${dogSVG()}</div><div class="dogbub">${byte}</div></div>
+  <div class="oprows">${rows}</div>
+  ${later?`<div class="opsec"><div class="oplbl" style="color:#ffd23f">⚖ LATER</div><p>${later}</p></div>`:''}
+  <div class="dog" style="margin:10px 0 0"><div class="dogpt">${dogSVG()}</div><div class="dogbub">${byte}</div></div>
   <div class="opbtns"><button onclick="closeOpt()">◀ BACK</button><button class="a opgo" onclick="closeOpt();chooseInject('${k}')">CHOOSE ${k.toUpperCase()} ▶</button></div></div>`;
   el.classList.add('on');el.scrollTop=0;SFX.sel&&SFX.sel()}
 function closeOpt(){document.getElementById('optPop').classList.remove('on')}
@@ -3131,13 +3146,13 @@ function nextRoundTap(){if(S.dead)return endGame();S.round++;if(S.round>S.maxRou
 function showGame(id){const g=document.getElementById('g-play');if(g)g.classList.add('on')}
 function renderBeat(){if(!beats.length)return;setMapMode('story');S.view=stageIdx();if(beatI===0){hero={x:3,y:3};facing='up'}
   const el=document.getElementById('briefDrawer');const n=beats.length;
-  el.innerHTML=`<div class="lsheet briefsheet"><div class="lgrab"></div><div class="bdots">${beats.map((x,i)=>`<i class="${i===beatI?'on':i<beatI?'ok':''}" onclick="gotoBeat(${i})"></i>`).join('')}<button class="lx" aria-label="Close" onclick="closeBrief()">✕</button></div><div class="bcar" id="bcar">${beats.map((b,i)=>`<section class="bslide" data-i="${i}"><div class="pcard${b.flash?' flash':''}"><div class="pchead"><div class="pcframe beatframe">${b.frame}</div><div class="pcname"><b>${b.who}</b><span>${b.role||''}</span></div>${b.learn?learnBtn(b.learn):''}</div><div class="pcbody">${b.body}</div></div></section>`).join('')}</div><div class="bnav"><button onclick="beatBack()" ${beatI===0?'disabled':''}>◀ BACK</button><button class="a" id="bnext" onclick="briefNext()">${beats[beatI].next||'…'}</button></div></div>`;
+  el.innerHTML=`<div class="lsheet briefsheet"><div class="lgrab"></div><div class="bdots">${beats.map((x,i)=>`<i class="${i===beatI?'on':i<beatI?'ok':''}" onclick="gotoBeat(${i})"></i>`).join('')}<button class="lx" aria-label="Close" onclick="closeBrief()">✕</button></div><div class="bcar" id="bcar">${beats.map((b,i)=>`<section class="bslide" data-i="${i}"><div class="pcard${b.flash?' flash':''}"><div class="pchead"><div class="pcframe beatframe">${b.frame}</div><div class="pcname"><b>${b.who}</b><span>${b.role||''}</span></div>${b.learn?learnBtn(b.learn):''}</div><div class="pcbody">${b.body}</div></div></section>`).join('')}</div><div class="bnav"><button onclick="beatBack()" ${beatI===0?'disabled':''}>◀ BACK</button><button class="a" id="bnext" onclick="briefNext()" style="${beats[beatI].next?'':'display:none'}">${beats[beatI].next||'…'}</button></div></div>`;
   el.classList.add('on');const car=document.getElementById('bcar');car.scrollLeft=beatI*car.clientWidth;
   car.onscroll=()=>{const k=Math.round(car.scrollLeft/car.clientWidth);if(k!==beatI&&k<=maxBeat()){beatI=k;syncBeat()}};
   const b=beats[beatI];const t=el.querySelector(`.bslide[data-i="${beatI}"] #beatTxt`);const fr=el.querySelector(`.bslide[data-i="${beatI}"] .beatframe`);if(t&&b.type){fr&&fr.classList.add('talking');typeInto(t,b.type,()=>{fr&&fr.classList.remove('talking')})}
   if(b.flash)SFX.bad();else SFX.sel();renderMap()}
 function maxBeat(){let m=0;for(let i=0;i<beats.length;i++){m=i;if(beats[i].next==null||beats[i].go)break}return m}
-function syncBeat(){const el=document.getElementById('briefDrawer');const b=beats[beatI];el.querySelectorAll('.bdots i').forEach((d,i)=>{d.className=i===beatI?'on':i<beatI?'ok':''});const nb=document.getElementById('bnext');if(nb)nb.textContent=b.next||'…';const bk=el.querySelector('.bnav button');if(bk)bk.disabled=beatI===0}
+function syncBeat(){const el=document.getElementById('briefDrawer');const b=beats[beatI];el.querySelectorAll('.bdots i').forEach((d,i)=>{d.className=i===beatI?'on':i<beatI?'ok':''});const nb=document.getElementById('bnext');if(nb){nb.textContent=b.next||'…';nb.style.display=b.next?'':'none'}const bk=el.querySelector('.bnav button');if(bk)bk.disabled=beatI===0}
 function gotoBeat(i){if(i>maxBeat())return;beatI=i;const car=document.getElementById('bcar');car.scrollTo({left:i*car.clientWidth,behavior:'smooth'});syncBeat()}
 function refreshSlide(){const el=document.getElementById('briefDrawer');const sl=el.querySelector(`.bslide[data-i="${beatI}"] .pcbody`);if(sl)sl.innerHTML=beats[beatI].body;syncBeat()}
 function beatBack(){if(beatI>0)gotoBeat(beatI-1)}

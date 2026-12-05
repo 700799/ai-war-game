@@ -1028,6 +1028,36 @@ button.a:not(.optcard),.opbtns .opgo,.bnav button.a,.foot button.a,.lok{backgrou
 .pkwhat{font-size:13px!important;margin-bottom:6px!important}
 .locsheet{max-height:94dvh!important}
 @media(max-height:700px){.pkwhat{display:none}.pkcrisis{margin-bottom:4px}.pkpost button{padding:6px 2px!important}.pklbl{margin:6px 0 4px}}
+
+/* news flash */
+.news{border:3px solid #f4f1e6;background:#0a0b1c;box-shadow:4px 4px 0 #000;overflow:hidden}
+.nbar{display:flex;align-items:center;gap:8px;background:#c21f1f;color:#fff;padding:4px 8px;font-weight:900;font-size:12px;letter-spacing:1px}
+.nlive{background:#fff;color:#c21f1f;padding:1px 6px;border-radius:3px;font-size:10px;animation:liveBlink 1.4s steps(2) infinite}
+@keyframes liveBlink{50%{opacity:.35}}
+.nbrk{flex:1}.nch{font-size:9px;font-weight:700;opacity:.9;letter-spacing:.5px;white-space:nowrap}
+.nmain{display:flex;align-items:center;gap:10px;padding:8px;background:linear-gradient(90deg,#16224a,#0a0b1c)}
+.nrep{position:relative;flex:none;width:64px;height:64px;border:3px solid #f4f1e6;background:#243a6b;overflow:visible}.nrep svg{width:100%;height:100%;display:block}
+.nmic{position:absolute;right:-8px;bottom:-6px;font-size:20px;filter:drop-shadow(1px 1px 0 #000)}
+.nhead{flex:1;font-weight:900;font-size:18px;line-height:1.15;color:#fff;text-transform:uppercase;text-wrap:balance}
+.nquote{padding:6px 9px 8px;font-size:14px;line-height:1.35;color:#e6e4f5;border-top:2px solid #2a2c55}.nquote b{color:#ffd23f;font-size:12px;display:block;margin-bottom:1px}
+.ntick{background:#ffd23f;color:#14121f;font-weight:800;font-size:11px;white-space:nowrap;overflow:hidden;padding:3px 0}
+.ntick span{display:inline-block;padding-left:100%;animation:tick 38s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+.nask{display:flex;align-items:center;justify-content:space-between;margin:8px 0 0;font-weight:900;font-size:13px;letter-spacing:1px;color:#ffd23f}
+.nask .learnbtn{position:static!important;padding:3px 8px!important;display:flex;gap:4px;align-items:center;font-size:11px!important;min-height:0}
+.nask .learnbtn span{font-size:10px}
+.news+.nask+.optcard{margin-top:6px!important}
+
+.bnav:has(button[disabled]):has(#bnext[style*="none"]){display:none}
+.briefsheet .bdots{min-height:0!important;padding-top:2px!important;padding-bottom:2px!important}.briefsheet .bdots .lx{width:32px!important;height:32px!important;font-size:14px!important}
+.bslide .pcard:has(.news){padding:4px 0 8px!important;background:transparent!important;border:none!important;box-shadow:none!important}
+.nmain{padding:6px 8px!important}.nrep{width:56px!important;height:56px!important}.nhead{font-size:17px!important}
+
+.stbtn b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mixed{font-style:normal;font-size:10px;font-weight:900;letter-spacing:.5px;background:#ffb02e;color:#14121f;padding:2px 6px;border-radius:8px}
+.nquote{font-size:13px!important;padding:5px 9px 6px!important}.nask{margin-top:6px!important}
+.bslide .pcard:has(.news) .optcard{min-height:60px!important;padding:7px 12px!important;margin-top:6px!important}
+.stbtn{padding:8px 12px!important}.stbtn span{font-size:14px!important;line-height:1.25!important}.callres{margin-bottom:6px!important;padding:5px 9px!important}
 </style>
 </head>
 <body>
@@ -2133,8 +2163,13 @@ function startRound(){
   const rc=currentInject&&INREC[currentInject.id]?INREC[currentInject.id](S):null;
   if(currentInject){const ic=INJ_ICON[currentInject.id]||'eye';const isG=['autoacc','leak','zeroday'].includes(currentInject.id);
     const short=currentInject.body.length>150?currentInject.body.split(/(?<=[.!?])\s/)[0]:currentInject.body;
-    beats.push({step:'YOUR CALL',stepN:1,flash:true,frame:isG?glitchSVG('width="100%" height="100%"'):`<div class="bigicon">${icon(ic,'width="100%" height="100%"')}</div>`,who:'STEP 1 · CRISIS',role:currentInject.title,learnHTML:moreBtn('openBackground()'),
-      body:`<p class="beattxt crisis1">${short}</p>${optCard('a',currentInject.a,rc)}${optCard('b',currentInject.b,rc)}`,next:null});
+    const REP={hair:'#7a2e1a',long:1,suit:'#b3261e',shirt:'#f4f1e6',notie:1,skin:'#e8b88a'};
+    beats.push({step:'YOUR CALL',stepN:1,flash:true,nohead:true,frame:'',who:'',
+      body:`<div class="news"><div class="nbar"><span class="nlive">● LIVE</span><span class="nbrk">BREAKING NEWS</span><span class="nch">PULSE 24 · ${dateFor(S.round)}</span></div>
+        <div class="nmain"><div class="nrep beatframe talking">${vportrait(REP)}<span class="nmic">🎤</span></div><div class="nhead">${currentInject.title}</div></div>
+        <div class="nquote"><b>Dana Reyes, reporting:</b> “${currentInject.body.split(/(?<=[.!?])\s/)[0]}”</div>
+        <div class="ntick"><span>${currentInject.title} · DEVELOPING STORY · Government response expected within hours · Markets and allies are watching · ${currentInject.title} · DEVELOPING STORY · Government response expected within hours · Markets and allies are watching · </span></div></div>
+        <div class="nask"><span>HOW DO YOU RESPOND?</span>${moreBtn('openBackground()')}</div>${optCard('a',currentInject.a,rc)}${optCard('b',currentInject.b,rc)}`,next:null});
     beatI=0;renderBeat()}
   else toStance();
 }
@@ -2304,10 +2339,11 @@ function openByteCard(id){const a=ACTIONS.find(x=>x.id===id),H=ACT_HINT[id];cons
    `<div class="lsec"><div class="llbl" style="color:#ffd23f">🤔 ASK YOURSELF</div><p>Which meter is closest to a danger line right now, and does this help it? What else could ${a.cost} PC buy this round?</p></div>`)}
 function weighHTML(I,rc){return `<div class="beatlbl">WEIGHING IT</div>${optWeigh('a',I.a)}${optWeigh('b',I.b)}<div class="beatlbl">WHAT TO WEIGH RIGHT NOW</div><ul class="wlist">${weighPoints(I).map(x=>`<li>${x}</li>`).join('')}</ul><p class="beatsmall">There is no free option. Pick the cost you can best afford.</p>${rc?leanHTML(`I lean ${rc[0].toUpperCase()}. ${rc[1]}`):''}`}
 
-function stanceHTML(){
-  const btn=k=>`<button class="stbtn ${k}${S.posture===k?' sel':''}" onclick="S.posture='${k}';refreshSlide();SFX.ok()"><b>${PL[k]}</b><span>${{coop:'Offer restraint. Great if they match it.',hedge:'Stay guarded. Safe but slow.',esc:'Race ahead. They will remember.'}[k]}</span></button>`;
-  return `${S.callRes?`<div class="callres"><b>${S.callRes.choice}:</b> ${S.callRes.fx||'no change'}</div>`:''}<div class="stgrid">${P.map(btn).join('')}</div>${S.flags.intel?`<div class="ana"><b style="color:var(--blue)">INTEL:</b> ${S.intelReveal}</div>`:''}`}
-function toStance(){const b={step:'STANCE',stepN:2,learnHTML:moreBtn('openByteStance()'),frame:portrait('you'),who:'STEP 2 · STANCE',role:'How will you treat the rival?',get body(){return stanceHTML()},get next(){return S.posture?'TO THE MAP ▶':null},go:()=>{if(!S.posture)return;toMap()}};
+function stanceHTML(){const tone=S.callRes&&S.callRes.tone;const mixed=tone==='hard'?'coop':tone==='soft'?'esc':null;
+  const btn=k=>`<button class="stbtn ${k}${S.posture===k?' sel':''}" onclick="S.posture='${k}';refreshSlide();SFX.ok()"><b>${PL[k]}${k===mixed?'<em class="mixed">⚠ MIXED SIGNAL</em>':''}</b><span>${{coop:'Share safety work and hold back. Great if they match it.',hedge:'Stay guarded. Safe but slow.',esc:'Race to build faster. They will remember.'}[k]}</span></button>`;
+  const ctx=!S.callRes?'':tone==='hard'?`You just took a hard line: <b>${S.callRes.choice}</b>. Cooperating now sends a mixed signal.`:tone==='soft'?`You just showed restraint: <b>${S.callRes.choice}</b>. Competing now would undercut it.`:`Your call: <b>${S.callRes.choice}</b>.`;
+  return `${ctx?`<div class="callres">${ctx}</div>`:''}<div class="stgrid">${P.map(btn).join('')}</div>${S.flags.intel?`<div class="ana"><b style="color:var(--blue)">INTEL:</b> ${S.intelReveal}</div>`:''}`}
+function toStance(){const b={step:'STANCE',stepN:2,learnHTML:moreBtn('openByteStance()'),frame:portrait('you'),who:'STEP 2 · STANCE',role:'Beyond this crisis: how do you run the AI race this round?',get body(){return stanceHTML()},get next(){return S.posture?'TO THE MAP ▶':null},go:()=>{if(!S.posture)return;toMap()}};
   const k=beats.findIndex(x=>x.step==='STANCE');if(k>=0)beats[k]=b;else beats.push(b);beatI=beats.length-1;renderBeat()}
 function openByteStance(){const ev=postureEV(),T=S.roundTips||[];byteDrawer('YOUR STANCE','Weighing the three options',`<div class="lsec"><div class="llbl" style="color:#f2c48a">🐾 THE MATH</div><p>Rival odds: cooperate ${Math.round(ev.pr.coop*100)}% · stay neutral ${Math.round(ev.pr.hedge*100)}% · compete ${Math.round(ev.pr.esc*100)}%</p><ul class="banal">${P.map(k=>`<li><b>${PL[k]}:</b> expected SEC ${ev.sc[k].sec>=0?'+':''}${ev.sc[k].sec.toFixed(1)}, ESC ${ev.sc[k].esc>=0?'+':''}${ev.sc[k].esc.toFixed(1)}</li>`).join('')}</ul></div><div class="lsec"><div class="llbl" style="color:#ffd23f">WEIGH IT</div><p>COOPERATE pays off only if they cooperate too, and they may exploit it. COMPETE can race ahead for one round, but they remember. STAY NEUTRAL is safe but slow. In a repeated game, matching their last move and forgiving now and then tends to win.</p></div>${T.length?`<div class="lsec"><div class="llbl" style="color:#ff8f8f">WATCH-OUTS FOR YOUR ORDERS</div><ul class="banal">${T.map(([t,w])=>`<li><b>${t}</b> ${w}</li>`).join('')}</ul></div>`:''}`)}
 function openByteCrisis(){const I=currentInject,rc=INREC[I.id]?INREC[I.id](S):null;byteDrawer(I.title,'Weighing both options',weighHTML(I,rc))}
@@ -2320,8 +2356,8 @@ function chooseInject(k){
   renderHud();SFX.ok();
   const d=Object.keys(S.m).filter(x=>S.m[x]!==before[x]&&LBL[x]).map(x=>{const v=S.m[x]-before[x];const good=BAD.includes(x)?v<0:v>0;return `<span class="${good?'up':'dn'} mt" data-m="${x}">${good?'✓':'✗'} ${LBL[x]} ${v>0?'+':''}${v}</span>`}).join(' · ');
   const chg=Object.keys(S.m).filter(x=>S.m[x]!==before[x]&&LBL[x]);
-  S.callRes={choice:c.t.replace(/^[AB] · /,''),fx:d,log:c.log};
-  const cb=beats.find(x=>x.stepN===1);if(cb){cb.body=`<p class="beattxt crisis1">You chose <b style="color:#ffd23f">${S.callRes.choice}</b>.</p><div class="beatfx">${d||'No change.'}</div><p class="beatsmall">${c.log||''}</p>`;cb.next='YOUR STANCE ▶';cb.go=toStance;cb.flash=false}
+  S.callRes={choice:c.t.replace(/^[AB] · /,''),fx:d,log:c.log,tone:(c.signal==='esc'||c.esc||((c.fx||{}).esc||0)>=5)?'hard':(c.signal==='coop'||((c.fx||{}).esc||0)<=-4)?'soft':''};
+  const cb=beats.find(x=>x.stepN===1);if(cb){cb.body=`<p class="beattxt crisis1">You chose <b style="color:#ffd23f">${S.callRes.choice}</b>.</p><div class="beatfx">${d||'No change.'}</div><p class="beatsmall">${c.log||''}</p>`;cb.next='YOUR STANCE ▶';cb.go=toStance;cb.flash=false;cb.nohead=false;cb.frame=portrait('you');cb.who='STEP 1 · CRISIS';cb.role=currentInject.title}
   toStance();
 }
 
@@ -3265,7 +3301,7 @@ function nextRoundTap(){if(S.dead)return endGame();S.round++;if(S.round>S.maxRou
 function showGame(id){const g=document.getElementById('g-play');if(g)g.classList.add('on')}
 function renderBeat(){if(!beats.length)return;setMapMode('story');S.view=stageIdx();if(beatI===0){hero={x:3,y:3};facing='up'}
   const el=document.getElementById('briefDrawer');const n=beats.length;
-  el.innerHTML=`<div class="lsheet briefsheet"><div class="lgrab"></div><div class="bdots">${beats.map((x,i)=>`<i class="${i===beatI?'on':i<beatI?'ok':''}" onclick="gotoBeat(${i})"></i>`).join('')}<button class="lx" aria-label="Close" onclick="closeBrief()">✕</button></div><div class="bcar" id="bcar">${beats.map((b,i)=>`<section class="bslide" data-i="${i}"><div class="pcard${b.flash?' flash':''}"><div class="pchead"><div class="pcframe beatframe">${b.frame}</div><div class="pcname"><b>${b.who}</b><span>${b.role||''}</span></div>${b.learnHTML||(b.learn?learnBtn(b.learn):'')}</div><div class="pcbody">${b.body}</div></div></section>`).join('')}</div><div class="bnav"><button onclick="beatBack()" ${beatI===0?'disabled':''}>◀ BACK</button><button class="a" id="bnext" onclick="briefNext()" style="${beats[beatI].next?'':'display:none'}">${beats[beatI].next||'…'}</button></div></div>`;
+  el.innerHTML=`<div class="lsheet briefsheet"><div class="lgrab"></div><div class="bdots">${beats.map((x,i)=>`<i class="${i===beatI?'on':i<beatI?'ok':''}" onclick="gotoBeat(${i})"></i>`).join('')}<button class="lx" aria-label="Close" onclick="closeBrief()">✕</button></div><div class="bcar" id="bcar">${beats.map((b,i)=>`<section class="bslide" data-i="${i}"><div class="pcard${b.flash?' flash':''}">${b.nohead?'':`<div class="pchead"><div class="pcframe beatframe">${b.frame}</div><div class="pcname"><b>${b.who}</b><span>${b.role||''}</span></div>${b.learnHTML||(b.learn?learnBtn(b.learn):'')}</div>`}<div class="pcbody">${b.body}</div></div></section>`).join('')}</div><div class="bnav"><button onclick="beatBack()" ${beatI===0?'disabled':''}>◀ BACK</button><button class="a" id="bnext" onclick="briefNext()" style="${beats[beatI].next?'':'display:none'}">${beats[beatI].next||'…'}</button></div></div>`;
   el.classList.add('on');const car=document.getElementById('bcar');car.scrollLeft=beatI*car.clientWidth;
   car.onscroll=()=>{const k=Math.round(car.scrollLeft/car.clientWidth);if(k!==beatI&&k<=maxBeat()){beatI=k;syncBeat()}};
   const b=beats[beatI];const t=el.querySelector(`.bslide[data-i="${beatI}"] #beatTxt`);const fr=el.querySelector(`.bslide[data-i="${beatI}"] .beatframe`);if(t&&b.type){fr&&fr.classList.add('talking');typeInto(t,b.type,()=>{fr&&fr.classList.remove('talking')})}

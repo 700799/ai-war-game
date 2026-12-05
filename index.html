@@ -922,6 +922,14 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .mhead .mgoal{display:block;margin-top:8px;font-size:23px;font-weight:800;color:#fff}
 .mhead .mgoal em{font-style:normal;color:#39ff8a;text-shadow:0 0 14px rgba(57,255,138,.7)}
 #s-title .mkick{font-size:12px;padding:4px 12px;letter-spacing:5px;align-self:center;margin-top:6px}
+
+/* obvious, glowing action buttons everywhere */
+button.a:not(.optcard),.opbtns .opgo,.bnav button.a,.foot button.a,.lok{background:#1f8f45!important;color:#fff!important;border:4px solid #7dffb0!important;font-weight:900!important;font-size:13px!important;letter-spacing:.8px;text-shadow:0 0 6px rgba(0,0,0,.6);box-shadow:0 0 18px #39ff8a,0 0 6px #7dffb0 inset,4px 4px 0 #000!important;animation:goglow 2.2s ease-in-out infinite!important}
+@keyframes goglow{50%{box-shadow:0 0 30px #39ff8a,0 0 10px #b7ffd2 inset,4px 4px 0 #000}}
+.opbtns button:first-child,.bnav button:first-child,.foot button:first-child{background:#13234a!important;color:#fff!important;border:4px solid #5ab0ff!important;font-weight:900!important;font-size:13px!important;box-shadow:0 0 14px #5ab0ff,4px 4px 0 #000!important}
+.opbtns button,.bnav button,.foot button{min-height:52px}
+.opbtns button:first-child[disabled],.bnav button[disabled]{box-shadow:none!important;opacity:.35;border-color:#4a4c7a!important}
+.stbtn.sel,.optcard:active{box-shadow:0 0 22px #ffd23f!important}
 </style>
 </head>
 <body>

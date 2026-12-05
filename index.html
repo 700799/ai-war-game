@@ -915,6 +915,13 @@ button{font-weight:800;letter-spacing:.3px}
 .mgoal span{color:#39ff8a;text-shadow:0 0 14px rgba(57,255,138,.7)}
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #s-setup .gopt{text-align:center;font-size:20px;letter-spacing:3px;color:#ffd23f;margin:2px 0 0;text-shadow:0 0 12px rgba(255,210,63,.5)}
+
+.mhead{font-size:19px!important;line-height:1.35!important;font-weight:500;color:#e6e4f5;text-align:center;max-width:350px;margin:6px auto 10px;text-wrap:balance}
+.mhead b{color:#ffd23f;font-weight:800}
+.mhead .mrun{display:block;margin-top:8px}
+.mhead .mgoal{display:block;margin-top:8px;font-size:23px;font-weight:800;color:#fff}
+.mhead .mgoal em{font-style:normal;color:#39ff8a;text-shadow:0 0 14px rgba(57,255,138,.7)}
+#s-title .mkick{font-size:12px;padding:4px 12px;letter-spacing:5px;align-self:center;margin-top:6px}
 </style>
 </head>
 <body>
@@ -924,8 +931,8 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 <section class="screen on" id="s-title">
   <div class="title">
     <div id="scene" class="scene"></div>
-    <div class="kicker">A THINK-TANK WARGAME</div>
-    <h1 class="gname"><span>ROAD TO</span>SINGULARITY</h1>
+    <div class="mkick">MISSION</div>
+    <h1 class="mhead">One day, machines will <b>outthink people</b> and change everything. It could arrive by <b>2030</b>.<br><span class="mrun">You run national security.</span><br><span class="mgoal">Make the Singularity happen <em>safely</em>.</span></h1>
     <button class="a startbtn" onclick="go('s-setup')">▶ PRESS START</button>
     <button style="font-size:8px;padding:8px 10px" onclick="go('s-disc')">DISCLAIMER</button>
     <div class="divider"><span>◆</span></div>
@@ -1112,7 +1119,7 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
       <div class="row" id="lens" style="margin-top:6px"></div>
     </div>
   </div>
-  <div class="foot"><button onclick="go('s-title')">◀</button><button class="a" onclick="go('s-mission');document.getElementById('misPt').innerHTML=portrait('sit');document.getElementById('misDog').innerHTML=dogSVG()">BEGIN ▶</button></div>
+  <div class="foot"><button onclick="go('s-title')">◀</button><button class="a" onclick="startGame()">BEGIN ▶</button></div>
 </section>
 
 <!-- MISSION BRIEFING -->

@@ -1110,6 +1110,39 @@ button.a:not(.optcard),.opbtns .opgo,.bnav button.a,.foot button.a,.lok{backgrou
 .trpc{margin-left:auto;font-size:13px;font-weight:700;color:#cfcde6}.trpc b{color:#ffd23f}
 .trhead2 .sbdog{width:30px;height:28px;padding:0!important;overflow:hidden;min-height:0;border-width:2px!important;box-shadow:none!important}.trhead2 .sbdog svg{width:100%;height:100%;display:block}
 .sbhint{font-size:14px!important}
+
+/* map-first moves: status lives on the buildings */
+.t.loc .stat{position:absolute;left:50%;top:calc(100% + 22px);transform:translateX(-50%);z-index:8;width:max-content;max-width:118px;text-align:center;font-weight:800;font-size:11px;line-height:1.2;padding:4px 7px;border-radius:10px;border:2px solid #000;box-shadow:2px 2px 0 #000;pointer-events:none}
+.t.loc .stat.up{top:auto;bottom:calc(100% + 4px)}
+.t.loc.lab-l .stat{left:2px;transform:none;text-align:left}.t.loc.lab-r .stat{left:auto;right:2px;transform:none;text-align:right}
+.t.loc .stat.add{background:#39ff8a;color:#06140d}
+.t.loc.target .stat.add{animation:statBob 1s ease-in-out infinite alternate;box-shadow:0 0 14px #39ff8a,2px 2px 0 #000}
+@keyframes statBob{to{margin-top:5px}}
+.t.loc .stat.full{background:#0f2e1c;color:#fff;border-color:#39ff8a}.t.loc .stat.full em{display:block;font-style:normal;font-size:10px;color:#ffd23f}
+.t.loc .stat.off{background:#1a1c33;color:#8a8bb0;border-color:#3a3c6a}
+.t.loc.lab-l .lbl,.t.loc.lab-l .lbl.done{left:2px!important;transform:none!important}.t.loc.lab-r .lbl,.t.loc.lab-r .lbl.done{left:auto!important;right:2px!important;transform:none!important}
+.t.loc.pop{animation:tilePop .5s cubic-bezier(.3,1.6,.5,1)!important}
+@keyframes tilePop{0%{transform:scale(.8)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.floatpc{position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:12;font-weight:900;font-size:14px;color:#ffd23f;text-shadow:1px 1px 0 #000;white-space:nowrap;pointer-events:none;animation:floatUp 1.1s ease-out forwards}
+@keyframes floatUp{to{top:-34px;opacity:0}}
+.rivalspot{position:absolute;right:6px;top:6px;z-index:16;display:flex;align-items:center;gap:7px;padding:5px 9px 5px 5px!important;background:#1a0b0f!important;border:3px solid #ff5c5c!important;border-radius:10px;box-shadow:3px 3px 0 #000!important;text-align:left;min-height:0}
+.rivalspot .rvic{width:38px;height:38px;flex:none;display:block}.rivalspot .rvic svg{width:100%;height:100%;display:block}
+.rivalspot .rvt b{display:block;font-size:10px;letter-spacing:1px;color:#ff9a9a;font-weight:900}.rivalspot .rvt i{display:block;font-style:normal;font-size:13px;font-weight:800;color:#fff}
+.rivalspot.need{animation:rvPulse 1.2s ease-in-out infinite alternate}.rivalspot.need .rvt i{color:#ffd23f}
+@keyframes rvPulse{to{box-shadow:0 0 20px #ff5c5c,3px 3px 0 #000}}
+.rivalspot.full{border-color:var(--sc,#39ff8a)!important;background:#10122b!important}.rivalspot.full .rvt i{color:var(--sc,#fff)}
+.rivalspot.pop{animation:tilePop .5s cubic-bezier(.3,1.6,.5,1)}
+.coins{display:inline-flex;gap:2px;margin-right:6px;vertical-align:middle}.coins i{width:10px;height:10px;border-radius:50%;background:#ffd23f;border:1.5px solid #8a6a00;box-shadow:inset -1px -1px 0 #c9a000;display:block}.coins i.sp{background:transparent;border-color:#4a4c7a;box-shadow:none}
+.trpc{display:flex;align-items:center}
+.tray .trend{margin-top:2px}
+
+#g-play.mode-orders .t.loc:not(.locked) .lbl{display:none!important}
+.t.loc .stat{top:calc(100% + 3px)!important}.t.loc .stat.up{top:auto!important;bottom:calc(100% + 3px)}
+.t.loc .stat small{display:block;font-size:9px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;opacity:.75;margin-bottom:1px}
+.t.loc .stat.full small{color:#7fe3a2;opacity:1}.t.loc .stat.full em{display:inline!important;margin-left:5px}
+.rivalspot{right:auto!important;left:6px}
+.t.loc .stat{display:block!important}.t.loc .stat small{display:block!important}
+.rivalspot{flex-direction:column!important;align-items:center!important;gap:2px!important;padding:5px 7px!important;max-width:112px;text-align:center!important}.rivalspot .rvic{width:34px!important;height:34px!important}.rivalspot .rvt i{font-size:12px!important;line-height:1.15}
 </style>
 </head>
 <body>
@@ -3294,14 +3327,17 @@ function renderMap(){
     if(!road&&((x===2||x===4)&&(y===2||y===4)))d.innerHTML=lampSVG(x>3?1:0,0);
     const PLc=PLACES.find(q=>q.x===x&&q.y===y);if(PLc){d.className='t place';d.innerHTML=placeSVG(PLc.id)+`<span class="lbl">${PLACE_META[PLc.id].name}</span>`;d.onclick=()=>walkTo(x,y);map.appendChild(d);continue}
     const L=LOCS.find(l=>l.x===x&&l.y===y);
-    if(L){const mine=S.picks.filter(id=>ACTIONS.find(a=>a.id===id).loc===L.id);const n=mine.length+(L.id==='wh'&&S.posture?1:0);
+    if(L){const mine=S.picks.filter(id=>ACTIONS.find(a=>a.id===id).loc===L.id);const n=mine.length;
       let lbl=L.short,lst='class="lbl"';
       if(mine.length){lbl='✔ '+L.short;lst='class="lbl done"'}
       const lk=!isUnlocked(L.id);d.className='t loc'+(n?' picked':'')+(lk?' locked':'')+(mapMode==='orders'&&!lk?(canBuy(L.id)?' can':' cant'):'')+(mapMode==='orders'&&L.id===seekTarget()?' target':'')+(y===3?' lab-top':' lab-bot')+(x===0?' lab-l':x===GW-1?' lab-r':'');d.style.setProperty('--ad',(-((x*3+y*5)%11)*0.9).toFixed(1)+'s');
-      d.innerHTML=`${sprite(L.id)}<span ${lst}>${lbl}</span>${n?`<span class="badge">✔</span>`:''}${(!n&&window.planShown&&recommendPlan().picks.some(([id])=>ACTIONS.find(a=>a.id===id).loc===L.id))?'<span class="tip">TIP</span>':''}`}
+      d.innerHTML=`${sprite(L.id)}<span ${lst}>${lbl}</span>${n?`<span class="badge">✔</span>`:''}${(!n&&window.planShown&&recommendPlan().picks.some(([id])=>ACTIONS.find(a=>a.id===id).loc===L.id))?'<span class="tip">TIP</span>':''}`;
+      if(mapMode==='orders'&&!lk&&ACTIONS.some(a=>a.loc===L.id)){const a=mine.length&&ACTIONS.find(q=>q.id===mine[0]),can=canBuy(L.id);d.insertAdjacentHTML('beforeend',`<span class="stat ${a?'full':can?'add':'off'}${y>=GH-1?' up':''}"><small>${L.short}</small>${a?'✔ '+a.name+'<em>'+a.cost+' PC</em>':can?'＋ Choose action':'Not enough PC'}</span>`);if(S.justPicked===L.id){d.classList.add('pop');if(a)d.insertAdjacentHTML('beforeend',`<span class="floatpc">−${a.cost} PC</span>`)}}}
     d.onclick=()=>{walkTo(x,y)};
     map.appendChild(d)}
   const h=document.createElement('div');h.className='hero';h.id='hero';map.appendChild(h);placeHero();
+  if(mapMode==='orders'){const rv=document.createElement('button');rv.className='rivalspot'+(S.posture?' full':' need')+(S.justPicked==='rival'?' pop':'');rv.innerHTML=`<span class="rvic">${portrait('rival')}</span><span class="rvt"><b>THE RIVAL</b><i>${S.posture?'✔ '+PL[S.posture]:'＋ Choose stance'}</i></span>`;if(S.posture)rv.style.setProperty('--sc',PCOL[S.posture]);rv.onclick=e=>{e.stopPropagation();openStance()};map.appendChild(rv)}
+  S.justPicked=null;
   if(S.m.risk>50){const g=document.createElement('div');g.className='glitch';g.style.left=5*TP+'%';g.style.top=(RT(2)+RHP(2)/2-RHP(0)/2)+'%';g.style.height=RHP(0)+'%';g.innerHTML=glitchSVG();g.onclick=e=>{e.stopPropagation();toast(`GLITCH · ROGUE SI · RISK ${S.m.risk}`);SFX.bad()};map.appendChild(g)}
   {const m=S.m;const ng=Math.max(0,Math.min(2,Math.floor((m.ccap-35)/15)));[[1,2],[5,4]].slice(0,ng).forEach(([gx,gy])=>{const g=document.createElement('div');g.className='gang';g.style.left=gx*TP+'%';g.style.top=(RT(gy)+RHP(gy)/2-RHP(0)/2)+'%';g.style.height=RHP(0)+'%';g.innerHTML=icon('skull','width="60%" height="60%"');map.appendChild(g)})}
   {let tgt=seekTarget();
@@ -3375,11 +3411,11 @@ function seekTarget(){if(mapMode==='story')return 'wh';if(mapMode!=='orders')ret
   return P.find(l=>l!=='wh'&&ok(l))||ids.find(l=>l!=='wh'&&ok(l))||ids.find(ok)||null}
 function renderOrdersCard(){const panel=document.getElementById('panel');if(!panel)return;const n=S.picks.length;panel.innerHTML='';
   renderTray();
-  if(mapMode==='orders')setStep(3,`${(()=>{const t=seekTarget(),T=t&&LOCS.find(l=>l.id===t);const nm=T?'<b class="sbname">'+T.short.toUpperCase()+'</b>':'';if(!S.posture)return 'First, choose your <b class="sbname">STANCE</b> in the top box below.';return n===0?(T?'Now fill an action box. Start with '+nm+'.':'Now fill an action box.'):T?'Fill another box, or finish the round.':'All set. Tap FINISH THE ROUND & SUBMIT.'})()}`)}
+  if(mapMode==='orders')setStep(3,`${(()=>{const t=seekTarget(),T=t&&LOCS.find(l=>l.id===t);const nm=T?'<b class="sbname">'+T.short.toUpperCase()+'</b>':'';if(!S.posture)return 'First, tap <b class="sbname" style="color:#ff7a7a">THE RIVAL</b> and choose your stance.';return n===0?(T?'Now tap '+nm+' and choose an action.':'Now tap a building and choose an action.'):T?'Tap another building, or finish the round.':'All set. Tap FINISH THE ROUND & SUBMIT.'})()}`)}
 function locPick(locId){return S.picks.find(id=>ACTIONS.find(a=>a.id===id).loc===locId)||null}
 function pickOrder(locId,aid){const cur=S.picks.filter(id=>ACTIONS.find(a=>a.id===id).loc===locId);
   cur.forEach(id=>{const a=ACTIONS.find(x=>x.id===id);S.pc+=a.cost;delete S.flags[a.flag]});S.picks=S.picks.filter(id=>!cur.includes(id));
-  if(aid&&!cur.includes(aid)||aid&&cur.length>1){const a=ACTIONS.find(x=>x.id===aid);if(S.pc<a.cost){toast('NOT ENOUGH POLITICAL CAPITAL');SFX.bad()}else{S.picks.push(aid);S.pc-=a.cost;S.flags[a.flag]=true;if(aid==='intel')S.intelReveal=redIntel();if(aid==='tmodel')S.tmReveal=threatModel();SFX.ok()}}
+  if(aid&&!cur.includes(aid)||aid&&cur.length>1){const a=ACTIONS.find(x=>x.id===aid);if(S.pc<a.cost){toast('NOT ENOUGH POLITICAL CAPITAL');SFX.bad()}else{S.picks.push(aid);S.pc-=a.cost;S.flags[a.flag]=true;S.justPicked=locId;if(aid==='intel')S.intelReveal=redIntel();if(aid==='tmodel')S.tmReveal=threatModel();SFX.ok()}}
   else SFX.sel();
   renderHud();closeLoc()}
 function openLoc(L){const dr=document.getElementById('locDrawer');if(!dr)return;SFX.sel();
@@ -3399,16 +3435,15 @@ function openStance(){const dr=document.getElementById('locDrawer');if(!dr)retur
   const tone=S.callRes&&S.callRes.tone;const mixed=tone==='hard'?'coop':tone==='soft'?'esc':null;
   const ctx=!S.callRes?'':tone==='hard'?`You just took a hard line: <b>${S.callRes.choice}</b>. Cooperating now sends a mixed signal.`:tone==='soft'?`You just showed restraint: <b>${S.callRes.choice}</b>. Competing now would undercut it.`:'';
   const D={coop:'Share safety work and hold back. Great if they match it, costly if they do not.',hedge:'Stay guarded. Safe, but slow.',esc:'Race to build faster. You gain ground, and they will remember.'};
-  const rows=P.map(k=>`<div class="pkrow st-${k}${S.posture===k?' sel':''}" onclick="S.posture='${k}';SFX.ok();closeLoc()"><span class="pkradio">${S.posture===k?'✔':''}</span><span class="pkmain"><b style="color:${PCOL[k]}">${PL[k]}${k===mixed?' <em class="mixed">⚠ MIXED SIGNAL</em>':''}</b><span class="pkdesc">${D[k]}</span></span></div>`).join('');
+  const rows=P.map(k=>`<div class="pkrow st-${k}${S.posture===k?' sel':''}" onclick="S.posture='${k}';S.justPicked='rival';SFX.ok();closeLoc()"><span class="pkradio">${S.posture===k?'✔':''}</span><span class="pkmain"><b style="color:${PCOL[k]}">${PL[k]}${k===mixed?' <em class="mixed">⚠ MIXED SIGNAL</em>':''}</b><span class="pkdesc">${D[k]}</span></span></div>`).join('');
   document.getElementById('locBody').innerHTML=`<p class="pkwhat" style="display:block">The rival picks a stance too, in secret. You both reveal when you finish the round. This is the bigger picture, beyond today's news. <button class="pkabout" onclick="openByteStance()">ⓘ more</button></p>${ctx?`<div class="callres">${ctx}</div>`:''}${S.flags.intel?`<div class="callres"><b>INTEL:</b> ${S.intelReveal}</div>`:''}<div class="pklbl">CHOOSE ONE</div><div class="pklist">${rows}</div>`;
   dr.classList.add('on')}
 function renderTray(){const el=document.getElementById('tray');if(!el)return;if(mapMode!=='orders'){el.innerHTML='';el.style.display='none';return}el.style.display='';
   const ids=worldLocs(viewIdx()).filter(id=>isUnlocked(id)&&ACTIONS.some(a=>a.loc===id));const tgt=seekTarget();
-  const boxes=ids.map(id=>{const L=LOCS.find(l=>l.id===id),cur=locPick(id),a=cur&&ACTIONS.find(x=>x.id===cur);const can=canBuy(id);
-    return `<button class="trbox${a?' full':''}${S.posture&&id===tgt?' tgt':''}${!a&&!can?' off':''}" onclick="openLoc(LOCS.find(l=>l.id==='${id}'))"><span class="trn">${L.short.toUpperCase()}</span><span class="trv">${a?'✔ '+a.name:can?'Choose ▾':'Not enough PC'}</span>${a?`<span class="trc">${a.cost} PC</span>`:''}</button>`}).join('');
-  const n=S.picks.length;const stBox=`<button class="trbox stance${S.posture?' full':' tgt'}" onclick="openStance()"><span class="trn">STANCE TOWARD THE RIVAL</span><span class="trv">${S.posture?'✔ <b style="color:'+PCOL[S.posture]+'">'+PL[S.posture]+'</b>':'Choose your stance ▾'}</span></button>`;
+  const n=S.picks.length;const spent=S.picks.reduce((t,id)=>t+ACTIONS.find(a=>a.id===id).cost,0);const tot=Math.round(S.pc+spent);
+  const coins=Array.from({length:tot},(_,i)=>`<i class="${i<S.pc?'':'sp'}"></i>`).join('');
   const vi=viewIdx(),curW=stageIdx();const nav=(i,ch,lab)=>i<0||i>curW||i>=WORLD_META.length?'<span class="trnav off"></span>':`<button class="trnav" onclick="viewWorld(${i})" aria-label="${lab}">${ch}</button>`;
-  el.innerHTML=`<div class="trhead2">${nav(vi-1,'◀','Previous area')}<span class="trworld">${WORLD_META[vi].name}</span>${nav(vi+1,'▶','Next area')}<span class="trpc"><b>${S.pc} PC</b> left</span><button class="sbdog" onclick="openMapInfo('plan')" aria-label="Ask Byte">${dogSVG()}</button></div>${stBox}<div class="trgrid n${ids.length}" style="margin-top:6px">${boxes}</div><button class="trend${S.posture?' ready':''}" onclick="endTurnTap()">FINISH THE ROUND & SUBMIT ▶</button>`;
+  el.innerHTML=`<div class="trhead2">${nav(vi-1,'◀','Previous area')}<span class="trworld">${WORLD_META[vi].name}</span>${nav(vi+1,'▶','Next area')}<span class="trpc"><span class="coins">${coins}</span><b>${S.pc} PC</b></span><button class="sbdog" onclick="openMapInfo('plan')" aria-label="Ask Byte">${dogSVG()}</button></div><button class="trend${S.posture?' ready':''}" onclick="endTurnTap()">FINISH THE ROUND & SUBMIT ▶</button>`;
   requestAnimationFrame(()=>{try{fitMap()}catch(e){}})}
 function closeLoc(){const dr=document.getElementById('locDrawer');if(dr)dr.classList.remove('on');renderHud();renderOrdersCard();if(typeof renderMapOnly==='function')renderMapOnly();else renderMap()}
 function threatLevel(){const m=S.m;const v=m.rcap*.5+m.esc*.5+(S.rival==='hardliner'?8:S.rival==='opportunist'?4:0);return v>=70?['SEVERE','#ff2a2a']:v>=55?['HIGH','#ff5c5c']:v>=42?['ELEVATED','#ffb000']:['LOW','#4bd37b']}
@@ -3555,7 +3590,7 @@ function redReason(choice){const R=RIVALS[S.rival];const last=S.hist[S.hist.leng
     if(sc.id==='s-game'){if(typeof mapMode==='undefined')return null;
       if(mapMode==='result')return q('.pcnext')||q('#endbtn');
       if(mapMode==='story')return q('.reopen');
-      if(!S.posture)return q('#tray .trbox.stance');if(!seekTarget()||S.picks.length>=2)return q('#tray .trend');const tb=q('#tray .trbox.tgt');if(tb)return tb;
+      if(!S.posture)return q('#map .rivalspot');if(!seekTarget()||S.picks.length>=2)return q('#tray .trend');const tb=q('#map .t.loc.target');if(tb)return tb;
       const sk=q('#map .seek');if(sk){const r=sk.getBoundingClientRect();const e2=document.elementFromPoint(r.left+r.width/2,r.bottom+30);const tl=e2&&e2.closest&&e2.closest('#map .t');return tl||sk}return q('#tray .trend')}
     return null}
   let alt=0;function place(){let e=target();if(Array.isArray(e)){document.querySelectorAll('.fhot').forEach(x=>x.classList.remove('fhot'));if(e.length===2){const k=alt++%2,ra=e[0].getBoundingClientRect(),rb=e[1].getBoundingClientRect();e[k].classList.add('fhot');const mid=(ra.bottom+rb.top)/2;f.textContent='👆';f.style.left=(ra.left+ra.width*.74)+'px';f.style.top=(mid-44)+'px';f.className='on pivot'+(k?' toB':'');return}e=e[alt++%e.length];if(e){e.classList.add('fhot');const r=e.getBoundingClientRect();f.textContent='👈';f.style.left=(r.right-34)+'px';f.style.top=(r.top+r.height/2-20)+'px';f.className='on side';return}}if(!e){f.className='';return}const r=e.getBoundingClientRect();const below=r.bottom+50<innerHeight;

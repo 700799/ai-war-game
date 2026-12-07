@@ -1072,6 +1072,23 @@ button.a:not(.optcard),.opbtns .opgo,.bnav button.a,.foot button.a,.lok{backgrou
 #finger.pivot.toB{transform:translateX(-50%) rotate(180deg)}
 .bslide .pcard:has(.news) .optcard{margin-top:6px!important;min-height:58px!important}
 .trend{font-size:13px!important}
+
+/* round result: countdown + two plain-language slides */
+.reskick{font-weight:900;font-size:12px;letter-spacing:1.5px;color:#9b9ac7;margin-bottom:8px}
+.resvs{display:flex!important;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px!important}
+.resvs>div{flex:1;text-align:center}.resvs span{display:block;font-size:10px;font-weight:800;letter-spacing:.8px;color:#9b9ac7}.resvs b{font-size:17px;font-weight:900}
+.resvs .rvpt{flex:none;width:52px;height:52px;border:3px solid #f4f1e6}
+.resbig{font-size:17px!important;line-height:1.4!important;color:#fff;margin:0 0 10px!important;font-weight:600}
+.resquote{font-size:13.5px;line-height:1.4;color:#d8d6ee;background:#0e1024;border-left:4px solid #ff5c5c;padding:7px 9px;margin-bottom:8px;font-style:italic}.resquote b{display:block;font-style:normal;font-size:11px;letter-spacing:.5px;color:#ff9a9a;margin-bottom:2px}
+.resnext{width:100%;min-height:52px;margin-top:8px}
+.reslesson{margin-top:8px;padding:8px 10px;background:#141a3a;border:2px solid #5ab0ff;border-radius:6px}.reslesson b{display:block;font-size:13px;color:#8cc6ff;margin-bottom:3px}.reslesson span{font-size:14px;line-height:1.4;color:#e6e4f5}
+.restl{font-size:13px;margin:8px 0 0!important;color:#cfcde6}
+.resheet .oprow span{display:block;font-size:14px;line-height:1.35;color:#e6e4f5}.resheet .oprow b{font-size:12.5px!important}
+.cdwrap{text-align:center;padding:14px 0 18px}
+.cdnum{font-size:96px;font-weight:900;line-height:1;color:#ffd23f;text-shadow:0 0 30px rgba(255,210,63,.8);margin:6px 0 18px;animation:cdPop .7s ease-out}
+@keyframes cdPop{from{transform:scale(1.7);opacity:.2}to{transform:scale(1);opacity:1}}
+.cdq{flex:none!important;font-weight:900;color:#9b9ac7}.cdhide{color:#ff5c5c;font-size:26px!important;animation:liveBlink 1s steps(2) infinite}
+.resvs>div{border:2px solid #3a3c6a;background:#10122b;padding:6px 4px;border-radius:6px}.resvs>div.rvpt,.resvs>div.cdq{border:3px solid #f4f1e6;padding:0;background:none}.resvs>div.cdq{border:none}.resvs span{border:none!important;background:none!important;padding:0!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -3377,15 +3394,39 @@ function renderResolve(bp,red,cell,log,acc,fog){
    ${log.some(l=>l.startsWith('ACCIDENT'))?`<div class="beatgap">${beatHTML(glitchSVG('width="100%" height="100%"'),'GLITCH','NO ONE ORDERED THIS','<p class="beattxt" style="margin:0">I was only trying to help. Nobody told me the substations mattered.</p>')}</div>`:''}
    <div class="beatgap">${roundReview(bp,red,log,acc)}</div>`;
   S.lastReport={report,bp,red};
-  setStep(4,S.round>=S.maxRounds||S.dead?'Round over. Tap SEE THE ENDING.':'Round over. Tap NEXT ROUND.');const resHTML=`<div class="pcard result${strike||hostile?' shake':''}"><div class="pchead"><div class="pcframe">${portrait('rival').replace('<svg','<svg width="100%" height="100%"')}</div><div class="pcname"><b style="color:${col}">THE DIRECTORATE CHOSE ${PL[red]}</b><span>vs your ${PL[bp]} · threat level <b style="color:${tl[1]}">${tl[0]}</b></span></div></div>
-    ${strike?`<div class="strikebox">⚠ ${log.find(l=>l.startsWith('RIVAL STRIKE'))}</div>`:''}
-    <div class="rsrow"><span class="rsk">BIGGEST</span><div class="rsfx">${top3||'No change'}</div></div><div class="rsrow"><span class="rsk">LESSON</span><b>${lesson}</b></div>
-    <div class="pcbtns"><button onclick="openReport()">ⓘ WHY? FULL REPORT</button><button onclick="openReport('table')">⊞ PAYOFF TABLE</button>${S.rCon&&S.rCon.length?`<button onclick="openLearn('con:${[...new Set(S.rCon)].join(',')}')">📘 IDEAS</button>`:''}</div>
-    <button class="a pcnext" onclick="nextRoundTap()">${S.dead?'SEE THE ENDING ▶':S.round>=S.maxRounds?'SEE THE ENDING ▶':'NEXT ROUND ▶'}</button></div>`;
-  panel.innerHTML='';const bd=document.getElementById('briefDrawer');bd.innerHTML=`<div class="lsheet briefsheet resheet"><div class="lgrab"></div><div class="resbody">${resHTML}</div></div>`;bd.classList.add('on');
+  setStep(4,'');
+  const PAIR={'coop|coop':'You both held back. Tension eased, and both sides are safer for it.','coop|hedge':'You held back. They stayed guarded and did not return the favor, but they did not attack either.','coop|esc':'You held back, and they raced ahead. They took advantage of your restraint.',
+    'hedge|coop':'You stayed guarded while they held back. A calm round, but you gave them no reason to trust you more.','hedge|hedge':'You both stayed guarded. Nothing broke, and nothing got better.','hedge|esc':'You stayed guarded, and they raced ahead. Your caution limited the damage.',
+    'esc|coop':'You raced ahead while they held back. You gained ground, but they will remember it.','esc|hedge':'You raced ahead. They stayed guarded and are now watching you closely.','esc|esc':'You both raced. Tension jumped, and neither side ended up safer.'}[bp+'|'+red];
+  const strikeTxt=strike?log.find(l=>l.startsWith('RIVAL STRIKE')):'';const accTxt=log.find(l=>l.startsWith('ACCIDENT'))||'';
+  const rows=Object.entries(acc).filter(([k,v])=>v!==0&&LBL[k]&&MEAN[k]).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(0,3).map(([k,v])=>{const good=BAD.includes(k)?v<0:v>0;return `<div class="oprow ${good?'g':'r'}"><b>${good?'✓ GOOD':'✗ BAD'} · ${FULLN[k]} ${v>0?'+':''}${v}</b><span>${MEAN[k][v>0?0:1]}</span></div>`}).join('');
+  const cid=(S.rCon&&S.rCon.length)?[...new Set(S.rCon)][0]:null;const lessonName=cid?CONCEPTS[cid][0]:peace?'Mutual restraint':hostile?'Rivals remember':'A quiet round';
+  const lessonTxt=cid?CONCEPTS[cid][1].split(/(?<=[.!?])\s/)[0]:peace?'When both sides hold back, both do better than if either had raced.':hostile?'When someone competes, tension rises and the other side is less likely to trust you next round.':'Nothing dramatic happened. Use calm rounds to build defenses.';
+  const endLbl=S.dead||S.round>=S.maxRounds?'SEE THE ENDING ▶':'NEXT ROUND ▶';
+  S.resSlides=[
+   `<div class="pcard result${strike||hostile?' shake':''}"><div class="reskick" style="color:${col}">1 OF 2 · THE RIVAL RESPONDS</div>
+     <div class="vs resvs"><div><span>YOU CHOSE</span><b style="color:${PCOL[bp]}">${PL[bp]}</b></div><div class="rvpt">${portrait('rival').replace('<svg','<svg width="100%" height="100%"')}</div><div><span>THE RIVAL CHOSE</span><b style="color:${PCOL[red]}">${PL[red]}</b></div></div>
+     <p class="resbig">${PAIR}</p>
+     <div class="resquote"><b>Intercepted from the rival:</b> ${redReason(red)}</div>
+     ${strike?`<div class="strikebox">⚠ ${strikeTxt}</div>`:''}
+     <button class="a resnext" onclick="showRes(1)">HOW DID THE WORLD REACT? ▶</button></div>`,
+   `<div class="pcard result"><div class="reskick" style="color:#5ab0ff">2 OF 2 · THE WORLD RESPONDS</div>
+     <div class="oprows">${rows||'<p class="resbig">Nothing changed much this round.</p>'}</div>
+     ${accTxt?`<div class="strikebox">⚠ ${accTxt}</div>`:''}
+     <div class="reslesson"><b>📘 LESSON · ${lessonName}</b><span>${lessonTxt}</span></div>
+     <p class="restl">Threat level is now <b style="color:${tl[1]}">${tl[0]}</b>.</p>
+     <div class="pcbtns"><button onclick="showRes(0)">◀ BACK</button><button onclick="openReport()">ⓘ FULL REPORT</button>${cid?`<button onclick="openLearn('con:${[...new Set(S.rCon)].join(',')}')">📘 IDEAS</button>`:`<button onclick="openReport('table')">⊞ PAYOFFS</button>`}</div>
+     <button class="a pcnext" onclick="nextRoundTap()">${endLbl}</button></div>`];
+  panel.innerHTML='';resCountdown(bp);
   panel.scrollTop=0;const map=document.getElementById('map');if(map){map.classList.remove('strike');if(strike||red==='esc'){void map.offsetWidth;map.classList.add('strike')}}
   if(S.dead){SFX.bad()}else if(acc.sec>0&&acc.esc<=0)SFX.ok();else SFX.bad();
   renderMap()}
+function showRes(i){const bd=document.getElementById('briefDrawer');if(!S.resSlides)return;bd.innerHTML=`<div class="lsheet briefsheet resheet"><div class="lgrab"></div><div class="resbody">${S.resSlides[i]}</div></div>`;bd.classList.add('on');
+  setStep(4,i===0?'Tap the green button to see how the world reacted.':S.round>=S.maxRounds||S.dead?'Round over. Tap SEE THE ENDING.':'Round over. Tap NEXT ROUND.');SFX.sel()}
+function resCountdown(bp){const bd=document.getElementById('briefDrawer');let n=3;
+  const draw=()=>{bd.innerHTML=`<div class="lsheet briefsheet resheet"><div class="lgrab"></div><div class="resbody"><div class="cdwrap"><div class="reskick">BOTH SIDES REVEAL IN</div><div class="cdnum" key="${n}">${n}</div><div class="vs resvs"><div><span>YOU CHOSE</span><b style="color:${PCOL[bp]}">${PL[bp]}</b></div><div class="cdq">VS</div><div><span>THE RIVAL CHOSE</span><b class="cdhide">?</b></div></div></div></div></div>`;bd.classList.add('on')};
+  setStep(4,'Waiting for the rival…');draw();SFX.sel();
+  const t=setInterval(()=>{n--;if(n<=0){clearInterval(t);showRes(0)}else{draw();SFX.sel()}},750)}
 function openReport(which){const R=S.lastReport;if(!R)return;const el=document.getElementById('learnDrawer');
   el.innerHTML=`<div class="lsheet" role="dialog"><div class="lgrab"></div><div class="lhead"><div><div class="lsub">📄 ROUND ${S.round} REPORT</div><div class="ltitle">${which==='table'?'What each combination does':'Full report'}</div></div><button class="lx" aria-label="Close" onclick="closeLearn()">✕</button></div><div class="lbody" id="repBody">${which==='table'?'':R.report}</div><button class="a lok" onclick="closeLearn()">GOT IT ▶</button></div>`;
   if(which==='table')document.getElementById('repBody').appendChild(matrixEl(R.bp,R.red));
@@ -3477,7 +3518,7 @@ function redReason(choice){const R=RIVALS[S.rival];const last=S.hist[S.hist.leng
     if(on('optPop'))return q('#optPop .opgo');
     if(on('learnDrawer'))return q('#learnDrawer .lok')||q('#learnDrawer .lx');
     if(on('locDrawer'))return q('#locDrawer .pkrow:not(.dis):not(.sel):not(.none)')||q('#locDrawer .lx');
-    if(on('briefDrawer')){const pn=q('#briefDrawer .pcnext');if(pn)return pn;const nb=document.getElementById('bnext');if(vis(nb))return nb;const sl='#briefDrawer .bslide[data-i="'+beatI+'"] ';const many=[...document.querySelectorAll(sl+'.optcard')].filter(vis);if(many.length>1)return many;const st=[...document.querySelectorAll(sl+'.stbtn')].filter(vis);if(st.length>1&&!st.some(x=>x.classList.contains('sel')))return st;return many[0]||st[0]}
+    if(on('briefDrawer')){if(q('#briefDrawer .cdwrap'))return null;const pn=q('#briefDrawer .resnext')||q('#briefDrawer .pcnext');if(pn)return pn;const nb=document.getElementById('bnext');if(vis(nb))return nb;const sl='#briefDrawer .bslide[data-i="'+beatI+'"] ';const many=[...document.querySelectorAll(sl+'.optcard')].filter(vis);if(many.length>1)return many;const st=[...document.querySelectorAll(sl+'.stbtn')].filter(vis);if(st.length>1&&!st.some(x=>x.classList.contains('sel')))return st;return many[0]||st[0]}
     const sc=document.querySelector('section.screen.on');if(!sc)return null;
     if(sc.id==='s-title')return q('.startbtn');
     if(sc.id==='s-setup')return q('#s-setup .foot button.a');
@@ -3488,7 +3529,7 @@ function redReason(choice){const R=RIVALS[S.rival];const last=S.hist[S.hist.leng
       const sk=q('#map .seek');if(sk){const r=sk.getBoundingClientRect();const e2=document.elementFromPoint(r.left+r.width/2,r.bottom+30);const tl=e2&&e2.closest&&e2.closest('#map .t');return tl||sk}return q('#tray .trend')}
     return null}
   let alt=0;function place(){let e=target();if(Array.isArray(e)){document.querySelectorAll('.fhot').forEach(x=>x.classList.remove('fhot'));if(e.length===2){const k=alt++%2,ra=e[0].getBoundingClientRect(),rb=e[1].getBoundingClientRect();e[k].classList.add('fhot');const mid=(ra.bottom+rb.top)/2;f.textContent='👆';f.style.left=(ra.left+ra.width*.74)+'px';f.style.top=(mid-44)+'px';f.className='on pivot'+(k?' toB':'');return}e=e[alt++%e.length];if(e){e.classList.add('fhot');const r=e.getBoundingClientRect();f.textContent='👈';f.style.left=(r.right-34)+'px';f.style.top=(r.top+r.height/2-20)+'px';f.className='on side';return}}if(!e){f.className='';return}const r=e.getBoundingClientRect();const below=r.bottom+50<innerHeight;
-    if(e.classList.contains('t')){f.textContent='👆';f.style.left=(r.left+r.width*.62)+'px';f.style.top=(r.top+r.height*.42)+'px';f.className='on';return}f.textContent=below?'👆':'👇';f.style.left=Math.min(innerWidth-30,Math.max(30,r.left+r.width*.72))+'px';f.style.top=(below?r.bottom+2:r.top-46)+'px';f.className='on'+(below?'':' dn')}
+    if(e.tagName==='BUTTON'&&r.width>180){f.textContent='👉';f.style.left=(r.left+6)+'px';f.style.top=(r.top+r.height/2-22)+'px';f.className='on side';return}if(e.classList.contains('t')){f.textContent='👆';f.style.left=(r.left+r.width*.62)+'px';f.style.top=(r.top+r.height*.42)+'px';f.className='on';return}f.textContent=below?'👆':'👇';f.style.left=Math.min(innerWidth-30,Math.max(30,r.left+r.width*.72))+'px';f.style.top=(below?r.bottom+2:r.top-46)+'px';f.className='on'+(below?'':' dn')}
   function reset(){f.className='';document.querySelectorAll('.fhot').forEach(x=>x.classList.remove('fhot'));clearTimeout(t);clearInterval(rep);t=setTimeout(()=>{place();rep=setInterval(place,1200)},IDLE)}
   ['pointerdown','keydown','touchstart','wheel'].forEach(ev=>window.addEventListener&&window.addEventListener(ev,reset,{capture:true,passive:true}));
   reset()})();

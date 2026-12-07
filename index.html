@@ -1143,6 +1143,13 @@ button.a:not(.optcard),.opbtns .opgo,.bnav button.a,.foot button.a,.lok{backgrou
 .rivalspot{right:auto!important;left:6px}
 .t.loc .stat{display:block!important}.t.loc .stat small{display:block!important}
 .rivalspot{flex-direction:column!important;align-items:center!important;gap:2px!important;padding:5px 7px!important;max-width:112px;text-align:center!important}.rivalspot .rvic{width:34px!important;height:34px!important}.rivalspot .rvt i{font-size:12px!important;line-height:1.15}
+
+.t.loc .stat{pointer-events:auto!important;cursor:pointer}
+.t.loc.sitroom{z-index:7;background:#10122b;box-shadow:inset 0 0 0 3px #39ff8a,0 0 14px rgba(57,255,138,.55)}
+.t.loc.sitroom svg{position:absolute;inset:8%;width:84%;height:84%}
+.t.loc.sitroom.picked{box-shadow:inset 0 0 0 3px #39ff8a}
+.t.loc.sitroom.target{box-shadow:inset 0 0 0 4px #ffd23f,0 0 22px #ffd23f!important;animation:tgtPulse 1.6s ease-in-out infinite!important}
+.t.loc.sitroom.target .stat.add{background:#ffd23f}
 </style>
 </head>
 <body>
@@ -2962,7 +2969,7 @@ function checkDeath(){if(S.dead)return;if(S.m.esc>=90)S.dead='Escalation reached
   else if(S.m.trust<=10)S.dead='Trust collapsed. Lawmakers stripped your cell of its authority. The game continues — without you.'}
 
 function openResolveCheck(){
-  if(!S.posture){toast('CHOOSE YOUR STANCE FIRST');SFX.bad();openStance();return}
+  if(!S.posture){toast('VISIT THE SITUATION ROOM FIRST');SFX.bad();openStance();return}
   resolve();
 }
 
@@ -3336,7 +3343,9 @@ function renderMap(){
     d.onclick=()=>{walkTo(x,y)};
     map.appendChild(d)}
   const h=document.createElement('div');h.className='hero';h.id='hero';map.appendChild(h);placeHero();
-  if(mapMode==='orders'){const rv=document.createElement('button');rv.className='rivalspot'+(S.posture?' full':' need')+(S.justPicked==='rival'?' pop':'');rv.innerHTML=`<span class="rvic">${portrait('rival')}</span><span class="rvt"><b>THE RIVAL</b><i>${S.posture?'✔ '+PL[S.posture]:'＋ Choose stance'}</i></span>`;if(S.posture)rv.style.setProperty('--sc',PCOL[S.posture]);rv.onclick=e=>{e.stopPropagation();openStance()};map.appendChild(rv)}
+  if(mapMode==='orders'){const rv=document.createElement('div');rv.className='t loc sitroom lab-l'+(S.posture?' picked':' can target')+(S.justPicked==='rival'?' pop':'');rv.style.cssText=`position:absolute;left:${0.35*TP}%;top:${RT(1)}%;width:${TP}%;height:${RHP(1)}%`;
+    rv.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="14" width="88" height="50" rx="4" fill="#0c1a3a" stroke="#f4f1e6" stroke-width="4"/><path d="M12 54 L28 40 L40 48 L58 28 L72 38 L88 24" fill="none" stroke="#39ff8a" stroke-width="4"/><circle cx="72" cy="38" r="5" fill="#ff5c5c"/><rect x="22" y="72" width="56" height="10" rx="3" fill="#8a6a3a" stroke="#10121f" stroke-width="3"/><circle cx="30" cy="68" r="6" fill="#f1c27d" stroke="#10121f" stroke-width="2.5"/><circle cx="50" cy="68" r="6" fill="#c68642" stroke="#10121f" stroke-width="2.5"/><circle cx="70" cy="68" r="6" fill="#e0ac69" stroke="#10121f" stroke-width="2.5"/></svg><span class="stat ${S.posture?'full':'add'}" ${S.posture?`style="border-color:${PCOL[S.posture]}"`:''}><small>SITUATION ROOM</small>${S.posture?'✔ Stance: <b style="color:'+PCOL[S.posture]+'">'+PL[S.posture]+'</b>':'＋ Choose stance'}</span>`;
+    rv.onclick=e=>{e.stopPropagation();openStance()};map.appendChild(rv)}
   S.justPicked=null;
   if(S.m.risk>50){const g=document.createElement('div');g.className='glitch';g.style.left=5*TP+'%';g.style.top=(RT(2)+RHP(2)/2-RHP(0)/2)+'%';g.style.height=RHP(0)+'%';g.innerHTML=glitchSVG();g.onclick=e=>{e.stopPropagation();toast(`GLITCH · ROGUE SI · RISK ${S.m.risk}`);SFX.bad()};map.appendChild(g)}
   {const m=S.m;const ng=Math.max(0,Math.min(2,Math.floor((m.ccap-35)/15)));[[1,2],[5,4]].slice(0,ng).forEach(([gx,gy])=>{const g=document.createElement('div');g.className='gang';g.style.left=gx*TP+'%';g.style.top=(RT(gy)+RHP(gy)/2-RHP(0)/2)+'%';g.style.height=RHP(0)+'%';g.innerHTML=icon('skull','width="60%" height="60%"');map.appendChild(g)})}
@@ -3411,7 +3420,7 @@ function seekTarget(){if(mapMode==='story')return 'wh';if(mapMode!=='orders')ret
   return P.find(l=>l!=='wh'&&ok(l))||ids.find(l=>l!=='wh'&&ok(l))||ids.find(ok)||null}
 function renderOrdersCard(){const panel=document.getElementById('panel');if(!panel)return;const n=S.picks.length;panel.innerHTML='';
   renderTray();
-  if(mapMode==='orders')setStep(3,`${(()=>{const t=seekTarget(),T=t&&LOCS.find(l=>l.id===t);const nm=T?'<b class="sbname">'+T.short.toUpperCase()+'</b>':'';if(!S.posture)return 'First, tap <b class="sbname" style="color:#ff7a7a">THE RIVAL</b> and choose your stance.';return n===0?(T?'Now tap '+nm+' and choose an action.':'Now tap a building and choose an action.'):T?'Tap another building, or finish the round.':'All set. Tap FINISH THE ROUND & SUBMIT.'})()}`)}
+  if(mapMode==='orders')setStep(3,`${(()=>{const t=seekTarget(),T=t&&LOCS.find(l=>l.id===t);const nm=T?'<b class="sbname">'+T.short.toUpperCase()+'</b>':'';if(!S.posture)return 'First, tap the <b class="sbname">SITUATION ROOM</b> and choose your stance.';return n===0?(T?'Now tap '+nm+' and choose an action.':'Now tap a building and choose an action.'):T?'Tap another building, or finish the round.':'All set. Tap FINISH THE ROUND & SUBMIT.'})()}`)}
 function locPick(locId){return S.picks.find(id=>ACTIONS.find(a=>a.id===id).loc===locId)||null}
 function pickOrder(locId,aid){const cur=S.picks.filter(id=>ACTIONS.find(a=>a.id===id).loc===locId);
   cur.forEach(id=>{const a=ACTIONS.find(x=>x.id===id);S.pc+=a.cost;delete S.flags[a.flag]});S.picks=S.picks.filter(id=>!cur.includes(id));
@@ -3431,7 +3440,7 @@ function openLoc(L){const dr=document.getElementById('locDrawer');if(!dr)return;
   dr.classList.add('on');const lb=dr.querySelector('.lbody');if(lb)lb.scrollTop=0}
 function locTab(t){}
 function openStance(){const dr=document.getElementById('locDrawer');if(!dr)return;SFX.sel();
-  document.getElementById('locWho').textContent='STANCE TOWARD THE RIVAL';document.getElementById('locRole').textContent='COMMAND CENTER';document.getElementById('locPt').innerHTML=portrait('rival');document.getElementById('locLearn').innerHTML='';
+  document.getElementById('locWho').textContent='SITUATION ROOM';document.getElementById('locRole').textContent='YOUR STANCE TOWARD THE RIVAL';document.getElementById('locPt').innerHTML=portrait('sit');document.getElementById('locLearn').innerHTML='';
   const tone=S.callRes&&S.callRes.tone;const mixed=tone==='hard'?'coop':tone==='soft'?'esc':null;
   const ctx=!S.callRes?'':tone==='hard'?`You just took a hard line: <b>${S.callRes.choice}</b>. Cooperating now sends a mixed signal.`:tone==='soft'?`You just showed restraint: <b>${S.callRes.choice}</b>. Competing now would undercut it.`:'';
   const D={coop:'Share safety work and hold back. Great if they match it, costly if they do not.',hedge:'Stay guarded. Safe, but slow.',esc:'Race to build faster. You gain ground, and they will remember.'};
@@ -3590,7 +3599,7 @@ function redReason(choice){const R=RIVALS[S.rival];const last=S.hist[S.hist.leng
     if(sc.id==='s-game'){if(typeof mapMode==='undefined')return null;
       if(mapMode==='result')return q('.pcnext')||q('#endbtn');
       if(mapMode==='story')return q('.reopen');
-      if(!S.posture)return q('#map .rivalspot');if(!seekTarget()||S.picks.length>=2)return q('#tray .trend');const tb=q('#map .t.loc.target');if(tb)return tb;
+      if(!S.posture)return q('#map .sitroom');if(!seekTarget()||S.picks.length>=2)return q('#tray .trend');const tb=q('#map .t.loc.target');if(tb)return tb;
       const sk=q('#map .seek');if(sk){const r=sk.getBoundingClientRect();const e2=document.elementFromPoint(r.left+r.width/2,r.bottom+30);const tl=e2&&e2.closest&&e2.closest('#map .t');return tl||sk}return q('#tray .trend')}
     return null}
   let alt=0;function place(){let e=target();if(Array.isArray(e)){document.querySelectorAll('.fhot').forEach(x=>x.classList.remove('fhot'));if(e.length===2){const k=alt++%2,ra=e[0].getBoundingClientRect(),rb=e[1].getBoundingClientRect();e[k].classList.add('fhot');const mid=(ra.bottom+rb.top)/2;f.textContent='👆';f.style.left=(ra.left+ra.width*.74)+'px';f.style.top=(mid-44)+'px';f.className='on pivot'+(k?' toB':'');return}e=e[alt++%e.length];if(e){e.classList.add('fhot');const r=e.getBoundingClientRect();f.textContent='👈';f.style.left=(r.right-34)+'px';f.style.top=(r.top+r.height/2-20)+'px';f.className='on side';return}}if(!e){f.className='';return}const r=e.getBoundingClientRect();const below=r.bottom+50<innerHeight;

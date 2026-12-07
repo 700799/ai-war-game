@@ -1071,6 +1071,7 @@ button.a:not(.optcard),.opbtns .opgo,.bnav button.a,.foot button.a,.lok{backgrou
 #finger.pivot{animation:none!important;font-size:44px;transform-origin:50% 100%;transform:translateX(-50%) rotate(0deg);transition:transform .5s cubic-bezier(.5,0,.3,1.3);z-index:301}
 #finger.pivot.toB{transform:translateX(-50%) rotate(180deg)}
 .bslide .pcard:has(.news) .optcard{margin-top:6px!important;min-height:58px!important}
+.trend{font-size:13px!important}
 </style>
 </head>
 <body>
@@ -1294,7 +1295,7 @@ button.a:not(.optcard),.opbtns .opgo,.bnav button.a,.foot button.a,.lok{backgrou
     <div class="wstrip" id="wstrip"></div>
     <div class="panel" id="panel"></div>
     <div class="guide" id="guide"></div><div class="mapwrap" id="mapwrap"><div class="map" id="map"></div></div>
-    <div class="ctrl" id="ctrl"><button class="endbtn" id="endbtn" onclick="endTurnTap()">END TURN ▶</button></div><div class="dpad" id="dpad"><button onclick="heroStep(0,-1)" aria-label="Up">▲</button><button onclick="heroStep(-1,0)" aria-label="Left">◀</button><button onclick="heroStep(1,0)" aria-label="Right">▶</button><button onclick="heroStep(0,1)" aria-label="Down">▼</button></div>
+    <div class="ctrl" id="ctrl"><button class="endbtn" id="endbtn" onclick="endTurnTap()">FINISH THE ROUND & SUBMIT ▶</button></div><div class="dpad" id="dpad"><button onclick="heroStep(0,-1)" aria-label="Up">▲</button><button onclick="heroStep(-1,0)" aria-label="Left">◀</button><button onclick="heroStep(1,0)" aria-label="Right">▶</button><button onclick="heroStep(0,1)" aria-label="Down">▼</button></div>
   </div>
   <div id="compat" style="display:none" aria-hidden="true"><div id="beatSteps"></div><div id="beatArea"></div><button id="briefNext"></button><div id="briefScroll"></div><div id="resBody"></div><button id="resNext"></button><div id="mapSteps"></div><div id="planBox"></div><div id="orders"></div><div id="legend"></div><div id="mapHint"></div></div>
 </section>
@@ -2521,7 +2522,7 @@ function recommendPlan(){const m=S.m,R=RIVALS[S.rival],last=S.redHist[S.redHist.
   return {posture,why,picks}}
 function applyPlan(){const P=recommendPlan();S.picks.forEach(id=>{const a=ACTIONS.find(x=>x.id===id);S.pc+=a.cost;delete S.flags[a.flag]});S.picks=[];
   S.posture=P.posture;P.picks.forEach(([id])=>{const a=ACTIONS.find(x=>x.id===id);if(S.pc>=a.cost){S.picks.push(id);S.pc-=a.cost;S.flags[a.flag]=true;if(id==='intel')S.intelReveal=redIntel();if(id==='tmodel')S.tmReveal=threatModel()}});
-  SFX.ok();toast('PLAN APPLIED · TAP END TURN');renderHud();renderMap()}
+  SFX.ok();toast('PLAN APPLIED · FINISH THE ROUND');renderHud();renderMap()}
 function planHTML(){const P=recommendPlan();const byLoc=id=>LOCS.find(l=>l.id===ACTIONS.find(a=>a.id===id).loc).short;
   const SHORT=SHORTN;const _x={intel:'Intel',harden:'Harden',tamper:'Safeguards',crime:'Fight gangs',evals:'Testing',tmodel:'Threat model',insider:'Insider prog.',fabs:'Fabs',power:'Power',talent:'Talent',coord:'Allies',norms:'Norms talks',liab:'Liability',cvd:'Disclosure'};
   return `<details class="planwrap"${window.planShown?' open':''} ontoggle="if(!!window.planShown!==this.open){window.planShown=this.open;renderMap()}"><summary>🐾 STUCK? SEE BYTE’S SUGGESTED PLAN <span class="pdc"></span></summary><div class="plan"><div class="planrow"><div class="pt1"><span class="lbp">🐾 BYTE'S PLAN</span>${PL[P.posture]} · ${P.picks.map(([id])=>SHORT[id]).join(' · ')}</div><button class="a" onclick="applyPlan()">USE<br>PLAN</button></div>
@@ -2534,7 +2535,7 @@ function showGuide(){const g=document.getElementById('guide');g.innerHTML=`<div 
   <p style="margin-top:6px">This map is your government. Each building is a place to act. Every round, 6 months pass:</p>
   <ol class="strat"><li><b>Tap HQ</b> (the building marked START) and choose your <b>posture</b> toward the rival: Cooperate, Stay Neutral or Compete.</li>
   <li><b>Tap other buildings</b> to spend <b>Political Capital (PC)</b> on actions. Each card shows the risk analyst's read on what it does.</li>
-  <li>Press the red <b>END TURN</b> button. Everyone moves at once and you see the results.</li></ol></div>
+  <li>Press <b>FINISH THE ROUND &amp; SUBMIT</b>. Everyone moves at once and you see the results.</li></ol></div>
   <div class="box"><h2>BUILDINGS</h2><p class="small">Buildings belong to three fronts. Every PC spent on one front is PC not spent on another.</p>${LOCS.map(L=>`<div class="bk"><div class="sw">${sprite(L.id)}</div><div><b>${L.short} · ${L.name} · ${FRONTN[FRONT[L.id]]}</b>${L.purpose}</div></div>`).join('')}</div>
   <div class="box"><h2>MAP SIGNS</h2>
   <div class="bk"><div class="sw" style="background:#101225">${icon('skull')}</div><div><b>SKULLS</b>Ransomware gangs. More appear as CRIME rises.</div></div>
@@ -2550,7 +2551,7 @@ function openMapInfo(k){const el=document.getElementById('learnDrawer');const o=
 function updateHint(){
   const L=LOCS.find(l=>l.x===hero.x&&l.y===hero.y);const e=document.getElementById('mapHint');
   const step=S.pc>0?1:2;
-  document.getElementById('mapSteps').innerHTML=[['1 · SPEND '+S.pc+' PC<br>AT BUILDINGS',1],['2 · END TURN<br>(RED BUTTON)',2]].map(([t,i])=>`<div class="${i===step?'now':i<step?'ok':''}">${t}</div>`).join('')+`<div class="help" onclick="showGuide()">?</div>`;
+  document.getElementById('mapSteps').innerHTML=[['1 · SPEND '+S.pc+' PC<br>AT BUILDINGS',1],['2 · FINISH THE<br>ROUND',2]].map(([t,i])=>`<div class="${i===step?'now':i<step?'ok':''}">${t}</div>`).join('')+`<div class="help" onclick="showGuide()">?</div>`;
   e.innerHTML=L?`<b style="color:var(--gold)">${L.name}</b> · tap it to open`:`<b>Tap any building</b> to open it · Posture: <b style="color:var(--gold)">${S.posture?PL[S.posture]:'NOT SET'}</b>`;
   {const o=document.getElementById('orders');const items=[];
     if(S.posture)items.push(`<span class="oc" style="border-color:${PCOL[S.posture]};color:${PCOL[S.posture]}" onclick="openLoc(LOCS[0])">${PL[S.posture]} · HQ</span>`);
@@ -2573,7 +2574,7 @@ function openLoc(L){
   document.getElementById('locWho').textContent=L.who;document.getElementById('locRole').textContent=(L.title?L.title+' · ':'')+L.name;document.getElementById('locPt').innerHTML=portrait(L.id);document.getElementById('locLearn').innerHTML=learnBtn('loc:'+L.id);
   {const fr=document.getElementById('locPt');fr.classList.add('talking');typeInto(document.getElementById('locTxt'),L.intro,()=>fr.classList.remove('talking'))}
   const body=document.getElementById('locBody');body.innerHTML=`<p class="small" style="margin-bottom:10px">${'Tap a card to buy it with PC. Tap again to undo.'} You have <b style="color:var(--gold)">${S.pc} PC</b> left.</p>`;
-  if(L.id==='wh'){const box=document.createElement('div');box.className='box';box.innerHTML=`<h2>YOUR STANCE: <span style="color:${PCOL[S.posture]||'#fff'}">${S.posture?PL[S.posture]:'NOT SET'}</span></h2><p class="small">Change it any time before End Turn.</p><div class="post">${P.map(k=>`<button class="${S.posture===k?'sel':''}" onclick="S.posture='${k}';SFX.ok();openLoc(LOCS[0])">${PL[k]}</button>`).join('')}</div>`;body.appendChild(box);body.appendChild(matrixEl(null,null))}
+  if(L.id==='wh'){const box=document.createElement('div');box.className='box';box.innerHTML=`<h2>YOUR STANCE: <span style="color:${PCOL[S.posture]||'#fff'}">${S.posture?PL[S.posture]:'NOT SET'}</span></h2><p class="small">Change it any time before you finish the round.</p><div class="post">${P.map(k=>`<button class="${S.posture===k?'sel':''}" onclick="S.posture='${k}';SFX.ok();openLoc(LOCS[0])">${PL[k]}</button>`).join('')}</div>`;body.appendChild(box);body.appendChild(matrixEl(null,null))}
   if(L.id==='soc'&&S.flags.tmodel){const tb=document.createElement('div');tb.className='box';tb.style.marginBottom='12px';tb.innerHTML=`<h3>THREAT MODEL</h3><p class="small" style="margin-top:6px">${S.tmReveal}</p><p class="small">Insider risk this round: ${Math.round(insiderP()*100)}%</p>`;body.appendChild(tb)}
   ACTIONS.filter(a=>a.loc===L.id).forEach(a=>{
     const picked=S.picks.includes(a.id);
@@ -2586,7 +2587,7 @@ function openLoc(L){
 function toggleAction(a,L){
   if(S.picks.includes(a.id)){S.picks=S.picks.filter(x=>x!==a.id);S.pc+=a.cost;delete S.flags[a.flag];SFX.move()}
   else{ if(S.pc<a.cost){toast('NOT ENOUGH PC');SFX.bad();return}
-    S.picks.push(a.id);S.pc-=a.cost;S.flags[a.flag]=true;SFX.ok();toast(S.pc===0?'PC SPENT · TAP END TURN':`ORDERED · ${S.pc} PC LEFT`);
+    S.picks.push(a.id);S.pc-=a.cost;S.flags[a.flag]=true;SFX.ok();toast(S.pc===0?'PC SPENT · FINISH THE ROUND':`ORDERED · ${S.pc} PC LEFT`);
     if(a.id==='intel'){S.intelReveal=redIntel()}
     if(a.id==='tmodel'){S.tmReveal=threatModel()}
   }
@@ -3308,7 +3309,7 @@ function arrive(L){if(!isUnlocked(L.id)){toast('UNLOCKS IN A LATER ROUND');SFX.b
 function heroStep(dx,dy){const nx=hero.x+dx,ny=hero.y+dy;if(nx<0||ny<0||nx>=GW||ny>=GH)return;const L=LOCS.find(l=>l.x===nx&&l.y===ny);const PLc=PLACES.find(q=>q.x===nx&&q.y===ny);const road=(ny===3)||(nx===3)||!!PLc||(Math.abs(nx-3)<=1&&Math.abs(ny-3)<=1)||(hero.x!==3&&hero.y!==3);if(!L&&!road){SFX.bad();return}facing=dy<0?'up':'down';step++;hero={x:nx,y:ny};placeHero();SFX.move();if(PLc){openPlace(PLc.id);return}if(L){if(!isUnlocked(L.id)){toast('UNLOCKS IN A LATER ROUND');SFX.bad();return}if(mapMode!=='orders'){toast('FINISH THE BRIEFING FIRST');return}openLoc(L)}}
 document.addEventListener('keydown',e=>{if(!document.getElementById('s-game').classList.contains('on'))return;const k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(k){e.preventDefault();heroStep(...k)}});
 function setMapMode(m){mapMode=m;const g=document.getElementById('g-play');if(!g)return;g.classList.remove('mode-story','mode-orders','mode-result');g.classList.add('mode-'+m);document.body.classList.toggle('story',m==='story');try{renderTray();requestAnimationFrame(()=>{try{fitMap()}catch(e){}})}catch(e){}
-  const eb=document.getElementById('endbtn');if(eb){eb.textContent=m==='result'?'NEXT ROUND ▶':'END TURN ▶';eb.disabled=(m==='story');eb.onclick=m==='result'?nextRoundTap:endTurnTap}}
+  const eb=document.getElementById('endbtn');if(eb){eb.textContent=m==='result'?'NEXT ROUND ▶':'FINISH THE ROUND & SUBMIT ▶';eb.disabled=(m==='story');eb.onclick=m==='result'?nextRoundTap:endTurnTap}}
 function endTurnTap(){if(mapMode!=='orders'){toast('FINISH THE BRIEFING FIRST');SFX.bad();return}openResolveCheck()}
 function nextRoundTap(){if(S.dead)return endGame();S.round++;if(S.round>S.maxRounds)return endGame();startRound()}
 function showGame(id){const g=document.getElementById('g-play');if(g)g.classList.add('on')}
@@ -3336,7 +3337,7 @@ function seekTarget(){if(mapMode==='story')return 'wh';if(mapMode!=='orders')ret
   return P.find(l=>l!=='wh'&&ok(l))||ids.find(l=>l!=='wh'&&ok(l))||ids.find(ok)||null}
 function renderOrdersCard(){const panel=document.getElementById('panel');if(!panel)return;const n=S.picks.length;panel.innerHTML='';
   renderTray();
-  if(mapMode==='orders')setStep(3,`<span class="sbstat">${S.posture?'<b style="color:'+PCOL[S.posture]+'">'+PL[S.posture]+'</b> · ':''}<b style="color:#ffd23f">${S.pc} PC</b> left · ${n} action${n===1?'':'s'}<button onclick="openMapInfo('orders')" aria-label="Your actions">📋</button><button onclick="openMapInfo('plan')" aria-label="Ask Byte" class="sbdog">${dogSVG()}</button></span>${(()=>{const t=seekTarget(),T=t&&LOCS.find(l=>l.id===t);const nm=T?'<b class="sbname">'+T.short.toUpperCase()+'</b>':'';return n===0?(T?'Fill a box below. Start with '+nm+'.':'Fill a box below.'):T?'Fill another box, or tap END TURN.':'All set. Tap END TURN.'})()}`)}
+  if(mapMode==='orders')setStep(3,`<span class="sbstat">${S.posture?'<b style="color:'+PCOL[S.posture]+'">'+PL[S.posture]+'</b> · ':''}<b style="color:#ffd23f">${S.pc} PC</b> left · ${n} action${n===1?'':'s'}<button onclick="openMapInfo('orders')" aria-label="Your actions">📋</button><button onclick="openMapInfo('plan')" aria-label="Ask Byte" class="sbdog">${dogSVG()}</button></span>${(()=>{const t=seekTarget(),T=t&&LOCS.find(l=>l.id===t);const nm=T?'<b class="sbname">'+T.short.toUpperCase()+'</b>':'';return n===0?(T?'Fill a box below. Start with '+nm+'.':'Fill a box below.'):T?'Fill another box, or finish the round.':'All set. Tap FINISH THE ROUND & SUBMIT.'})()}`)}
 function locPick(locId){return S.picks.find(id=>ACTIONS.find(a=>a.id===id).loc===locId)||null}
 function pickOrder(locId,aid){const cur=S.picks.filter(id=>ACTIONS.find(a=>a.id===id).loc===locId);
   cur.forEach(id=>{const a=ACTIONS.find(x=>x.id===id);S.pc+=a.cost;delete S.flags[a.flag]});S.picks=S.picks.filter(id=>!cur.includes(id));
@@ -3360,7 +3361,7 @@ function renderTray(){const el=document.getElementById('tray');if(!el)return;if(
   const boxes=ids.map(id=>{const L=LOCS.find(l=>l.id===id),cur=locPick(id),a=cur&&ACTIONS.find(x=>x.id===cur);const can=canBuy(id);
     return `<button class="trbox${a?' full':''}${id===tgt?' tgt':''}${!a&&!can?' off':''}" onclick="openLoc(LOCS.find(l=>l.id==='${id}'))"><span class="trn">${L.short.toUpperCase()}</span><span class="trv">${a?'✔ '+a.name:can?'Choose an action ▾':'Not enough PC'}</span>${a?`<span class="trc">${a.cost} PC</span>`:''}</button>`}).join('');
   const n=S.picks.length;
-  el.innerHTML=`<div class="trhead">YOUR ACTIONS · ${WORLD_META[viewIdx()].name}</div><div class="trgrid n${ids.length}">${boxes}</div><button class="trend${n?' ready':''}" onclick="endTurnTap()">END TURN ▶</button>`;
+  el.innerHTML=`<div class="trhead">YOUR ACTIONS · ${WORLD_META[viewIdx()].name}</div><div class="trgrid n${ids.length}">${boxes}</div><button class="trend${n?' ready':''}" onclick="endTurnTap()">FINISH THE ROUND & SUBMIT ▶</button>`;
   requestAnimationFrame(()=>{try{fitMap()}catch(e){}})}
 function closeLoc(){const dr=document.getElementById('locDrawer');if(dr)dr.classList.remove('on');renderHud();renderOrdersCard();if(typeof renderMapOnly==='function')renderMapOnly();else renderMap()}
 function threatLevel(){const m=S.m;const v=m.rcap*.5+m.esc*.5+(S.rival==='hardliner'?8:S.rival==='opportunist'?4:0);return v>=70?['SEVERE','#ff2a2a']:v>=55?['HIGH','#ff5c5c']:v>=42?['ELEVATED','#ffb000']:['LOW','#4bd37b']}
@@ -3410,7 +3411,7 @@ function renderHud(){
 function showGuide(){const g=document.getElementById('guide');if(!g)return;g.innerHTML=`<div class="box"><h2>HOW THE MAP WORKS</h2>
   <ol class="strat"><li><b>Each round opens a world.</b> Tabs at the top show the worlds. Open ones can be visited; locked ones unlock in later rounds.</li>
   <li><b>Tap a building</b> to see its actions and buy them with <b>Political Capital (PC)</b>. Every building has a Command Center for intel and your stance.</li>
-  <li><b>Press END TURN.</b> Everyone moves at once and you see the results in the panel above the map.</li>
+  <li><b>Press FINISH THE ROUND &amp; SUBMIT.</b> Everyone moves at once and you see the results in the panel above the map.</li>
   <li><b>HISTORY</b> shows every past round: the world, both stances and the meters at the time.</li></ol></div>
   <div class="box"><h2>MAP SIGNS</h2><div class="bk"><div class="sw" style="background:#101225">${icon('skull')}</div><div><b>SKULLS</b> Criminal gangs. More appear as CRIME rises.</div></div><div class="bk"><div class="sw" style="background:#101225">${glitchSVG()}</div><div><b>GLITCH</b> A rogue SI agent. Shows up when RISK passes 50.</div></div><div class="bk"><div class="sw" style="background:#101225;color:var(--green);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:14px;display:flex;align-items:center;justify-content:center">✔</div><div><b>GREEN CHECK</b> You took action there this round.</div></div></div>
   <div class="gfoot"><button class="a" style="width:100%" onclick="document.getElementById('guide').classList.remove('on')">GOT IT ▶</button></div>`;g.classList.add('on');g.scrollTop=0}

@@ -1067,6 +1067,10 @@ button.a:not(.optcard),.opbtns .opgo,.bnav button.a,.foot button.a,.lok{backgrou
 @keyframes fingerSide{from{margin-left:0}to{margin-left:10px}}
 .fhot{outline:4px solid #ffd23f!important;outline-offset:2px;box-shadow:0 0 26px #ffd23f!important;transition:outline-color .2s}
 .bslide .pcard:has(.news) .optcard{margin-top:8px!important}
+
+#finger.pivot{animation:none!important;font-size:44px;transform-origin:50% 100%;transform:translateX(-50%) rotate(0deg);transition:transform .5s cubic-bezier(.5,0,.3,1.3);z-index:301}
+#finger.pivot.toB{transform:translateX(-50%) rotate(180deg)}
+.bslide .pcard:has(.news) .optcard{margin-top:6px!important;min-height:58px!important}
 </style>
 </head>
 <body>
@@ -3482,7 +3486,7 @@ function redReason(choice){const R=RIVALS[S.rival];const last=S.hist[S.hist.leng
       if(!seekTarget()||S.picks.length>=2)return q('#tray .trend');const tb=q('#tray .trbox.tgt');if(tb)return tb;
       const sk=q('#map .seek');if(sk){const r=sk.getBoundingClientRect();const e2=document.elementFromPoint(r.left+r.width/2,r.bottom+30);const tl=e2&&e2.closest&&e2.closest('#map .t');return tl||sk}return q('#tray .trend')}
     return null}
-  let alt=0;function place(){let e=target();if(Array.isArray(e)){document.querySelectorAll('.fhot').forEach(x=>x.classList.remove('fhot'));e=e[alt++%e.length];if(e){e.classList.add('fhot');const r=e.getBoundingClientRect();f.textContent='👈';f.style.left=(r.right-34)+'px';f.style.top=(r.top+r.height/2-20)+'px';f.className='on side';return}}if(!e){f.className='';return}const r=e.getBoundingClientRect();const below=r.bottom+50<innerHeight;
+  let alt=0;function place(){let e=target();if(Array.isArray(e)){document.querySelectorAll('.fhot').forEach(x=>x.classList.remove('fhot'));if(e.length===2){const k=alt++%2,ra=e[0].getBoundingClientRect(),rb=e[1].getBoundingClientRect();e[k].classList.add('fhot');const mid=(ra.bottom+rb.top)/2;f.textContent='👆';f.style.left=(ra.left+ra.width*.74)+'px';f.style.top=(mid-44)+'px';f.className='on pivot'+(k?' toB':'');return}e=e[alt++%e.length];if(e){e.classList.add('fhot');const r=e.getBoundingClientRect();f.textContent='👈';f.style.left=(r.right-34)+'px';f.style.top=(r.top+r.height/2-20)+'px';f.className='on side';return}}if(!e){f.className='';return}const r=e.getBoundingClientRect();const below=r.bottom+50<innerHeight;
     if(e.classList.contains('t')){f.textContent='👆';f.style.left=(r.left+r.width*.62)+'px';f.style.top=(r.top+r.height*.42)+'px';f.className='on';return}f.textContent=below?'👆':'👇';f.style.left=Math.min(innerWidth-30,Math.max(30,r.left+r.width*.72))+'px';f.style.top=(below?r.bottom+2:r.top-46)+'px';f.className='on'+(below?'':' dn')}
   function reset(){f.className='';document.querySelectorAll('.fhot').forEach(x=>x.classList.remove('fhot'));clearTimeout(t);clearInterval(rep);t=setTimeout(()=>{place();rep=setInterval(place,1200)},IDLE)}
   ['pointerdown','keydown','touchstart','wheel'].forEach(ev=>window.addEventListener&&window.addEventListener(ev,reset,{capture:true,passive:true}));

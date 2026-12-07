@@ -1058,6 +1058,15 @@ button.a:not(.optcard),.opbtns .opgo,.bnav button.a,.foot button.a,.lok{backgrou
 .nquote{font-size:13px!important;padding:5px 9px 6px!important}.nask{margin-top:6px!important}
 .bslide .pcard:has(.news) .optcard{min-height:60px!important;padding:7px 12px!important;margin-top:6px!important}
 .stbtn{padding:8px 12px!important}.stbtn span{font-size:14px!important;line-height:1.25!important}.callres{margin-bottom:6px!important;padding:5px 9px!important}
+
+/* make "choose one" obvious */
+.nask b.ca,.nask b.cb{display:inline-block;min-width:22px;text-align:center;padding:1px 5px;border:2px solid #000;color:#06140d;border-radius:4px}.nask b.ca{background:#5fdc8a}.nask b.cb{background:#ff8f8f}
+.orchip{display:flex;align-items:center;justify-content:center;height:0;position:relative;z-index:3}
+.orchip span{background:#ffd23f;color:#14121f;font-weight:900;font-size:11px;letter-spacing:1px;padding:2px 10px;border:2px solid #000;border-radius:10px;transform:translateY(3px)}
+#finger.side{transform:none;animation:fingerSide .6s ease-in-out infinite alternate}
+@keyframes fingerSide{from{margin-left:0}to{margin-left:10px}}
+.fhot{outline:4px solid #ffd23f!important;outline-offset:2px;box-shadow:0 0 26px #ffd23f!important;transition:outline-color .2s}
+.bslide .pcard:has(.news) .optcard{margin-top:8px!important}
 </style>
 </head>
 <body>
@@ -2169,7 +2178,7 @@ function startRound(){
         <div class="nmain"><div class="nrep beatframe talking">${vportrait(REP)}<span class="nmic">🎤</span></div><div class="nhead">${currentInject.title}</div></div>
         <div class="nquote"><b>Dana Reyes, reporting:</b> “${currentInject.body.split(/(?<=[.!?])\s/)[0]}”</div>
         <div class="ntick"><span>${currentInject.title} · DEVELOPING STORY · Government response expected within hours · Markets and allies are watching · ${currentInject.title} · DEVELOPING STORY · Government response expected within hours · Markets and allies are watching · </span></div></div>
-        <div class="nask"><span>HOW DO YOU RESPOND?</span>${moreBtn('openBackground()')}</div>${optCard('a',currentInject.a,rc)}${optCard('b',currentInject.b,rc)}`,next:null});
+        <div class="nask"><span>CHOOSE ONE: <b class="ca">A</b> or <b class="cb">B</b></span>${moreBtn('openBackground()')}</div>${optCard('a',currentInject.a,rc)}<div class="orchip"><span>OR</span></div>${optCard('b',currentInject.b,rc)}`,next:null});
     beatI=0;renderBeat()}
   else toStance();
 }
@@ -3455,7 +3464,7 @@ function redReason(choice){const R=RIVALS[S.rival];const last=S.hist[S.hist.leng
 <script>(function(){const mw=document.getElementById('mapwrap'),pn=document.getElementById('panel'),ct=document.getElementById('ctrl'),gd=document.getElementById('guide');if(mw&&pn)mw.appendChild(pn);if(mw&&ct)mw.appendChild(ct);const dp=document.getElementById('dpad');if(mw&&dp)mw.appendChild(dp);if(mw&&gd)mw.appendChild(gd);
 })();
 /* ===== idle finger hint ===== */
-(function(){const IDLE=6500;let t=null,rep=null;const f=document.createElement('div');f.id='finger';f.setAttribute('aria-hidden','true');document.body.appendChild(f);
+(function(){const IDLE=4500;let t=null,rep=null;const f=document.createElement('div');f.id='finger';f.setAttribute('aria-hidden','true');document.body.appendChild(f);
   const vis=e=>e&&e.getClientRects().length>0&&e.getBoundingClientRect().width>4;
   const q=s=>[...document.querySelectorAll(s)].find(vis);
   const on=id=>{const e=document.getElementById(id);return e&&e.classList.contains('on')};
@@ -3463,7 +3472,7 @@ function redReason(choice){const R=RIVALS[S.rival];const last=S.hist[S.hist.leng
     if(on('optPop'))return q('#optPop .opgo');
     if(on('learnDrawer'))return q('#learnDrawer .lok')||q('#learnDrawer .lx');
     if(on('locDrawer'))return q('#locDrawer .pkrow:not(.dis):not(.sel):not(.none)')||q('#locDrawer .lx');
-    if(on('briefDrawer')){const pn=q('#briefDrawer .pcnext');if(pn)return pn;const nb=document.getElementById('bnext');if(vis(nb))return nb;const sl='#briefDrawer .bslide[data-i="'+beatI+'"] ';return q(sl+'.optcard')||q(sl+'.stbtn')}
+    if(on('briefDrawer')){const pn=q('#briefDrawer .pcnext');if(pn)return pn;const nb=document.getElementById('bnext');if(vis(nb))return nb;const sl='#briefDrawer .bslide[data-i="'+beatI+'"] ';const many=[...document.querySelectorAll(sl+'.optcard')].filter(vis);if(many.length>1)return many;const st=[...document.querySelectorAll(sl+'.stbtn')].filter(vis);if(st.length>1&&!st.some(x=>x.classList.contains('sel')))return st;return many[0]||st[0]}
     const sc=document.querySelector('section.screen.on');if(!sc)return null;
     if(sc.id==='s-title')return q('.startbtn');
     if(sc.id==='s-setup')return q('#s-setup .foot button.a');
@@ -3473,9 +3482,9 @@ function redReason(choice){const R=RIVALS[S.rival];const last=S.hist[S.hist.leng
       if(!seekTarget()||S.picks.length>=2)return q('#tray .trend');const tb=q('#tray .trbox.tgt');if(tb)return tb;
       const sk=q('#map .seek');if(sk){const r=sk.getBoundingClientRect();const e2=document.elementFromPoint(r.left+r.width/2,r.bottom+30);const tl=e2&&e2.closest&&e2.closest('#map .t');return tl||sk}return q('#tray .trend')}
     return null}
-  function place(){const e=target();if(!e){f.className='';return}const r=e.getBoundingClientRect();const below=r.bottom+50<innerHeight;
+  let alt=0;function place(){let e=target();if(Array.isArray(e)){document.querySelectorAll('.fhot').forEach(x=>x.classList.remove('fhot'));e=e[alt++%e.length];if(e){e.classList.add('fhot');const r=e.getBoundingClientRect();f.textContent='👈';f.style.left=(r.right-34)+'px';f.style.top=(r.top+r.height/2-20)+'px';f.className='on side';return}}if(!e){f.className='';return}const r=e.getBoundingClientRect();const below=r.bottom+50<innerHeight;
     if(e.classList.contains('t')){f.textContent='👆';f.style.left=(r.left+r.width*.62)+'px';f.style.top=(r.top+r.height*.42)+'px';f.className='on';return}f.textContent=below?'👆':'👇';f.style.left=Math.min(innerWidth-30,Math.max(30,r.left+r.width*.72))+'px';f.style.top=(below?r.bottom+2:r.top-46)+'px';f.className='on'+(below?'':' dn')}
-  function reset(){f.className='';clearTimeout(t);clearInterval(rep);t=setTimeout(()=>{place();rep=setInterval(place,1200)},IDLE)}
+  function reset(){f.className='';document.querySelectorAll('.fhot').forEach(x=>x.classList.remove('fhot'));clearTimeout(t);clearInterval(rep);t=setTimeout(()=>{place();rep=setInterval(place,1200)},IDLE)}
   ['pointerdown','keydown','touchstart','wheel'].forEach(ev=>window.addEventListener&&window.addEventListener(ev,reset,{capture:true,passive:true}));
   reset()})();
 

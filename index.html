@@ -1089,6 +1089,14 @@ button.a:not(.optcard),.opbtns .opgo,.bnav button.a,.foot button.a,.lok{backgrou
 @keyframes cdPop{from{transform:scale(1.7);opacity:.2}to{transform:scale(1);opacity:1}}
 .cdq{flex:none!important;font-weight:900;color:#9b9ac7}.cdhide{color:#ff5c5c;font-size:26px!important;animation:liveBlink 1s steps(2) infinite}
 .resvs>div{border:2px solid #3a3c6a;background:#10122b;padding:6px 4px;border-radius:6px}.resvs>div.rvpt,.resvs>div.cdq{border:3px solid #f4f1e6;padding:0;background:none}.resvs>div.cdq{border:none}.resvs span{border:none!important;background:none!important;padding:0!important;box-shadow:none!important}
+
+.trbox.stance{width:100%;flex-direction:row!important;align-items:center!important;justify-content:space-between;min-height:40px}
+.trbox.stance .trv{padding-right:0!important;font-size:14px}
+.trcall{font-size:12px;color:#cfcde6;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trcall b{color:#ffd23f}
+.pkrow .pkdesc{font-size:13px;line-height:1.3;color:#d8d6ee}
+.pkrow[class*="st-"]{padding:9px 10px!important}.pkrow[class*="st-"] .pkmain b{font-size:15px!important;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pkrow.st-coop{border-color:#2c7a4a}.pkrow.st-hedge{border-color:#8a7420}.pkrow.st-esc{border-color:#8f3a3a}
+.sbrow span{padding-right:12px}
 </style>
 </head>
 <body>
@@ -1875,7 +1883,7 @@ const SFX={move:()=>beep(330,.05),sel:()=>beep(660,.08),ok:()=>{beep(523,.08);se
 function toggleSound(){sound=!sound;document.getElementById('snd').textContent=sound?'🔊':'🔇'}
 
 /* ===================== NAV ===================== */
-function go(id){document.querySelectorAll('body>.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');SFX.sel()}
+function go(id){document.querySelectorAll('body>.screen').forEach(s=>s.classList.remove('on'));if(id!=='s-game')['briefDrawer','locDrawer','learnDrawer','optPop'].forEach(x=>{const e=document.getElementById(x);e&&e.classList.remove('on')});document.getElementById(id).classList.add('on');SFX.sel()}
 function showGame(id){document.querySelectorAll('#s-game>.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');
   document.getElementById('phase').textContent={'g-brief':'BRIEF','g-map':'ORDERS','g-loc':'ORDERS','g-res':'RESOLVE'}[id]}
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1600)}
@@ -2202,14 +2210,14 @@ function startRound(){
         <div class="ntick"><span>${currentInject.title} · DEVELOPING STORY · Government response expected within hours · Markets and allies are watching · ${currentInject.title} · DEVELOPING STORY · Government response expected within hours · Markets and allies are watching · </span></div></div>
         <div class="nask"><span>CHOOSE ONE: <b class="ca">A</b> or <b class="cb">B</b></span>${moreBtn('openBackground()')}</div>${optCard('a',currentInject.a,rc)}<div class="orchip"><span>OR</span></div>${optCard('b',currentInject.b,rc)}`,next:null});
     beatI=0;renderBeat()}
-  else toStance();
+  else toMap();
 }
 function moreBtn(fn){return `<button class="learnbtn" aria-label="More details" onclick="event.stopPropagation();${fn}">ⓘ<span>MORE</span></button>`}
 function infoDrawer(sub,title,html){const el=document.getElementById('learnDrawer');
   el.innerHTML=`<div class="lsheet" role="dialog"><div class="lgrab"></div><div class="lhead"><div class="bdpt">${portrait('brief')}</div><div style="flex:1;min-width:0"><div class="lsub">${sub}</div><div class="ltitle">${title}</div></div><button class="lx" aria-label="Close" onclick="closeLearn()">✕</button></div><div class="lbody">${html}</div><button class="a lok" onclick="closeLearn()">GOT IT ▶</button></div>`;
   el.classList.add('on')}
 function openBackground(){infoDrawer('BRIEFING · '+dateFor(S.round),'The full picture',S.bgHTML||'')}
-function setStep(n,hint){const el=document.getElementById('stepbar');if(!el)return;const L=['CRISIS','STANCE','ACTIONS'];
+function setStep(n,hint){const el=document.getElementById('stepbar');if(!el)return;n=n<=1?1:n<=3?2:3;const L=['NEWS','YOUR MOVES'];
   el.innerHTML=`<div class="sbrow">${L.map((t,i)=>`<span class="${i+1===n?'on':i+1<n?'ok':''}"><b>${i+1<n?'✓':i+1}</b>${t}</span>`).join('<i>›</i>')}</div><div class="sbhint">${hint||''}</div>`}
 
 
@@ -2388,8 +2396,8 @@ function chooseInject(k){
   const d=Object.keys(S.m).filter(x=>S.m[x]!==before[x]&&LBL[x]).map(x=>{const v=S.m[x]-before[x];const good=BAD.includes(x)?v<0:v>0;return `<span class="${good?'up':'dn'} mt" data-m="${x}">${good?'✓':'✗'} ${LBL[x]} ${v>0?'+':''}${v}</span>`}).join(' · ');
   const chg=Object.keys(S.m).filter(x=>S.m[x]!==before[x]&&LBL[x]);
   S.callRes={choice:c.t.replace(/^[AB] · /,''),fx:d,log:c.log,tone:(c.signal==='esc'||c.esc||((c.fx||{}).esc||0)>=5)?'hard':(c.signal==='coop'||((c.fx||{}).esc||0)<=-4)?'soft':''};
-  const cb=beats.find(x=>x.stepN===1);if(cb){cb.body=`<p class="beattxt crisis1">You chose <b style="color:#ffd23f">${S.callRes.choice}</b>.</p><div class="beatfx">${d||'No change.'}</div><p class="beatsmall">${c.log||''}</p>`;cb.next='YOUR STANCE ▶';cb.go=toStance;cb.flash=false;cb.nohead=false;cb.frame=portrait('you');cb.who='STEP 1 · CRISIS';cb.role=currentInject.title}
-  toStance();
+  const cb=beats.find(x=>x.stepN===1);if(cb){cb.body=`<p class="beattxt crisis1">You chose <b style="color:#ffd23f">${S.callRes.choice}</b>.</p><div class="beatfx">${d||'No change.'}</div><p class="beatsmall">${c.log||''}</p>`;cb.next='TO THE MAP ▶';cb.go=toMap;cb.flash=false;cb.nohead=false;cb.frame=portrait('you');cb.who='STEP 1 · CRISIS';cb.role=currentInject.title}
+  toMap();
 }
 
 /* ===================== MAP ===================== */
@@ -2908,7 +2916,7 @@ function checkDeath(){if(S.dead)return;if(S.m.esc>=90)S.dead='Escalation reached
   else if(S.m.trust<=10)S.dead='Trust collapsed. Lawmakers stripped your cell of its authority. The game continues — without you.'}
 
 function openResolveCheck(){
-  if(!S.posture){toast('CHOOSE A STANCE FIRST');SFX.bad();toStance();showGame('g-brief');return}
+  if(!S.posture){toast('CHOOSE YOUR STANCE FIRST');SFX.bad();openStance();return}
   resolve();
 }
 
@@ -3336,7 +3344,7 @@ function renderBeat(){if(!beats.length)return;setMapMode('story');S.view=stageId
   el.classList.add('on');const car=document.getElementById('bcar');car.scrollLeft=beatI*car.clientWidth;
   car.onscroll=()=>{const k=Math.round(car.scrollLeft/car.clientWidth);if(k!==beatI&&k<=maxBeat()){beatI=k;syncBeat()}};
   const b=beats[beatI];const t=el.querySelector(`.bslide[data-i="${beatI}"] #beatTxt`);const fr=el.querySelector(`.bslide[data-i="${beatI}"] .beatframe`);if(t&&b.type){fr&&fr.classList.add('talking');typeInto(t,b.type,()=>{fr&&fr.classList.remove('talking')})}
-  if(b.flash)SFX.bad();else SFX.sel();setStep(b.stepN||1,b.stepN===2?'Pick one. You and the rival choose at the same time.':b.next?'Tap the green button to continue.':'Tap A or B to see what it means.');renderMap()}
+  if(b.flash)SFX.bad();else SFX.sel();setStep(b.stepN||1,b.next?'Tap the green button to continue.':'Tap A or B to see what it means.');renderMap()}
 function maxBeat(){let m=0;for(let i=0;i<beats.length;i++){m=i;if(beats[i].next==null||beats[i].go)break}return m}
 function syncBeat(){const el=document.getElementById('briefDrawer');const b=beats[beatI];setStep(b.stepN||1,b.stepN===2?(S.posture?'Tap TO THE MAP.':'Pick one. You and the rival choose at the same time.'):b.next?'Tap the green button to continue.':'Tap A or B to see what it means.');el.querySelectorAll('.bdots i').forEach((d,i)=>{d.className=i===beatI?'on':i<beatI?'ok':''});const nb=document.getElementById('bnext');if(nb){nb.textContent=b.next||'…';nb.style.display=b.next?'':'none'}const bk=el.querySelector('.bnav button');if(bk)bk.disabled=beatI===0}
 function gotoBeat(i){if(i>maxBeat())return;beatI=i;const car=document.getElementById('bcar');car.scrollTo({left:i*car.clientWidth,behavior:'smooth'});syncBeat()}
@@ -3348,13 +3356,13 @@ function reopenBrief(){if(beats.length){document.getElementById('briefDrawer').c
 function toMap(){closeBriefNow();setMapMode('orders');S.view=stageIdx();renderWorldStrip();renderOrdersCard();renderMap();if(S.newStage){toast('NEW BUILDINGS OPEN');S.newStage=null}}
 function fxShort(fx){const e=Object.entries(fx||{}).filter(([k,v])=>v&&LBL[k]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));if(!e.length)return 'Reveals information';return e.slice(0,2).map(([k,v])=>{const g=BAD.includes(k)?v<0:v>0;return `<span class="${g?'up':'dn'}">${g?'✓':'✗'} ${LBL[k]} ${v>0?'+':''}${v}</span>`}).join(' · ')+(e.length>2?` <span style="color:#9b9ac7">+${e.length-2} more</span>`:'')}
 function canBuy(locId){if(typeof locPick==='function'&&locPick(locId))return false;return ACTIONS.some(a=>a.loc===locId&&!S.picks.includes(a.id)&&a.cost<=S.pc)}
-function seekTarget(){if(mapMode==='story')return 'wh';if(mapMode!=='orders')return null;if(!S.posture)return 'wh';
+function seekTarget(){if(mapMode==='story')return 'wh';if(mapMode!=='orders')return null;if(!S.posture)return null;
   const ids=worldLocs(viewIdx());const ok=l=>ids.includes(l)&&isUnlocked(l)&&canBuy(l)&&!S.picks.some(id=>ACTIONS.find(a=>a.id===id).loc===l);
   let P=[];try{P=recommendPlan().picks.map(([id])=>ACTIONS.find(a=>a.id===id).loc)}catch(e){}
   return P.find(l=>l!=='wh'&&ok(l))||ids.find(l=>l!=='wh'&&ok(l))||ids.find(ok)||null}
 function renderOrdersCard(){const panel=document.getElementById('panel');if(!panel)return;const n=S.picks.length;panel.innerHTML='';
   renderTray();
-  if(mapMode==='orders')setStep(3,`<span class="sbstat">${S.posture?'<b style="color:'+PCOL[S.posture]+'">'+PL[S.posture]+'</b> · ':''}<b style="color:#ffd23f">${S.pc} PC</b> left · ${n} action${n===1?'':'s'}<button onclick="openMapInfo('orders')" aria-label="Your actions">📋</button><button onclick="openMapInfo('plan')" aria-label="Ask Byte" class="sbdog">${dogSVG()}</button></span>${(()=>{const t=seekTarget(),T=t&&LOCS.find(l=>l.id===t);const nm=T?'<b class="sbname">'+T.short.toUpperCase()+'</b>':'';return n===0?(T?'Fill a box below. Start with '+nm+'.':'Fill a box below.'):T?'Fill another box, or finish the round.':'All set. Tap FINISH THE ROUND & SUBMIT.'})()}`)}
+  if(mapMode==='orders')setStep(3,`<span class="sbstat">${S.posture?'<b style="color:'+PCOL[S.posture]+'">'+PL[S.posture]+'</b> · ':''}<b style="color:#ffd23f">${S.pc} PC</b> left · ${n} action${n===1?'':'s'}<button onclick="openMapInfo('orders')" aria-label="Your actions">📋</button><button onclick="openMapInfo('plan')" aria-label="Ask Byte" class="sbdog">${dogSVG()}</button></span>${(()=>{const t=seekTarget(),T=t&&LOCS.find(l=>l.id===t);const nm=T?'<b class="sbname">'+T.short.toUpperCase()+'</b>':'';if(!S.posture)return 'First, choose your <b class="sbname">STANCE</b> in the top box below.';return n===0?(T?'Now fill an action box. Start with '+nm+'.':'Now fill an action box.'):T?'Fill another box, or finish the round.':'All set. Tap FINISH THE ROUND & SUBMIT.'})()}`)}
 function locPick(locId){return S.picks.find(id=>ACTIONS.find(a=>a.id===id).loc===locId)||null}
 function pickOrder(locId,aid){const cur=S.picks.filter(id=>ACTIONS.find(a=>a.id===id).loc===locId);
   cur.forEach(id=>{const a=ACTIONS.find(x=>x.id===id);S.pc+=a.cost;delete S.flags[a.flag]});S.picks=S.picks.filter(id=>!cur.includes(id));
@@ -3368,17 +3376,25 @@ function openLoc(L){const dr=document.getElementById('locDrawer');if(!dr)return;
   const rows=ACTIONS.filter(a=>a.loc===L.id).map(a=>{const sel=a.id===cur,dis=!sel&&a.cost>budget;
     return `<div class="pkrow${sel?' sel':''}${dis?' dis':''}" onclick="${dis?"toast('NOT ENOUGH POLITICAL CAPITAL')":`pickOrder('${L.id}','${a.id}')`}"><span class="pkradio">${sel?'✔':''}</span><span class="pkmain"><b>${a.name}</b><span class="pkfx">${fxShort(a.fx)}</span></span><span class="pkcost">${a.cost} PC</span><button class="cinfo" aria-label="Learn more" onclick="event.stopPropagation();openByteCard('${a.id}')">i</button></div>`}).join('');
   const none=`<div class="pkrow none${cur?'':' sel'}" onclick="pickOrder('${L.id}',null)"><span class="pkradio">${cur?'':'✔'}</span><span class="pkmain"><b>Do nothing here</b></span><span class="pkcost">0 PC</span></div>`;
-  const stance=L.id==='wh'?`<div class="pklbl">YOUR STANCE</div><div class="post pkpost">${P.map(k=>`<button class="${S.posture===k?'sel':''}" onclick="S.posture='${k}';SFX.ok();openLoc(LOCS[0])">${PL[k]}</button>`).join('')}</div>`:'';
+  const stance='';
   const tm=L.id==='soc'&&S.flags.tmodel?`<div class="callres">${S.tmReveal}</div>`:'';
   body.innerHTML=`${currentInject?`<div class="pkcrisis">⚡ This round: <b>${currentInject.title}</b></div>`:''}<p class="pkwhat">${what} <button class="pkabout" onclick="openLearn('loc:${L.id}')">ⓘ more</button></p>${stance}${tm}<div class="pklbl">CHOOSE ONE ACTION · <b style="color:#ffd23f">${budget} Political Capital</b> to spend</div><div class="pklist">${rows}${none}</div>`;
   dr.classList.add('on');const lb=dr.querySelector('.lbody');if(lb)lb.scrollTop=0}
 function locTab(t){}
+function openStance(){const dr=document.getElementById('locDrawer');if(!dr)return;SFX.sel();
+  document.getElementById('locWho').textContent='STANCE TOWARD THE RIVAL';document.getElementById('locRole').textContent='COMMAND CENTER';document.getElementById('locPt').innerHTML=portrait('rival');document.getElementById('locLearn').innerHTML='';
+  const tone=S.callRes&&S.callRes.tone;const mixed=tone==='hard'?'coop':tone==='soft'?'esc':null;
+  const ctx=!S.callRes?'':tone==='hard'?`You just took a hard line: <b>${S.callRes.choice}</b>. Cooperating now sends a mixed signal.`:tone==='soft'?`You just showed restraint: <b>${S.callRes.choice}</b>. Competing now would undercut it.`:'';
+  const D={coop:'Share safety work and hold back. Great if they match it, costly if they do not.',hedge:'Stay guarded. Safe, but slow.',esc:'Race to build faster. You gain ground, and they will remember.'};
+  const rows=P.map(k=>`<div class="pkrow st-${k}${S.posture===k?' sel':''}" onclick="S.posture='${k}';SFX.ok();closeLoc()"><span class="pkradio">${S.posture===k?'✔':''}</span><span class="pkmain"><b style="color:${PCOL[k]}">${PL[k]}${k===mixed?' <em class="mixed">⚠ MIXED SIGNAL</em>':''}</b><span class="pkdesc">${D[k]}</span></span></div>`).join('');
+  document.getElementById('locBody').innerHTML=`<p class="pkwhat" style="display:block">The rival picks a stance too, in secret. You both reveal when you finish the round. This is the bigger picture, beyond today's news. <button class="pkabout" onclick="openByteStance()">ⓘ more</button></p>${ctx?`<div class="callres">${ctx}</div>`:''}${S.flags.intel?`<div class="callres"><b>INTEL:</b> ${S.intelReveal}</div>`:''}<div class="pklbl">CHOOSE ONE</div><div class="pklist">${rows}</div>`;
+  dr.classList.add('on')}
 function renderTray(){const el=document.getElementById('tray');if(!el)return;if(mapMode!=='orders'){el.innerHTML='';el.style.display='none';return}el.style.display='';
   const ids=worldLocs(viewIdx()).filter(id=>isUnlocked(id)&&ACTIONS.some(a=>a.loc===id));const tgt=seekTarget();
   const boxes=ids.map(id=>{const L=LOCS.find(l=>l.id===id),cur=locPick(id),a=cur&&ACTIONS.find(x=>x.id===cur);const can=canBuy(id);
-    return `<button class="trbox${a?' full':''}${id===tgt?' tgt':''}${!a&&!can?' off':''}" onclick="openLoc(LOCS.find(l=>l.id==='${id}'))"><span class="trn">${L.short.toUpperCase()}</span><span class="trv">${a?'✔ '+a.name:can?'Choose an action ▾':'Not enough PC'}</span>${a?`<span class="trc">${a.cost} PC</span>`:''}</button>`}).join('');
-  const n=S.picks.length;
-  el.innerHTML=`<div class="trhead">YOUR ACTIONS · ${WORLD_META[viewIdx()].name}</div><div class="trgrid n${ids.length}">${boxes}</div><button class="trend${n?' ready':''}" onclick="endTurnTap()">FINISH THE ROUND & SUBMIT ▶</button>`;
+    return `<button class="trbox${a?' full':''}${S.posture&&id===tgt?' tgt':''}${!a&&!can?' off':''}" onclick="openLoc(LOCS.find(l=>l.id==='${id}'))"><span class="trn">${L.short.toUpperCase()}</span><span class="trv">${a?'✔ '+a.name:can?'Choose ▾':'Not enough PC'}</span>${a?`<span class="trc">${a.cost} PC</span>`:''}</button>`}).join('');
+  const n=S.picks.length;const stBox=`<button class="trbox stance${S.posture?' full':' tgt'}" onclick="openStance()"><span class="trn">STANCE TOWARD THE RIVAL</span><span class="trv">${S.posture?'✔ <b style="color:'+PCOL[S.posture]+'">'+PL[S.posture]+'</b>':'Choose your stance ▾'}</span></button>`;
+  el.innerHTML=`${S.callRes?`<div class="trcall">Your call: <b>${S.callRes.choice}</b></div>`:''}<div class="trhead">YOUR MOVES · ${WORLD_META[viewIdx()].name}</div>${stBox}<div class="trgrid n${ids.length}" style="margin-top:6px">${boxes}</div><button class="trend${S.posture?' ready':''}" onclick="endTurnTap()">FINISH THE ROUND & SUBMIT ▶</button>`;
   requestAnimationFrame(()=>{try{fitMap()}catch(e){}})}
 function closeLoc(){const dr=document.getElementById('locDrawer');if(dr)dr.classList.remove('on');renderHud();renderOrdersCard();if(typeof renderMapOnly==='function')renderMapOnly();else renderMap()}
 function threatLevel(){const m=S.m;const v=m.rcap*.5+m.esc*.5+(S.rival==='hardliner'?8:S.rival==='opportunist'?4:0);return v>=70?['SEVERE','#ff2a2a']:v>=55?['HIGH','#ff5c5c']:v>=42?['ELEVATED','#ffb000']:['LOW','#4bd37b']}
@@ -3517,7 +3533,7 @@ function redReason(choice){const R=RIVALS[S.rival];const last=S.hist[S.hist.leng
   function target(){
     if(on('optPop'))return q('#optPop .opgo');
     if(on('learnDrawer'))return q('#learnDrawer .lok')||q('#learnDrawer .lx');
-    if(on('locDrawer'))return q('#locDrawer .pkrow:not(.dis):not(.sel):not(.none)')||q('#locDrawer .lx');
+    if(on('locDrawer')){const sr=[...document.querySelectorAll('#locDrawer .pkrow[class*="st-"]')].filter(vis);if(sr.length>1&&!sr.some(x=>x.classList.contains('sel')))return sr}if(on('locDrawer'))return q('#locDrawer .pkrow:not(.dis):not(.sel):not(.none)')||q('#locDrawer .lx');
     if(on('briefDrawer')){if(q('#briefDrawer .cdwrap'))return null;const pn=q('#briefDrawer .resnext')||q('#briefDrawer .pcnext');if(pn)return pn;const nb=document.getElementById('bnext');if(vis(nb))return nb;const sl='#briefDrawer .bslide[data-i="'+beatI+'"] ';const many=[...document.querySelectorAll(sl+'.optcard')].filter(vis);if(many.length>1)return many;const st=[...document.querySelectorAll(sl+'.stbtn')].filter(vis);if(st.length>1&&!st.some(x=>x.classList.contains('sel')))return st;return many[0]||st[0]}
     const sc=document.querySelector('section.screen.on');if(!sc)return null;
     if(sc.id==='s-title')return q('.startbtn');
@@ -3525,7 +3541,7 @@ function redReason(choice){const R=RIVALS[S.rival];const last=S.hist[S.hist.leng
     if(sc.id==='s-game'){if(typeof mapMode==='undefined')return null;
       if(mapMode==='result')return q('.pcnext')||q('#endbtn');
       if(mapMode==='story')return q('.reopen');
-      if(!seekTarget()||S.picks.length>=2)return q('#tray .trend');const tb=q('#tray .trbox.tgt');if(tb)return tb;
+      if(!S.posture)return q('#tray .trbox.stance');if(!seekTarget()||S.picks.length>=2)return q('#tray .trend');const tb=q('#tray .trbox.tgt');if(tb)return tb;
       const sk=q('#map .seek');if(sk){const r=sk.getBoundingClientRect();const e2=document.elementFromPoint(r.left+r.width/2,r.bottom+30);const tl=e2&&e2.closest&&e2.closest('#map .t');return tl||sk}return q('#tray .trend')}
     return null}
   let alt=0;function place(){let e=target();if(Array.isArray(e)){document.querySelectorAll('.fhot').forEach(x=>x.classList.remove('fhot'));if(e.length===2){const k=alt++%2,ra=e[0].getBoundingClientRect(),rb=e[1].getBoundingClientRect();e[k].classList.add('fhot');const mid=(ra.bottom+rb.top)/2;f.textContent='👆';f.style.left=(ra.left+ra.width*.74)+'px';f.style.top=(mid-44)+'px';f.className='on pivot'+(k?' toB':'');return}e=e[alt++%e.length];if(e){e.classList.add('fhot');const r=e.getBoundingClientRect();f.textContent='👈';f.style.left=(r.right-34)+'px';f.style.top=(r.top+r.height/2-20)+'px';f.className='on side';return}}if(!e){f.className='';return}const r=e.getBoundingClientRect();const below=r.bottom+50<innerHeight;
